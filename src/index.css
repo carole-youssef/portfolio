@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Earthy Color Palette */
+  --color-cream: #F5F2EB;
+  --color-sage: #9EAB94;
+  --color-olive: #6E755D;
+  --color-muted-blue: #7892A6;
+  --color-brown: #8C7562;
+  --color-dark: #3A3D36;
+
+  /* Typography */
+  --font-heading: 'Comfortaa', cursive;
+  --font-body: 'Outfit', sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 32px;
+  --radius-full: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-dark);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section {
+  padding: var(--space-xl) 0;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--color-olive);
+  color: var(--color-cream);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-sage);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 2px solid var(--color-olive);
+  color: var(--color-olive);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-olive);
+  color: var(--color-cream);
+}
