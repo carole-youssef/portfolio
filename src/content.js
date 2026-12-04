@@ -164,9 +164,9 @@ export const design = [
     images: ['work/sa-3-valle.jpg', 'work/sa-1-title.jpg', 'work/sa-2-map.jpg', 'work/sa-4-huascaran.jpg', 'work/sa-5-kaieteur.jpg'],
   },
   {
-    title: 'Tastify: an AI branding studio',
-    meta: 'Branding · Founder & designer · 2025',
-    text: 'My own studio concept: AI-assisted branding and social content for cafés. I designed the identity (8 logo concepts, a teal and peach system with line icons, a launch carousel), wrote a 4-week go-to-market plan, and produced a spec campaign for Baroness bubble tea to show the offer. Baroness is concept work, not affiliated with the brand.',
+    title: 'Tastify: AI branding studio concept',
+    meta: 'Branding · Self-initiated concept project · 2025',
+    text: 'A mock project I set myself: an AI-assisted branding and social content studio for cafés. It never launched, but I designed the whole identity (8 logo concepts, a teal and peach system with line icons, a launch carousel), wrote a 4-week go-to-market plan, and made a spec campaign for Baroness bubble tea to show the offer. Baroness is concept work, not affiliated with the brand.',
     cover: 'work/baroness-duo.jpg',
     images: ['work/tastify-1.jpg', 'work/tastify-2.jpg', 'work/tastify-3.jpg', 'work/baroness-duo.jpg', 'work/baroness-lychee.jpg', 'work/baroness-matcha.jpg', 'work/baroness-purple-yam.jpg'],
   },
@@ -218,7 +218,7 @@ export const about = {
   timeline: [
     { when: '2024', what: 'Design & layout studies', detail: 'Brand identity, illustration and print production in Illustrator.' },
     { when: '2024–25', what: 'Databases & data science', detail: 'Built Voiture, benchmarked a distributed recommender.' },
-    { when: '2025', what: 'Founded Tastify', detail: 'An AI-assisted branding studio concept for cafés.' },
+    { when: '2025', what: 'Tastify concept', detail: 'A mock AI branding studio for cafés, designed end to end.' },
     { when: '2025', what: 'Photoshop & computer graphics', detail: 'Editorial composites and a 3D OpenGL game.' },
     { when: '2026', what: 'Piston AI', detail: 'Co-Founder & Head of Marketing, April to July.' },
     { when: '2026', what: 'Machine learning & data mining', detail: 'Classification, clustering and association rules.' },
