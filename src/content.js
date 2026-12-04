@@ -25,6 +25,7 @@ export const research = [
     ],
     tools: ['Python', 'TF-IDF', 'K-means', 'Cosine similarity', 'Distributed agents', 'Profiling'],
     chart: 'scaling',
+    stat: '5x', statLabel: 'faster with cosine similarity than K-means',
   },
   {
     id: 'heart',
@@ -42,6 +43,7 @@ export const research = [
     ],
     tools: ['Python', 'pandas', 'scikit-learn', 'Matplotlib'],
     chart: 'models',
+    stat: '88.9%', statLabel: 'accuracy from the simplest model',
   },
   {
     id: 'segments',
@@ -59,15 +61,33 @@ export const research = [
     tools: ['Python', 'scikit-learn', 'MLxtend (Apriori)', 'Matplotlib'],
     image: 'work/segmentation-chart.jpg',
     imageAlt: 'Elbow method curve and scatter plot of the three customer segments',
+    stat: '92%', statLabel: 'confidence on the top product bundle',
+  },
+];
+
+export const software = [
+  {
+    id: 'carnival',
+    title: '3D carnival shooting game',
+    meta: 'Solo · CPS 511 Computer Graphics · Fall 2025',
+    summary: 'A playable 3D shooting gallery written from scratch in C++ and OpenGL.',
+    text: 'Animated duck targets move along a path, a controllable gun fires bullets with collision detection, the booth and floor are texture-mapped, and a custom GLSL shader draws the bullseye rings. About 3,200 lines of C++.',
+    tools: ['C++', 'OpenGL', 'GLSL shaders', 'Texture mapping', 'Collision detection'],
+    video: 'work/carnival-game.mp4',
+    poster: 'work/carnival-game-poster.jpg',
+  },
+  {
+    id: 'voiture',
+    title: 'Voiture: ride-hailing database app',
+    meta: 'Team of 3 · CPS 510 Databases · Fall 2024',
+    summary: 'A ride-hailing system taken from an ER diagram to a working app.',
+    text: 'Designed the data model for riders, drivers, vehicles, rides, routes, payments, promotions and feedback: 11 tables normalized to 3NF and checked for BCNF. Built views and queries, shell scripts to create and populate the database, a Java JDBC interface, then a PHP web front end on Oracle.',
+    tools: ['Oracle SQL', 'ER modelling', 'Normalization', 'Java + JDBC', 'PHP', 'Bash'],
+    href: 'https://github.com/carole-youssef/Ride-and-Pick-up-DBMS',
   },
 ];
 
 export const moreOnGithub = [
-  {
-    title: 'Voiture: ride-hailing database',
-    text: 'Team of 3. ER model to an 11-table Oracle schema normalized to 3NF/BCNF, with a Java JDBC app and a PHP web interface.',
-    href: 'https://github.com/carole-youssef/Ride-and-Pick-up-DBMS',
-  },
   {
     title: 'ChatGPT usage survey analysis',
     text: 'Python analysis and charts of survey responses about ChatGPT usage.',
@@ -131,96 +151,47 @@ export const build = {
 
 export const design = [
   {
-    title: 'Triton’s Taverna: brand identity',
-    meta: 'Solo · Adobe Illustrator · 2024',
-    text: 'A full brand for a Greek seafood food truck. The concept ties Greece’s link to the sea to its mythology: a trident-and-wave logo, Greek-flag blue and white, a Greek key border, and the line “Feast like the Gods!”. Researched the audience and built a moodboard, then carried the system across a printed menu, sticker, truck wrap, Instagram story ad and web banner.',
+    title: 'Triton’s Taverna',
+    meta: 'Brand identity · Solo · Illustrator · 2024',
+    text: 'A full brand for a Greek seafood food truck. The concept ties Greece’s link to the sea to its mythology: a trident-and-wave logo, Greek-flag blue and white, a Greek key border, and the line “Feast like the Gods!”. I researched the audience and built a moodboard, then carried the system across a printed menu, sticker, truck wrap, Instagram story ad and web banner.',
     images: ['work/tritons-truck.jpg', 'work/tritons-menu.jpg', 'work/tritons-instagram.jpg', 'work/tritons-sticker.jpg'],
-    wide: true,
   },
   {
     title: '3 natural destinations in South America',
-    meta: 'Solo · Illustrated Instagram carousel · 2024',
-    text: 'A five-slide carousel for adventurous travellers, with fully illustrated landscapes of Valle de la Luna, Huascarán and Kaieteur Falls. Built with the pen tool, Shape Builder, gradient blends, custom brushes and texture effects.',
-    images: ['work/sa-1-title.jpg', 'work/sa-2-map.jpg', 'work/sa-3-valle.jpg', 'work/sa-4-huascaran.jpg', 'work/sa-5-kaieteur.jpg'],
-    wide: true,
+    meta: 'Illustrated carousel · Solo · Illustrator · 2024',
+    text: 'A five-slide Instagram carousel for adventurous travellers, with fully illustrated landscapes of Valle de la Luna, Huascarán and Kaieteur Falls. Built with the pen tool, Shape Builder, gradient blends, custom brushes and texture effects.',
+    images: ['work/sa-3-valle.jpg', 'work/sa-1-title.jpg', 'work/sa-2-map.jpg', 'work/sa-4-huascaran.jpg', 'work/sa-5-kaieteur.jpg'],
   },
   {
-    title: 'Tastify: an AI branding studio for cafés',
-    meta: 'Founder & designer · 2025',
-    text: 'Brand identity for my own studio idea: logo exploration (8 concepts), a teal and peach system with line icons, a launch carousel, and a 4-week go-to-market plan with tiered pricing.',
-    images: ['work/tastify-1.jpg', 'work/tastify-2.jpg', 'work/tastify-3.jpg'],
-    wide: true,
-  },
-  {
-    title: 'Baroness bubble tea campaign',
-    meta: 'Concept work, not affiliated with the brand · 2025',
-    text: 'A four-poster social campaign with captions and calls to action, combining generative AI imagery with Photoshop layout and brand application.',
-    images: ['work/baroness-duo.jpg', 'work/baroness-lychee.jpg', 'work/baroness-matcha.jpg', 'work/baroness-purple-yam.jpg'],
-    wide: true,
+    title: 'Tastify: an AI branding studio',
+    meta: 'Branding · Founder & designer · 2025',
+    text: 'My own studio concept: AI-assisted branding and social content for cafés. I designed the identity (8 logo concepts, a teal and peach system with line icons, a launch carousel), wrote a 4-week go-to-market plan, and produced a spec campaign for Baroness bubble tea to show the offer. Baroness is concept work, not affiliated with the brand.',
+    cover: 'work/baroness-duo.jpg',
+    images: ['work/tastify-1.jpg', 'work/tastify-2.jpg', 'work/tastify-3.jpg', 'work/baroness-duo.jpg', 'work/baroness-lychee.jpg', 'work/baroness-matcha.jpg', 'work/baroness-purple-yam.jpg'],
   },
   {
     title: 'SOAKED magazine cover',
-    meta: 'Photoshop compositing · 2025',
-    text: '“Larger Than Life” brief: a figure lounging in a giant soap bar. Wrote the creative strategy and mood board first, then composited, retouched and set the type.',
+    meta: 'Editorial · Photoshop compositing · 2025',
+    text: '“Larger Than Life” brief: a figure lounging in a giant soap bar on a pink tiled wall. I wrote the creative strategy and mood board first, then composited, retouched and set the type.',
     images: ['work/soaked-cover.jpg'],
   },
   {
     title: 'Velvet Static album cover',
-    meta: 'Concept / class piece · 2025',
-    text: 'Digital album cover composite with custom curved display type.',
+    meta: 'Editorial · Photoshop · Concept / class piece · 2025',
+    text: 'A digital album cover composite: a figure on a country road at a pink sunset, with custom curved display type.',
     images: ['work/velvet-static.jpg'],
   },
   {
-    title: 'Fantasy forest composite',
-    meta: 'Photoshop compositing · 2025',
-    text: 'A unicorn, fairies, glowing portals and a lily pond blended from many separate photos into one scene, with matched lighting and glow effects.',
-    images: ['work/fantasy-forest.jpg'],
-  },
-  {
-    title: 'Product recolour: before and after',
-    meta: 'Photoshop retouching · 2025',
-    text: 'Turned a silver key teal while keeping its metal texture and engraving, the kind of edit used for e-commerce colour variants.',
-    images: ['work/key-before.jpg', 'work/key-after.jpg'],
-  },
-  {
-    title: 'Food flat-lay composite',
-    meta: 'Photoshop compositing · 2025',
-    text: 'Placed a salad from a separate photo into an existing flat-lay so it looks shot together, matching shadows, colour and perspective. Left: original. Middle: added dish. Right: final.',
-    images: ['work/food-source-1.jpg', 'work/food-source-2.jpg', 'work/food-composite.jpg'],
-    wide: true,
-    contain: true,
-  },
-  {
-    title: 'Greetings from Egypt',
-    meta: 'Solo · Illustrator · Print-ready · 2024',
-    text: 'A heritage mini-series: a two-sided postcard (pyramids at sunset, Tutankhamun with hieroglyphs) and a Nefertiti sticker with Horus wings.',
-    images: ['work/egypt-postcard-front.jpg', 'work/egypt-postcard-back.jpg', 'work/egypt-sticker.jpg'],
-    wide: true,
-    contain: true,
-  },
-  {
-    title: 'Bloom playing card',
-    meta: 'Solo · Illustrator · 2024',
-    text: 'A card face and matching patterned back built from lotus mandala motifs.',
-    images: ['work/bloom-card-front.jpg', 'work/bloom-card-back.jpg'],
-  },
-  {
     title: 'Accessible interactive ebook',
-    meta: 'Class project · 2025',
-    text: 'EPUB3 ebook on Chelsea F.C. with embedded audio and video, a designed cover, alt text and accessibility metadata targeting WCAG 2.1 AA, checked with Ace by DAISY.',
-    images: ['work/chelsea-ebook.jpg'],
-  },
-  {
-    title: 'Café product imagery',
-    meta: 'Concept work, not affiliated with the brand · 2025',
-    text: 'Photoreal AI product shots for a café, art directed and finished with the brand’s wordmark.',
-    images: ['work/dean-strawberry.jpg'],
-  },
-  {
-    title: 'Single-line illustration',
-    meta: 'Procreate · 2025',
-    text: 'Single-line illustration designed for SMSK Zambia 2025.',
-    images: ['work/lineart-2.jpg'],
+    meta: 'Digital publishing · Class project · 2025',
+    text: 'Where design meets code: an EPUB3 ebook on the history of Chelsea F.C., built in InDesign and hand-edited in Sigil (XHTML and CSS). It embeds the anthem audio and fan video, has a designed cover and clickable table of contents, and carries alt text and full accessibility metadata targeting WCAG 2.1 AA, verified with Ace by DAISY.',
+    images: ['work/chelsea-ebook.jpg', 'work/ebook-toc.jpg', 'work/ebook-page-1.jpg', 'work/ebook-page-2.jpg'],
+    code: `<meta property="schema:accessMode">textual</meta>
+<meta property="schema:accessibilityFeature">alternativeText</meta>
+<meta property="schema:accessibilityFeature">structuralNavigation</meta>
+<meta property="schema:accessibilityFeature">tableOfContents</meta>
+<meta property="schema:accessibilityHazard">noFlashingHazard</meta>`,
+    codeLabel: 'A few lines of the accessibility metadata in the package file',
   },
 ];
 
@@ -230,3 +201,26 @@ export const skills = [
   { group: 'Product & research', items: ['Funnel analysis', 'Ad performance analysis', 'Experiment design', 'Heuristic UX review', 'Accessibility (WCAG)', 'Research writing'] },
   { group: 'Engineering', items: ['React', 'JavaScript', 'Java', 'C++ / OpenGL', 'Oracle SQL', 'Git'] },
 ];
+
+export const about = {
+  intro: [
+    'I’m Carole. I studied computer science at Toronto Metropolitan University, and somewhere between writing Python and building food-truck brands in Illustrator, I realized I didn’t want to pick a side.',
+    'The part of a project I enjoy most is the moment the data answers a question: which ad actually worked, which model you can trust, where the system slows down. Then I want to make that answer impossible to miss, with a clear chart, a strong brand or a design people want to look at.',
+    'I can lose hours getting an ad to look exactly right. But I care more about results than about pretty, so I start with the numbers and let the design follow.',
+  ],
+  facts: [
+    { k: 'Based in', v: 'Toronto, relocating to Dubai' },
+    { k: 'Studied', v: 'Computer Science, Toronto Metropolitan University' },
+    { k: 'Looking for', v: 'Data & AI research, product design, data science' },
+    { k: 'Happiest when', v: 'A messy dataset turns into one clear answer' },
+  ],
+  timeline: [
+    { when: '2024', what: 'Design & layout studies', detail: 'Brand identity, illustration and print production in Illustrator.' },
+    { when: '2024–25', what: 'Databases & data science', detail: 'Built Voiture, benchmarked a distributed recommender.' },
+    { when: '2025', what: 'Founded Tastify', detail: 'An AI-assisted branding studio concept for cafés.' },
+    { when: '2025', what: 'Photoshop & computer graphics', detail: 'Editorial composites and a 3D OpenGL game.' },
+    { when: '2026', what: 'Piston AI', detail: 'Co-Founder & Head of Marketing, April to July.' },
+    { when: '2026', what: 'Machine learning & data mining', detail: 'Classification, clustering and association rules.' },
+    { when: 'Next', what: 'Dubai', detail: 'Research, product and data roles in creative tech.' },
+  ],
+};

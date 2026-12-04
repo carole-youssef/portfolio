@@ -1,51 +1,86 @@
-// Small hand-made SVG charts. Numbers come straight from the project reports.
+import { motion } from 'framer-motion';
 
-const INK = 'var(--ink-soft)';
-const GRID = 'var(--line)';
+// Small animated charts. Numbers come straight from the project reports.
+
+export function Bars({ rows, max, min = 0, format, highlight, caption, refLine }) {
+  const pct = (v) => ((v - min) / (max - min)) * 100;
+  return (
+    <figure className="chart">
+      <div className="bars" role="img" aria-label={caption}>
+        {rows.map((r, i) => (
+          <div className="bar-row" key={r.label}>
+            <span className="bar-label">{r.label}</span>
+            <span className="bar-track">
+              <motion.span
+                className={`bar-fill ${highlight(r) ? 'hi' : ''}`}
+                initial={{ width: 0 }}
+                animate={{ width: `${pct(r.value)}%` }}
+                transition={{ duration: 0.8, delay: 0.1 + i * 0.08, ease: [0.2, 0.7, 0.2, 1] }}
+              />
+              {refLine && i === 0 && (
+                <span className="ref-line" style={{ left: `${pct(refLine.value)}%`, height: `calc(${rows.length * 100}% + ${(rows.length - 1) * 10}px)` }}>
+                  <span>{refLine.label}</span>
+                </span>
+              )}
+            </span>
+            <span className={`bar-value ${highlight(r) ? 'hi' : ''}`}>{format(r.value)}</span>
+          </div>
+        ))}
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
 
 export function ScalingChart() {
   const nodes = [1, 2, 4, 8];
   const series = [
-    { name: 'K-means', color: 'var(--accent-warm)', values: [182.1, 157.1, 109.5, 136.7] },
-    { name: 'Cosine similarity', color: 'var(--accent-cool)', values: [37.2, 34.4, 28.4, 23.5] },
+    { name: 'K-means', cls: 'navy', values: [182.1, 157.1, 109.5, 136.7] },
+    { name: 'Cosine similarity', cls: 'blue', values: [37.2, 34.4, 28.4, 23.5] },
   ];
-  const W = 520, H = 280, L = 48, R = 20, T = 20, B = 44;
+  const W = 520, H = 260, L = 44, R = 16, T = 18, B = 36;
   const x = (i) => L + (i * (W - L - R)) / (nodes.length - 1);
   const y = (v) => T + (1 - v / 200) * (H - T - B);
   return (
     <figure className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="scaling-title">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="scaling-title" className="line-chart">
         <title id="scaling-title">
           Average run time by number of nodes. K-means: 182, 157, 110, 137 seconds. Cosine similarity: 37, 34, 28, 24 seconds.
         </title>
         {[0, 50, 100, 150, 200].map((v) => (
           <g key={v}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={GRID} />
-            <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill={INK}>{v}s</text>
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="grid" />
+            <text x={L - 8} y={y(v) + 4} textAnchor="end" className="tick">{v}s</text>
           </g>
         ))}
         {nodes.map((n, i) => (
-          <text key={n} x={x(i)} y={H - B + 20} textAnchor="middle" fontSize="11" fill={INK}>
+          <text key={n} x={x(i)} y={H - 10} textAnchor="middle" className="tick">
             {n} node{n > 1 ? 's' : ''}
           </text>
         ))}
-        {series.map((s) => (
-          <g key={s.name}>
-            <polyline
+        {series.map((s, si) => (
+          <g key={s.name} className={s.cls}>
+            <motion.polyline
               fill="none"
-              stroke={s.color}
               strokeWidth="2.5"
               points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')}
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.1, delay: 0.2 + si * 0.3 }}
             />
             {s.values.map((v, i) => (
-              <circle key={i} cx={x(i)} cy={y(v)} r="4" fill={s.color} />
+              <motion.circle
+                key={i} cx={x(i)} cy={y(v)} r="4.5"
+                initial={{ scale: 0 }} animate={{ scale: 1 }}
+                transition={{ delay: 0.3 + si * 0.3 + i * 0.25 }}
+              >
+                <title>{`${s.name}, ${nodes[i]} node${nodes[i] > 1 ? 's' : ''}: ${v} s`}</title>
+              </motion.circle>
             ))}
-            <text x={x(3) - 6} y={y(s.values[3]) - 12} textAnchor="end" fontSize="12" fontWeight="600" fill={s.color}>
-              {s.name}
-            </text>
+            <text x={x(3) - 4} y={y(s.values[3]) - 12} textAnchor="end" className="series-label">{s.name}</text>
           </g>
         ))}
-        <text x={x(2)} y={y(109.5) + 22} textAnchor="middle" fontSize="11" fill={INK}>fastest at 4</text>
+        <text x={x(2)} y={y(109.5) + 22} textAnchor="middle" className="tick strong">fastest at 4 nodes</text>
       </svg>
       <figcaption>Average run time as worker nodes are added. K-means gets slower past 4 nodes.</figcaption>
     </figure>
@@ -53,71 +88,65 @@ export function ScalingChart() {
 }
 
 export function ModelsChart() {
-  const models = [
-    ['Logistic Regression', 88.89],
-    ['SVM', 88.89],
-    ['Random Forest', 86.67],
-    ['KNN', 84.44],
-    ['Decision Tree', 70.0],
+  const rows = [
+    { label: 'Logistic Regression', value: 88.89 },
+    { label: 'SVM', value: 88.89 },
+    { label: 'Random Forest', value: 86.67 },
+    { label: 'KNN', value: 84.44 },
+    { label: 'Decision Tree', value: 70.0 },
   ];
-  const W = 520, rowH = 38, L = 150, R = 56, T = 8;
-  const H = T + models.length * rowH + 8;
-  const w = (v) => ((v - 50) / 50) * (W - L - R);
   return (
-    <figure className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="models-title">
-        <title id="models-title">
-          Test accuracy by model: Logistic Regression 88.9%, SVM 88.9%, Random Forest 86.7%, KNN 84.4%, Decision Tree 70.0%.
-        </title>
-        {models.map(([name, v], i) => {
-          const top = T + i * rowH;
-          const best = v > 88;
-          return (
-            <g key={name}>
-              <text x={L - 10} y={top + 20} textAnchor="end" fontSize="12" fill={INK}>{name}</text>
-              <rect x={L} y={top + 6} width={w(v)} height="20" rx="4" fill={best ? 'var(--accent-cool)' : 'var(--line-strong)'} />
-              <text x={L + w(v) + 8} y={top + 20} fontSize="12" fontWeight={best ? 700 : 400} fill="var(--ink)">
-                {v.toFixed(1)}%
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      <figcaption>Test accuracy of five classifiers (axis starts at 50%).</figcaption>
-    </figure>
+    <Bars
+      rows={rows}
+      min={50}
+      max={100}
+      format={(v) => `${v.toFixed(1)}%`}
+      highlight={(r) => r.value > 88}
+      caption="Test accuracy of five classifiers (axis starts at 50%)."
+    />
   );
 }
 
 export function CplChart({ data, average }) {
-  const W = 520, rowH = 32, L = 130, R = 64, T = 8;
-  const H = T + data.length * rowH + 30;
-  const max = 160;
-  const w = (v) => (v / max) * (W - L - R);
-  const avgX = L + w(average);
+  return (
+    <Bars
+      rows={data}
+      max={160}
+      format={(v) => `$${v.toFixed(0)}`}
+      highlight={(r) => r.win}
+      refLine={{ value: average, label: `avg $${average.toFixed(0)}` }}
+      caption="Cost per lead (CAD) for past Meta ads, Dec 2025 to Jan 2026. Lower is better."
+    />
+  );
+}
+
+export function SchemaDiagram() {
+  const boxes = [
+    ['Passenger', 20, 20], ['Ride', 200, 20], ['Driver', 380, 20],
+    ['Payment', 20, 130], ['Route', 200, 130], ['Vehicle', 380, 130],
+    ['Promotion', 20, 240], ['Feedback', 200, 240], ['+ 3 more', 380, 240],
+  ];
+  const links = [[0, 1], [1, 2], [1, 3], [1, 4], [2, 5], [3, 6], [1, 7]];
+  const c = (i) => [boxes[i][1] + 60, boxes[i][2] + 20];
   return (
     <figure className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="cpl-title">
-        <title id="cpl-title">
-          Cost per lead by past ad. {data.map((d) => `${d.label} $${d.value.toFixed(2)}`).join(', ')}. Account average ${average}.
-        </title>
-        {data.map((d, i) => {
-          const top = T + i * rowH;
+      <svg viewBox="0 0 520 290" role="img" aria-label="Simplified entity diagram of the Voiture database" className="schema">
+        {links.map(([a, b], i) => {
+          const [x1, y1] = c(a);
+          const [x2, y2] = c(b);
           return (
-            <g key={d.label}>
-              <text x={L - 10} y={top + 18} textAnchor="end" fontSize="12" fill={INK}>{d.label}</text>
-              <rect x={L} y={top + 5} width={w(d.value)} height="18" rx="4" fill={d.win ? 'var(--accent-cool)' : 'var(--line-strong)'} />
-              <text x={L + w(d.value) + 8} y={top + 18} fontSize="12" fontWeight={d.win ? 700 : 400} fill="var(--ink)">
-                ${d.value.toFixed(0)}
-              </text>
-            </g>
+            <motion.line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }} />
           );
         })}
-        <line x1={avgX} x2={avgX} y1={T} y2={H - 24} stroke="var(--accent-warm)" strokeDasharray="4 4" strokeWidth="1.5" />
-        <text x={avgX} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--accent-warm)">
-          average ${average.toFixed(0)}
-        </text>
+        {boxes.map(([name, x, y], i) => (
+          <motion.g key={name} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+            <rect x={x} y={y} width="120" height="40" rx="8" className={name === 'Ride' ? 'core' : ''} />
+            <text x={x + 60} y={y + 25} textAnchor="middle">{name}</text>
+          </motion.g>
+        ))}
       </svg>
-      <figcaption>Cost per lead (CAD) for past Meta ads, Dec 2025 to Jan 2026. Lower is better.</figcaption>
+      <figcaption>Core of the 11-table schema. Every ride links passengers, drivers, routes and payments.</figcaption>
     </figure>
   );
 }
