@@ -216,8 +216,8 @@ export const about = {
   ],
   facts: [
     { k: 'Based in', v: 'Toronto, Canada' },
+    { k: 'Graduated', v: 'Computer Science, Toronto Metropolitan University' },
     { k: 'Happiest when', v: 'I’m with my friends and family' },
-    { k: 'You’ll find me', v: 'Serving at church or planning something with OCSA' },
     { k: 'In three words', v: 'Creative, bubbly, social' },
   ],
   timeline: [
