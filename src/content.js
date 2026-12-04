@@ -166,7 +166,7 @@ export const design = [
     title: '3 natural destinations in South America',
     meta: 'Illustrated carousel · Solo · Illustrator · 2024',
     text: 'A five-slide Instagram carousel for adventurous travellers, with fully illustrated landscapes of Valle de la Luna, Huascarán and Kaieteur Falls. Built with the pen tool, Shape Builder, gradient blends, custom brushes and texture effects.',
-    images: ['work/sa-3-valle.jpg', 'work/sa-1-title.jpg', 'work/sa-2-map.jpg', 'work/sa-4-huascaran.jpg', 'work/sa-5-kaieteur.jpg'],
+    images: ['work/sa-1-title.jpg', 'work/sa-2-map.jpg', 'work/sa-3-valle.jpg', 'work/sa-4-huascaran.jpg', 'work/sa-5-kaieteur.jpg'],
   },
   {
     title: 'Tastify: AI branding studio concept',
