@@ -219,6 +219,23 @@ button { font: inherit; color: inherit; }
 .hero-copy { position: sticky; top: 150px; }
 .hero-copy h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); margin-bottom: 1.4rem; }
 .about-text p { font-size: 1.08rem; color: var(--ink-2); }
+.what-i-do { font-family: var(--hand); font-size: 1.6rem; line-height: 1.25; color: var(--navy); margin: -0.4rem 0 1.2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
+.community { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.6rem; align-items: stretch; }
+.community-main { position: relative; background: var(--paper); box-shadow: var(--shadow); padding: 1.8rem 1.8rem 1.6rem; transform: rotate(-0.6deg); }
+.community-role { font-family: var(--hand); font-size: 1.4rem; color: var(--blue); line-height: 1; }
+.community-main h3 { margin: 0.4rem 0 1rem; }
+.community-events { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.community-events li { padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--blue-soft); font-weight: 500; font-size: 0.92rem; }
+.community-stat { background: var(--navy); color: #e3eaf2; display: grid; align-content: center; justify-items: center; text-align: center; padding: 1.6rem; transform: rotate(1.2deg); box-shadow: var(--shadow); }
+.big-num { font-family: var(--hand); font-weight: 700; font-size: clamp(3rem, 6vw, 4.4rem); color: #fff; line-height: 1; }
+.kanban { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; background: var(--paper); padding: 1.6rem 1.2rem 1.4rem; box-shadow: var(--shadow); }
+.kan-col { display: grid; gap: 0.5rem; align-content: start; }
+.kan-head { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); padding-bottom: 0.3rem; border-bottom: 2px solid var(--line); }
+.kan-card { font-family: var(--hand); font-size: 1.25rem; line-height: 1.1; padding: 0.7rem 0.6rem; background: #f7f9fb; box-shadow: 0 1px 2px rgba(43, 55, 71, 0.12); }
+.kan-card.c0 { background: #eef2f6; transform: rotate(-1deg); }
+.kan-card.c1 { background: #dfe8f1; transform: rotate(1deg); }
+.kan-card.c2 { background: #d2deeb; text-decoration: line-through; text-decoration-color: rgba(63, 82, 105, 0.5); }
 .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.8rem; }
 .note-card { padding: 0.9rem 1rem; background: #f7f9fb; box-shadow: var(--shadow); display: grid; gap: 0.1rem; transform: rotate(var(--r, -1deg)); }
 .note-card.n1 { --r: 1.2deg; background: #e7eef5; }
@@ -258,6 +275,7 @@ button { font: inherit; color: inherit; }
   .card-grid.three { grid-template-columns: minmax(0, 1fr); }
   .feature, .ad-viewer, .home-hero { grid-template-columns: minmax(0, 1fr); }
   .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .community { grid-template-columns: minmax(0, 1fr); }
   .hero-photo { max-width: 460px; width: 100%; margin: 0 auto; }
   .hero-copy { position: static; }
   .feature.flip > :first-child { order: 0; }
@@ -283,3 +301,13 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   .design-tile, .door, .btn { transition: none; }
 }
+
+.ps-demo { position: relative; background: var(--paper); box-shadow: var(--shadow); padding: 1.6rem 1.4rem 1.4rem; display: grid; gap: 1rem; }
+.ps-form { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.ps-form label { display: grid; gap: 0.3rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); flex: 1; min-width: 8rem; }
+.ps-form select { font: inherit; font-size: 0.95rem; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--ink); padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: #f7f9fb; }
+.ps-result { background: #fff; padding: 0.7rem 0.7rem 0; box-shadow: 0 4px 14px rgba(43, 55, 71, 0.16); width: min(100%, 300px); justify-self: center; margin: 0; }
+.ps-result img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ps-result figcaption { font-family: var(--hand); font-size: 1.35rem; text-align: center; padding: 0.4rem 0 0.6rem; color: var(--ink); }
+.ps-sql { margin: 0; background: var(--navy); color: #e3eaf2; font-size: 0.78rem; padding: 0.8rem 1rem; border-radius: 8px; overflow-x: auto; }
+.hint { font-family: var(--hand); font-size: 1.25rem; color: var(--blue); }

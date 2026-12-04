@@ -1,9 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
-  FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiArrowRight, FiX, FiChevronLeft, FiChevronRight, FiPlay,
+  FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiArrowRight, FiX, FiChevronLeft, FiChevronRight, FiPlay, FiFileText,
 } from 'react-icons/fi';
-import { profile, research, software, moreOnGithub, piston, design, skills, about } from './content';
+import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch } from './content';
 import { ScalingChart, ModelsChart, CplChart, SchemaDiagram } from './components/Charts';
 
 const TABS = [
@@ -146,6 +146,39 @@ function GameVideo({ p }) {
   );
 }
 
+function PhotoSearchDemo() {
+  const locs = [...new Set(photoSearch.photos.map((p) => p.location))];
+  const [loc, setLoc] = useState(locs[0]);
+  const years = [...new Set(photoSearch.photos.filter((p) => p.location === loc).map((p) => p.year))];
+  const [year, setYear] = useState(years[0]);
+  const y = years.includes(year) ? year : years[0];
+  const hit = photoSearch.photos.find((p) => p.location === loc && p.year === y);
+  return (
+    <div className="ps-demo">
+      <span className="tape" aria-hidden />
+      <div className="ps-form">
+        <label>Location
+          <select value={loc} onChange={(e) => setLoc(e.target.value)}>
+            {locs.map((l) => <option key={l}>{l}</option>)}
+          </select>
+        </label>
+        <label>Year
+          <select value={y} onChange={(e) => setYear(Number(e.target.value))}>
+            {years.map((v) => <option key={v}>{v}</option>)}
+          </select>
+        </label>
+      </div>
+      <AnimatePresence mode="wait">
+        <motion.figure key={hit.src} className="ps-result" initial={{ opacity: 0, rotate: -3, y: 10 }} animate={{ opacity: 1, rotate: 1.5, y: 0 }} exit={{ opacity: 0, y: -6 }}>
+          <img src={hit.src} alt={`${hit.subject}, ${hit.location}`} loading="lazy" />
+          <figcaption>{hit.subject}, {hit.year}</figcaption>
+        </motion.figure>
+      </AnimatePresence>
+      <pre className="ps-sql"><code>{photoSearch.sql}</code></pre>
+    </div>
+  );
+}
+
 function Software() {
   const [game, voiture] = software;
   return (
@@ -170,6 +203,40 @@ function Software() {
           <a className="text-link" href={voiture.href} target="_blank" rel="noopener noreferrer">
             View the code on GitHub <FiArrowUpRight aria-hidden />
           </a>
+        </div>
+      </div>
+      <div className="feature">
+        <div className="kanban" aria-label="Sample of the project board">
+          <span className="tape" aria-hidden />
+          {Object.entries(brs.board).map(([col, items], ci) => (
+            <div className="kan-col" key={col}>
+              <span className="kan-head">{col}</span>
+              {items.map((it, i) => (
+                <motion.span key={it} className={`kan-card c${ci}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + ci * 0.15 + i * 0.08 }}>
+                  {it}
+                </motion.span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="feature-text">
+          <p className="meta">{brs.meta}</p>
+          <h3>{brs.title}</h3>
+          <p>{brs.text}</p>
+          <Tags items={brs.tools} />
+          <a className="text-link" href={brs.href} target="_blank" rel="noopener noreferrer">
+            Project overview on GitHub <FiArrowUpRight aria-hidden />
+          </a>
+        </div>
+      </div>
+      <div className="feature">
+        <PhotoSearchDemo />
+        <div className="feature-text">
+          <p className="meta">{photoSearch.meta}</p>
+          <h3>{photoSearch.title}</h3>
+          <p>{photoSearch.text}</p>
+          <Tags items={photoSearch.tools} />
+          <p className="hint">Give the search a try. It runs on the same data as the original.</p>
         </div>
       </div>
       <div className="card-grid two">
@@ -373,6 +440,15 @@ function About({ go }) {
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
             I’m Carole, a creative, bubbly people person who loves making things.
           </motion.h1>
+          <motion.p className="what-i-do" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
+            I design brands and visuals, and I’m fluent in data. I’m looking for creative, product and data roles.
+          </motion.p>
+          <div className="hero-actions">
+            <a className="btn primary" href={`mailto:${profile.email}`}><FiMail aria-hidden /> Email me</a>
+            {profile.resumes.map((r) => (
+              <a key={r.href} className="btn" href={r.href} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden /> {r.label}</a>
+            ))}
+          </div>
           <div className="about-text">
             {about.intro.map((t) => <p key={t}>{t}</p>)}
           </div>
@@ -383,6 +459,24 @@ function About({ go }) {
                 <span className="note-v">{f.v}</span>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-block">
+        <h2 className="hand-head">my community</h2>
+        <div className="community">
+          <div className="community-main">
+            <span className="tape" aria-hidden />
+            <p className="community-role">{community.role}</p>
+            <h3>{community.title}</h3>
+            <ul className="community-events">
+              {community.events.map((e) => <li key={e}>{e}</li>)}
+            </ul>
+          </div>
+          <div className="community-stat">
+            <span className="big-num">{community.reach}</span>
+            <span>{community.reachLabel}</span>
           </div>
         </div>
       </section>
@@ -450,7 +544,9 @@ function ContactLinks() {
       {profile.email && <a className="btn primary" href={`mailto:${profile.email}`}><FiMail aria-hidden /> {profile.email}</a>}
       <a className="btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><FiLinkedin aria-hidden /> LinkedIn</a>
       <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden /> GitHub</a>
-      {profile.resume && <a className="btn" href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>}
+      {profile.resumes.map((r) => (
+        <a key={r.href} className="btn" href={r.href} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden /> {r.label}</a>
+      ))}
     </div>
   );
 }

@@ -10,8 +10,11 @@ export const profile = {
   name: 'Carole Youssef',
   linkedin: 'https://www.linkedin.com/in/carole-youssef/',
   github: 'https://github.com/carole-youssef',
-  email: '', // TODO: add your email, e.g. 'you@domain.com'. The Email button hides while this is empty.
-  resume: '', // TODO: drop your resume in /public (e.g. /Carole-Youssef-Resume.pdf) and put the path here.
+  email: 'carole.syoussef@gmail.com',
+  resumes: [
+    { label: 'Resume: Design', href: 'Carole-Youssef-Resume-Product-Design.pdf' },
+    { label: 'Resume: Research', href: 'Carole-Youssef-Resume-Research.pdf' },
+  ],
 };
 
 export const research = [
@@ -93,6 +96,19 @@ export const software = [
   },
 ];
 
+export const brs = {
+  title: 'Bug Report System',
+  meta: 'Team of 5 · CPS 406 Software Engineering',
+  text: 'A web app where developers log in, file bugs, close them when fixed and get email updates at each stage, with a chart of how often bugs happen. We ran it as a real Agile project: a prioritized product backlog of user stories, task breakdowns, effort estimates versus actuals, a team velocity chart, revised estimates between iterations, and a full test plan.',
+  tools: ['React', 'Firebase', 'Tailwind CSS', 'Vite', 'React Router', 'Agile / Scrum', 'Test planning'],
+  href: 'https://github.com/carole-youssef/cps406',
+  board: {
+    'Backlog': ['Bug frequency chart', 'Email on close'],
+    'In progress': ['Submit a bug report'],
+    'Done': ['Log in', 'Product backlog', 'Test plan'],
+  },
+};
+
 export const moreOnGithub = [
   {
     title: 'ChatGPT usage survey analysis',
@@ -163,6 +179,13 @@ export const design = [
     images: ['work/tritons-truck.jpg', 'work/tritons-menu.jpg', 'work/tritons-instagram.jpg', 'work/tritons-sticker.jpg'],
   },
   {
+    title: 'Piston AI: brand & ad campaign',
+    meta: 'Real startup work · Co-Founder & Head of Marketing · 2026',
+    text: 'The brand system I built for an AI phone-receptionist startup: “AI Front Office” positioning, voice rules, a charcoal and neon-green palette with Inter and Roboto Mono, and 13+ static ads that rebuilt the best-performing past angles. Ad imagery was produced with AI tools under my art direction. The full data story is in the Product & Marketing tab.',
+    cover: 'work/piston-ad-receptionist.jpg',
+    images: ['work/piston-ad-receptionist.jpg', 'work/piston-three-mistakes.jpg', 'work/piston-ad-capacity.jpg', 'work/piston-callcenter.jpg', 'work/piston-ad-omnichannel.jpg', 'work/piston-ad-answer-first.jpg'],
+  },
+  {
     title: '3 natural destinations in South America',
     meta: 'Illustrated carousel · Solo · Illustrator · 2024',
     text: 'A five-slide Instagram carousel for adventurous travellers, with fully illustrated landscapes of Valle de la Luna, Huascarán and Kaieteur Falls. Built with the pen tool, Shape Builder, gradient blends, custom brushes and texture effects.',
@@ -208,10 +231,18 @@ export const skills = [
   { group: 'Engineering', items: ['React', 'JavaScript', 'Java', 'C++ / OpenGL', 'Oracle SQL', 'Git'] },
 ];
 
+export const community = {
+  title: 'Orthodox Christian Student Association',
+  role: 'Executive · affiliated with U of T',
+  reach: '60–100',
+  reachLabel: 'people per event',
+  events: ['Sip & Seek nights', 'Study halls', 'On-campus liturgies', 'Collabs with other student associations at York and U of T'],
+};
+
 export const about = {
   intro: [
     'I’m happiest surrounded by my friends and family, and I’m usually the one who reaches out first. New face in the room? Group chat gone quiet? I’m probably already saying hi.',
-    'Faith and community are a big part of who I am. I love serving in my church, and I’ve been an executive with the Orthodox Christian Student Association, affiliated with U of T, where I help bring students together.',
+    'Faith and community are a big part of who I am. I love serving in my church, and as an executive with the Orthodox Christian Student Association, affiliated with U of T, I help run events that bring 60 to 100 students together each time.',
     'I’m creative to my core. Designing a poster, illustrating a scene, getting the colours on a brand just right: that’s how I recharge. I also studied computer science, so there’s a curious, techy side to everything I make.',
   ],
   facts: [
@@ -228,5 +259,21 @@ export const about = {
     { when: '2026', what: 'Piston AI', detail: 'Co-Founder & Head of Marketing, April to July.' },
     { when: '2026', what: 'Machine learning & data mining', detail: 'Classification, clustering and association rules.' },
     { when: 'Next', what: 'What’s next', detail: 'Research, product and data roles in creative tech.' },
+  ],
+};
+
+export const photoSearch = {
+  title: 'Photo search: a PHP and MySQL web app',
+  meta: 'Web Systems · CPS 530 coursework',
+  text: 'A small database-backed site: I designed a Photographs table, seeded it from PHP, and built pages that list every photo, filter by place, pull a random pick with a live count, and search by location and year. The search fills its dropdowns from the data and uses prepared statements so user input never touches the SQL directly.',
+  tools: ['PHP', 'MySQL', 'Prepared statements', 'HTML / CSS', 'JavaScript', 'React (final lab)'],
+  sql: 'SELECT * FROM Photographs\nWHERE location = ? AND YEAR(date_taken) = ?',
+  photos: [
+    { subject: 'Pyramids', location: 'Egypt', year: 2009, src: 'work/photo-egypt.jpg' },
+    { subject: 'Louvre', location: 'Paris', year: 2015, src: 'work/photo-paris.jpg' },
+    { subject: 'Temple', location: 'Japan', year: 2017, src: 'work/photo-japan.jpg' },
+    { subject: 'Stonehenge', location: 'England', year: 2018, src: 'work/photo-england.jpg' },
+    { subject: 'Rome', location: 'Italy', year: 2020, src: 'work/photo-italy.jpg' },
+    { subject: 'Toronto', location: 'Ontario', year: 2020, src: 'work/photo-ontario.jpg' },
   ],
 };
