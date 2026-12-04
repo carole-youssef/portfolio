@@ -1,6 +1,7 @@
 // All site copy lives here so it's easy to edit without touching layout code.
 
 export const profile = {
+  photo: '', // TODO: put your photo in public/work/ (e.g. 'work/carole.jpg'). A placeholder shows until then.
   name: 'Carole Youssef',
   linkedin: 'https://www.linkedin.com/in/carole-youssef/',
   github: 'https://github.com/carole-youssef',
@@ -204,12 +205,12 @@ export const skills = [
 
 export const about = {
   intro: [
-    'I’m Carole. I studied computer science at Toronto Metropolitan University, and somewhere between writing Python and building food-truck brands in Illustrator, I realized I didn’t want to pick a side.',
+    'I studied computer science at Toronto Metropolitan University, and somewhere between writing Python and building food-truck brands in Illustrator, I realized I didn’t want to pick a side.',
     'The part of a project I enjoy most is the moment the data answers a question: which ad actually worked, which model you can trust, where the system slows down. Then I want to make that answer impossible to miss, with a clear chart, a strong brand or a design people want to look at.',
     'I can lose hours getting an ad to look exactly right. But I care more about results than about pretty, so I start with the numbers and let the design follow.',
   ],
   facts: [
-    { k: 'Based in', v: 'Toronto, relocating to Dubai' },
+    { k: 'Based in', v: 'Toronto, Canada' },
     { k: 'Studied', v: 'Computer Science, Toronto Metropolitan University' },
     { k: 'Looking for', v: 'Data & AI research, product design, data science' },
     { k: 'Happiest when', v: 'A messy dataset turns into one clear answer' },
@@ -221,6 +222,6 @@ export const about = {
     { when: '2025', what: 'Photoshop & computer graphics', detail: 'Editorial composites and a 3D OpenGL game.' },
     { when: '2026', what: 'Piston AI', detail: 'Co-Founder & Head of Marketing, April to July.' },
     { when: '2026', what: 'Machine learning & data mining', detail: 'Classification, clustering and association rules.' },
-    { when: 'Next', what: 'Dubai', detail: 'Research, product and data roles in creative tech.' },
+    { when: 'Next', what: 'What’s next', detail: 'Research, product and data roles in creative tech.' },
   ],
 };

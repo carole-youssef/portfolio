@@ -7,17 +7,17 @@ import { profile, research, software, moreOnGithub, piston, design, skills, abou
 import { ScalingChart, ModelsChart, CplChart, SchemaDiagram } from './components/Charts';
 
 const TABS = [
+  { id: 'about', label: 'About me' },
   { id: 'ai-data', label: 'AI & Data' },
   { id: 'software', label: 'Software' },
   { id: 'product', label: 'Product & Marketing' },
   { id: 'design', label: 'Design' },
-  { id: 'about', label: 'About me' },
 ];
 const charts = { scaling: ScalingChart, models: ModelsChart };
 
 function readHash() {
   const h = window.location.hash.replace('#', '');
-  return TABS.some((t) => t.id === h) ? h : 'ai-data';
+  return TABS.some((t) => t.id === h) ? h : 'about';
 }
 
 function useHashTab() {
@@ -67,9 +67,10 @@ function Sheet({ open, onClose, children, label }) {
   );
 }
 
-function PanelIntro({ title, text }) {
+function PanelIntro({ title, text, scribble }) {
   return (
     <div className="panel-intro">
+      {scribble && <p className="scribble">{scribble}</p>}
       <h2>{title}</h2>
       <p>{text}</p>
     </div>
@@ -86,6 +87,7 @@ function AiData() {
   return (
     <>
       <PanelIntro
+        scribble="the nerdy side"
         title="Questions I’ve answered with data"
         text="Each project starts with a real question. Open one to see how I tested it and what I found, limits included."
       />
@@ -93,9 +95,10 @@ function AiData() {
         {research.map((r, i) => (
           <motion.button
             key={r.id} className="card project-card" onClick={() => setOpen(r.id)}
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}
-            whileHover={{ y: -4 }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0, rotate: [-1.5, 1, -0.8][i] }} transition={{ delay: i * 0.07 }}
+            whileHover={{ y: -4, rotate: 0 }}
           >
+            <span className="tape" aria-hidden />
             <span className="stat">{r.stat}</span>
             <span className="stat-label">{r.statLabel}</span>
             <span className="card-title">{r.title}</span>
@@ -130,7 +133,7 @@ function AiData() {
 function GameVideo({ p }) {
   const [playing, setPlaying] = useState(false);
   return (
-    <div className="video-wrap">
+    <div className="video-wrap polaroid-frame">
       {playing ? (
         <video src={p.video} poster={p.poster} controls autoPlay muted playsInline aria-label="Gameplay recording of the 3D carnival game" />
       ) : (
@@ -147,7 +150,7 @@ function Software() {
   const [game, voiture] = software;
   return (
     <>
-      <PanelIntro title="Things I’ve built" text="Graphics, databases and the code underneath the ideas." />
+      <PanelIntro scribble="I like making things move" title="Things I’ve built" text="Graphics, databases and the code underneath the ideas." />
       <div className="feature">
         <GameVideo p={game} />
         <div className="feature-text">
@@ -195,7 +198,7 @@ function Product() {
   const lists = { found: piston.found, did: piston.did };
   return (
     <>
-      <PanelIntro title={piston.title} text={piston.meta} />
+      <PanelIntro scribble="where the data met the design" title={piston.title} text={piston.meta} />
       <div className="kpis">
         {[
           ['$3.9K', 'past ad spend analysed'],
@@ -231,7 +234,7 @@ function Product() {
         <CplChart data={piston.cpl} average={piston.average} />
       </div>
       <div className="ad-viewer">
-        <div className="ad-stage">
+        <div className="ad-stage polaroid-frame">
           <AnimatePresence mode="wait">
             <motion.img key={ad} src={piston.images[ad].src} alt={piston.images[ad].alt}
               initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
@@ -271,18 +274,18 @@ function Design() {
   }, [d, move]);
   return (
     <>
-      <PanelIntro title="Selected design work" text="Brand systems, illustration, editorial covers and an accessible ebook. Click any piece to see the full set." />
+      <PanelIntro scribble="the creative side" title="Selected design work" text="Brand systems, illustration, editorial covers and an accessible ebook. Click any piece to see the full set." />
       <div className="design-grid">
         {design.map((p, i) => (
           <motion.button
             key={p.title} className={`design-tile t${i}`} onClick={() => show(i)}
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
+            initial={{ opacity: 0, y: 16, rotate: 0 }} animate={{ opacity: 1, y: 0, rotate: [-2, 2.5, -1.5, 3, -3, 1.5][i % 6] }}
+            whileHover={{ rotate: 0, y: -4, scale: 1.02, zIndex: 2 }} transition={{ delay: i * 0.06 }}
           >
-            <img src={p.cover || p.images[0]} alt="" loading="lazy" />
-            <span className="tile-info">
-              <span className="tile-title">{p.title}</span>
-              <span className="tile-meta">{p.meta}{p.images.length > 1 ? ` · ${p.images.length} pieces` : ''}</span>
-            </span>
+            <span className="tape" aria-hidden />
+            <span className="tile-img"><img src={p.cover || p.images[0]} alt="" loading="lazy" /></span>
+            <span className="tile-title">{p.title}</span>
+            <span className="tile-meta">{p.meta}{p.images.length > 1 ? ` · ${p.images.length} pieces` : ''}</span>
           </motion.button>
         ))}
       </div>
@@ -318,50 +321,117 @@ function Design() {
   );
 }
 
-/* ---------- About ---------- */
+/* ---------- About (home) ---------- */
 
-function About() {
+function Polaroid({ src, caption, tilt = -3, children, className = '' }) {
+  return (
+    <figure className={`polaroid ${className}`} style={{ '--tilt': `${tilt}deg` }}>
+      <span className="tape" aria-hidden />
+      <div className="polaroid-img">{src ? <img src={src} alt={caption} /> : children}</div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+function MiniChart() {
+  return (
+    <svg viewBox="0 0 200 150" className="mini-chart" aria-hidden>
+      <rect width="200" height="150" fill="#f4f7fa" />
+      {[30, 60, 90, 120].map((y) => <line key={y} x1="16" x2="186" y1={y} y2={y} stroke="#dde5ee" />)}
+      <polyline points="20,40 75,58 130,88 185,64" fill="none" stroke="#4d6178" strokeWidth="3" />
+      <polyline points="20,118 75,120 130,124 185,128" fill="none" stroke="#8aa3bf" strokeWidth="3" />
+      {[[20, 40], [75, 58], [130, 88], [185, 64]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="4" fill="#4d6178" />)}
+    </svg>
+  );
+}
+
+const DOORS = [
+  { id: 'ai-data', label: 'AI & Data', note: 'questions I answered with data', tilt: -4, chart: true },
+  { id: 'software', label: 'Software', note: 'things I built', tilt: 3, src: 'work/carnival-game-poster.jpg' },
+  { id: 'product', label: 'Product & Marketing', note: 'the Piston AI story', tilt: -2, src: 'work/piston-three-mistakes.jpg' },
+  { id: 'design', label: 'Design', note: 'brands, covers & an ebook', tilt: 4, src: 'work/tritons-truck.jpg' },
+];
+
+function About({ go }) {
   const [group, setGroup] = useState(skills[0].group);
   return (
     <>
-      <div className="about">
-        <div className="about-text">
-          <h2>Logic and creativity, on purpose.</h2>
-          {about.intro.map((t) => <p key={t}>{t}</p>)}
+      <section className="home-hero">
+        <motion.div className="hero-photo" initial={{ opacity: 0, rotate: -8, y: 20 }} animate={{ opacity: 1, rotate: 0, y: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
+          <Polaroid src={profile.photo} caption="hi, it’s me!" tilt={-4} className="big">
+            <div className="photo-placeholder"><span>CY</span></div>
+          </Polaroid>
+          <Polaroid src="work/tritons-truck.jpg" caption="Triton’s Taverna" tilt={7} className="small s1" />
+          <Polaroid src="work/soaked-cover.jpg" caption="SOAKED" tilt={-9} className="small s2" />
+        </motion.div>
+        <div className="hero-copy">
+          <motion.p className="scribble" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>hello there,</motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+            I’m Carole. I find the answer in the data, then design how people see it.
+          </motion.h1>
+          <div className="about-text">
+            {about.intro.map((t) => <p key={t}>{t}</p>)}
+          </div>
+          <div className="notes">
+            {about.facts.map((f, i) => (
+              <motion.div key={f.k} className={`note-card n${i}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.08 }} whileHover={{ rotate: 0, y: -3 }}>
+                <span className="note-k">{f.k}</span>
+                <span className="note-v">{f.v}</span>
+              </motion.div>
+            ))}
+          </div>
         </div>
-        <dl className="facts">
-          {about.facts.map((f) => (
-            <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>
-          ))}
-        </dl>
-      </div>
+      </section>
 
-      <h3 className="sub-head">The path so far</h3>
-      <ol className="timeline">
-        {about.timeline.map((t, i) => (
-          <motion.li key={t.what} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
-            <span className="when">{t.when}</span>
-            <span className="what">{t.what}</span>
-            <span className="detail-line">{t.detail}</span>
-          </motion.li>
-        ))}
-      </ol>
-
-      <h3 className="sub-head">Toolbox</h3>
-      <div className="stepper" role="tablist" aria-label="Skill groups">
-        {skills.map((s) => (
-          <button key={s.group} role="tab" aria-selected={group === s.group} className={group === s.group ? 'on' : ''} onClick={() => setGroup(s.group)}>
-            {s.group}
-          </button>
-        ))}
-      </div>
-      <AnimatePresence mode="wait">
-        <motion.ul key={group} className="tags big" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          {skills.find((s) => s.group === group).items.map((t, i) => (
-            <motion.li key={t} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>{t}</motion.li>
+      <section className="home-block">
+        <h2 className="hand-head">the path so far</h2>
+        <ol className="timeline">
+          {about.timeline.map((t, i) => (
+            <motion.li key={t.what} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
+              <span className="when">{t.when}</span>
+              <span className="what">{t.what}</span>
+              <span className="detail-line">{t.detail}</span>
+            </motion.li>
           ))}
-        </motion.ul>
-      </AnimatePresence>
+        </ol>
+      </section>
+
+      <section className="home-block">
+        <h2 className="hand-head">my toolbox</h2>
+        <div className="stepper" role="tablist" aria-label="Skill groups">
+          {skills.map((s) => (
+            <button key={s.group} role="tab" aria-selected={group === s.group} className={group === s.group ? 'on' : ''} onClick={() => setGroup(s.group)}>
+              {s.group}
+            </button>
+          ))}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.ul key={group} className="tags big" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            {skills.find((s) => s.group === group).items.map((t, i) => (
+              <motion.li key={t} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>{t}</motion.li>
+            ))}
+          </motion.ul>
+        </AnimatePresence>
+      </section>
+
+      <section className="home-block doors-block">
+        <h2 className="hand-head">see what I do</h2>
+        <p className="doors-intro">Pick a photo to open that side of my work.</p>
+        <div className="doors">
+          {DOORS.map((d, i) => (
+            <motion.button
+              key={d.id} className="door" onClick={() => { go(d.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              initial={{ opacity: 0, y: 24, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: d.tilt }} viewport={{ once: true }}
+              whileHover={{ rotate: 0, y: -6, scale: 1.03 }} transition={{ delay: i * 0.08 }}
+            >
+              <span className="tape" aria-hidden />
+              <span className="door-img">{d.chart ? <MiniChart /> : <img src={d.src} alt="" loading="lazy" />}</span>
+              <span className="door-label">{d.label}</span>
+              <span className="door-note">{d.note} <FiArrowRight aria-hidden /></span>
+            </motion.button>
+          ))}
+        </div>
+      </section>
     </>
   );
 }
@@ -389,7 +459,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <header className="topbar">
         <div className="wrap topbar-inner">
-          <a href="#ai-data" className="wordmark" onClick={(e) => { e.preventDefault(); go('ai-data'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          <a href="#about" className="wordmark" onClick={(e) => { e.preventDefault(); go('about'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
             Carole Youssef
           </a>
           <div className="topbar-links">
@@ -401,17 +471,6 @@ export default function App() {
       </header>
 
       <main>
-        <section className="hero wrap">
-          <motion.p className="hello" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Hi, I’m Carole.</motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            I find the answer in the data, then design how people see it.
-          </motion.h1>
-          <motion.p className="lede" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-            Computer science graduate working across AI and data research, software, product and visual design.
-            Based in Toronto, relocating to Dubai.
-          </motion.p>
-        </section>
-
         <nav className="switcher-bar" aria-label="Choose an area">
           <div className="wrap">
             <div className="switcher" role="tablist">
@@ -428,7 +487,7 @@ export default function App() {
         <section id="panel" className="wrap panel" role="tabpanel" aria-label={TABS.find((t) => t.id === tab).label}>
           <AnimatePresence mode="wait">
             <motion.div key={tab} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
-              <Panel />
+              <Panel go={go} />
             </motion.div>
           </AnimatePresence>
         </section>
@@ -437,7 +496,7 @@ export default function App() {
       <footer id="contact" className="footer">
         <div className="wrap footer-inner">
           <h2>Let’s talk.</h2>
-          <p>Open to data and AI research, product design and data science roles in Dubai and the UAE, and to conversations in Canada.</p>
+          <p>Open to data and AI research, product design and data science roles. Say hi, I’d love to hear what you’re building.</p>
           <ContactLinks />
           <p className="small">© {new Date().getFullYear()} Carole Youssef</p>
         </div>
