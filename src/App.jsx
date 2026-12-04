@@ -364,14 +364,14 @@ function About({ go }) {
             </Polaroid>
           ) : (
             profile.photos.map((ph, i) => (
-              <Polaroid key={ph.src} src={ph.src} caption={ph.caption} tilt={[-4, 6, -8][i]} className={`stack s${i}`} />
+              <Polaroid key={ph.src} src={ph.src} caption={ph.caption} tilt={[-3, 3, -2][i]} className={`stack s${i}`} />
             ))
           )}
         </motion.div>
         <div className="hero-copy">
           <motion.p className="scribble" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>hello there,</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-            I’m Carole. I find the answer in the data, then design how people see it.
+            I’m Carole, a creative, bubbly people person who loves making things.
           </motion.h1>
           <div className="about-text">
             {about.intro.map((t) => <p key={t}>{t}</p>)}
@@ -500,7 +500,7 @@ export default function App() {
       <footer id="contact" className="footer">
         <div className="wrap footer-inner">
           <h2>Let’s talk.</h2>
-          <p>Open to data and AI research, product design and data science roles. Say hi, I’d love to hear what you’re building.</p>
+          <p>Want to collaborate, grab a coffee or just say hi? I’d love to hear from you.</p>
           <ContactLinks />
           <p className="small">© {new Date().getFullYear()} Carole Youssef</p>
         </div>

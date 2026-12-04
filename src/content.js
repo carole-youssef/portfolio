@@ -210,15 +210,15 @@ export const skills = [
 
 export const about = {
   intro: [
-    'I studied computer science at Toronto Metropolitan University, and somewhere between writing Python and building food-truck brands in Illustrator, I realized I didn’t want to pick a side.',
-    'The part of a project I enjoy most is the moment the data answers a question: which ad actually worked, which model you can trust, where the system slows down. Then I want to make that answer impossible to miss, with a clear chart, a strong brand or a design people want to look at.',
-    'I can lose hours getting an ad to look exactly right. But I care more about results than about pretty, so I start with the numbers and let the design follow.',
+    'I’m happiest surrounded by my friends and family, and I’m usually the one who reaches out first. New face in the room? Group chat gone quiet? I’m probably already saying hi.',
+    'Faith and community are a big part of who I am. I love serving in my church, and I’ve been an executive with the Orthodox Christian Student Association, affiliated with U of T, where I help bring students together.',
+    'I’m creative to my core. Designing a poster, illustrating a scene, getting the colours on a brand just right: that’s how I recharge. I also studied computer science, so there’s a curious, techy side to everything I make.',
   ],
   facts: [
     { k: 'Based in', v: 'Toronto, Canada' },
-    { k: 'Studied', v: 'Computer Science, Toronto Metropolitan University' },
-    { k: 'Looking for', v: 'Data & AI research, product design, data science' },
-    { k: 'Happiest when', v: 'A messy dataset turns into one clear answer' },
+    { k: 'Happiest when', v: 'I’m with my friends and family' },
+    { k: 'You’ll find me', v: 'Serving at church or planning something with OCSA' },
+    { k: 'In three words', v: 'Creative, bubbly, social' },
   ],
   timeline: [
     { when: '2024', what: 'Design & layout studies', detail: 'Brand identity, illustration and print production in Illustrator.' },
