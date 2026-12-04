@@ -311,3 +311,24 @@ button { font: inherit; color: inherit; }
 .ps-result figcaption { font-family: var(--hand); font-size: 1.35rem; text-align: center; padding: 0.4rem 0 0.6rem; color: var(--ink); }
 .ps-sql { margin: 0; background: var(--navy); color: #e3eaf2; font-size: 0.78rem; padding: 0.8rem 1rem; border-radius: 8px; overflow-x: auto; }
 .hint { font-family: var(--hand); font-size: 1.25rem; color: var(--blue); }
+
+.brs { display: grid; gap: 1.2rem; }
+.brs-walk { display: grid; gap: 0.8rem; }
+.browser { background: var(--paper); box-shadow: var(--shadow); border-radius: 10px; overflow: hidden; }
+.browser-bar { display: flex; gap: 6px; padding: 0.55rem 0.75rem; background: #e4eaf0; }
+.browser-bar span { width: 10px; height: 10px; border-radius: 50%; background: #c3cfdb; }
+.browser img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.walk-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.walk-steps button { font: inherit; font-size: 0.82rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); cursor: pointer; }
+.walk-steps button span { font-weight: 700; color: var(--blue); margin-right: 0.15rem; }
+.walk-steps button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.walk-steps button.on span { color: #c9d6e3; }
+.walk-text { color: var(--ink-2); min-height: 3.2em; }
+.walk-nav { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--ink-2); }
+.walk-nav .icon-btn { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.hand-head.small { font-size: 1.8rem; margin-top: 0.4rem; text-transform: none; letter-spacing: 0; }
+.brs-process { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0 0 1.5rem; }
+.brs-process li { background: var(--paper); box-shadow: var(--shadow); padding: 1.1rem 1.2rem; display: grid; gap: 0.3rem; align-content: start; }
+.brs-process .step-num { font-family: var(--hand); font-size: 1.5rem; color: var(--blue); line-height: 1; }
+.brs-process p { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
+@media (max-width: 860px) { .brs-process { grid-template-columns: minmax(0, 1fr); } }

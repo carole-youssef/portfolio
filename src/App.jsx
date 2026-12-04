@@ -146,6 +146,35 @@ function GameVideo({ p }) {
   );
 }
 
+function BrsWalkthrough() {
+  const [i, setI] = useState(0);
+  const steps = brs.walkthrough;
+  const s = steps[i];
+  return (
+    <div className="brs-walk">
+      <div className="browser">
+        <div className="browser-bar" aria-hidden><span /><span /><span /></div>
+        <AnimatePresence mode="wait">
+          <motion.img key={s.src} src={s.src} alt={`Bug Report System: ${s.title}`} loading="lazy" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
+        </AnimatePresence>
+      </div>
+      <div className="walk-steps" role="tablist" aria-label="App walkthrough">
+        {steps.map((st, n) => (
+          <button key={st.title} role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} onClick={() => setI(n)}>
+            <span>{n + 1}</span> {st.title}
+          </button>
+        ))}
+      </div>
+      <p className="walk-text">{s.text}</p>
+      <div className="walk-nav">
+        <button className="icon-btn" aria-label="Previous step" onClick={() => setI((i - 1 + steps.length) % steps.length)}><FiChevronLeft /></button>
+        <span>{i + 1} / {steps.length}</span>
+        <button className="icon-btn" aria-label="Next step" onClick={() => setI((i + 1) % steps.length)}><FiChevronRight /></button>
+      </div>
+    </div>
+  );
+}
+
 function PhotoSearchDemo() {
   const locs = [...new Set(photoSearch.photos.map((p) => p.location))];
   const [loc, setLoc] = useState(locs[0]);
@@ -205,29 +234,29 @@ function Software() {
           </a>
         </div>
       </div>
-      <div className="feature">
-        <div className="kanban" aria-label="Sample of the project board">
-          <span className="tape" aria-hidden />
-          {Object.entries(brs.board).map(([col, items], ci) => (
-            <div className="kan-col" key={col}>
-              <span className="kan-head">{col}</span>
-              {items.map((it, i) => (
-                <motion.span key={it} className={`kan-card c${ci}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + ci * 0.15 + i * 0.08 }}>
-                  {it}
-                </motion.span>
-              ))}
-            </div>
+      <div className="brs">
+        <div className="feature brs-top">
+          <BrsWalkthrough />
+          <div className="feature-text">
+            <p className="meta">{brs.meta}</p>
+            <h3>{brs.title}</h3>
+            <p>{brs.text}</p>
+            <Tags items={brs.tools} />
+            <a className="text-link" href={brs.href} target="_blank" rel="noopener noreferrer">
+              View the code on GitHub <FiArrowUpRight aria-hidden />
+            </a>
+          </div>
+        </div>
+        <h4 className="hand-head small">how we ran it</h4>
+        <ol className="brs-process">
+          {brs.process.map((p, i) => (
+            <motion.li key={p.title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
+              <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
+              <strong>{p.title}</strong>
+              <p>{p.text}</p>
+            </motion.li>
           ))}
-        </div>
-        <div className="feature-text">
-          <p className="meta">{brs.meta}</p>
-          <h3>{brs.title}</h3>
-          <p>{brs.text}</p>
-          <Tags items={brs.tools} />
-          <a className="text-link" href={brs.href} target="_blank" rel="noopener noreferrer">
-            View the code on GitHub <FiArrowUpRight aria-hidden />
-          </a>
-        </div>
+        </ol>
       </div>
       <div className="feature">
         <PhotoSearchDemo />

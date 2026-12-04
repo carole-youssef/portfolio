@@ -98,15 +98,26 @@ export const software = [
 
 export const brs = {
   title: 'Bug Report System',
-  meta: 'Team of 5 · CPS 406 Software Engineering',
-  text: 'A web app where developers log in, file bugs, close them when fixed and get email updates at each stage, with a chart of how often bugs happen. We ran it as a real Agile project: a prioritized product backlog of user stories, task breakdowns, effort estimates versus actuals, a team velocity chart, revised estimates between iterations, and a full test plan.',
-  tools: ['React', 'Firebase', 'Tailwind CSS', 'Vite', 'React Router', 'Agile / Scrum', 'Test planning'],
+  meta: 'Team project · CPS 406 Software Engineering · Scrum',
+  text: 'A web app where developers sign in, report bugs, track and close them, and see how bug counts change from sprint to sprint. I built it with a team over several Scrum iterations. We planned every feature as a user story, estimated it, tracked what it really took, and tested it against a written test plan.',
+  tools: ['React', 'Firebase Auth', 'Cloud Firestore', 'Chakra UI', 'Zustand', 'Chart.js', 'React Router', 'Vite', 'Scrum / Agile', 'Test planning'],
   href: 'https://github.com/carole-youssef/cps406',
-  board: {
-    'Backlog': ['Bug frequency chart', 'Email on close'],
-    'In progress': ['Submit a bug report'],
-    'Done': ['Log in', 'Product backlog', 'Test plan'],
-  },
+  walkthrough: [
+    { src: 'work/brs-login.jpg', title: 'Sign in', text: 'Only signed-in developers get in. Firebase Auth handles log in and sign up, and the app checks that each username is unique.' },
+    { src: 'work/brs-home.jpg', title: 'Home', text: 'A simple hub that explains the tool and sends you to the two main jobs: viewing reports or making one.' },
+    { src: 'work/brs-report.jpg', title: 'Report a bug', text: 'A guided form: what the bug is, steps to reproduce it, its priority and status, and an option to subscribe to updates. Required fields are checked before it saves to Firestore.' },
+    { src: 'work/brs-bugs.jpg', title: 'Track bugs', text: 'Every report in one table, newest first, with priority, status, who filed it and when. The bell lets you edit a report, for example to close it once it is fixed.' },
+    { src: 'work/brs-detail.jpg', title: 'Read the details', text: 'Click any report to open the full description in a pop-up without leaving the list.' },
+    { src: 'work/brs-stats.jpg', title: 'See the trends', text: 'Totals by status, priority and sprint, plus a Chart.js line graph of new versus closed bugs in each sprint.' },
+  ],
+  process: [
+    { title: 'Product backlog', text: 'We wrote every feature as a user story from the developer’s point of view and ranked them by importance.' },
+    { title: 'Task breakdown', text: 'Each story was split into concrete tasks, with the tools and functions each one needed.' },
+    { title: 'Estimates vs. actuals', text: 'We estimated the effort for every story and task, then logged the real effort to see where we were off.' },
+    { title: 'Team velocity', text: 'A velocity chart showed how much we finished each iteration, which set the scope of the next one.' },
+    { title: 'Revised estimates', text: 'After each iteration we re-estimated what was left, using what we had learned.' },
+    { title: 'Test plan', text: 'For the final iteration we wrote test conditions, inputs and expected outputs for every feature.' },
+  ],
 };
 
 export const moreOnGithub = [
