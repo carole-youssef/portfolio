@@ -225,7 +225,7 @@ function Software() {
           <p>{brs.text}</p>
           <Tags items={brs.tools} />
           <a className="text-link" href={brs.href} target="_blank" rel="noopener noreferrer">
-            Project overview on GitHub <FiArrowUpRight aria-hidden />
+            View the code on GitHub <FiArrowUpRight aria-hidden />
           </a>
         </div>
       </div>
