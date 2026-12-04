@@ -82,9 +82,9 @@ export const moreOnGithub = [
 
 export const piston = {
   title: 'Finding what worked in an AI startup’s ad spend, then rebranding around it',
-  meta: 'Piston AI · AI Marketing Specialist · June to July 2026',
+  meta: 'Piston AI · Co-Founder & Head of Marketing · April to July 2026',
   context:
-    'Piston AI sells an AI phone receptionist to service businesses like HVAC companies. When I joined, about $3,900 of past Meta ad spend had produced 93 leads at roughly $42 each, the live campaign was paying $96 per application, and the brand had almost no social presence (3 followers on Instagram).',
+    'Piston AI sells an AI phone receptionist to service businesses like HVAC companies. When I took over marketing, about $3,900 of past Meta ad spend had produced 93 leads at roughly $42 each, the live campaign was paying $96 per application, and the brand had almost no social presence (3 followers on Instagram).',
   cpl: [
     { label: '3 Mistakes', value: 21.2, win: true },
     { label: 'Stop Call Centre', value: 21.85, win: true },
