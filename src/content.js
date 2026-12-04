@@ -3,7 +3,10 @@
 export const profile = {
   // Up to 3 photos of you for the Polaroid stack on the home page. Put files in public/work/.
   // The first one is the main photo. A placeholder shows while this is empty.
-  photos: [],
+  photos: [
+    { src: 'work/carole-grad.jpg', caption: 'officially a grad!' },
+    { src: 'work/carole-mascot.jpg', caption: 'me + the mascot' },
+  ],
   name: 'Carole Youssef',
   linkedin: 'https://www.linkedin.com/in/carole-youssef/',
   github: 'https://github.com/carole-youssef',
