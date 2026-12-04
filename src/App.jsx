@@ -357,12 +357,16 @@ function About({ go }) {
   return (
     <>
       <section className="home-hero">
-        <motion.div className="hero-photo" initial={{ opacity: 0, rotate: -8, y: 20 }} animate={{ opacity: 1, rotate: 0, y: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
-          <Polaroid src={profile.photo} caption="hi, it’s me!" tilt={-4} className="big">
-            <div className="photo-placeholder"><span>CY</span></div>
-          </Polaroid>
-          <Polaroid src="work/tritons-truck.jpg" caption="Triton’s Taverna" tilt={7} className="small s1" />
-          <Polaroid src="work/soaked-cover.jpg" caption="SOAKED" tilt={-9} className="small s2" />
+        <motion.div className={`hero-photo n${Math.max(profile.photos.length, 1)}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
+          {profile.photos.length === 0 ? (
+            <Polaroid caption="hi, it’s me!" tilt={-4} className="stack s0">
+              <div className="photo-placeholder"><span>CY</span></div>
+            </Polaroid>
+          ) : (
+            profile.photos.map((ph, i) => (
+              <Polaroid key={ph.src} src={ph.src} caption={ph.caption} tilt={[-4, 6, -8][i]} className={`stack s${i}`} />
+            ))
+          )}
         </motion.div>
         <div className="hero-copy">
           <motion.p className="scribble" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>hello there,</motion.p>

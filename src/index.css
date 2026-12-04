@@ -208,13 +208,17 @@ button { font: inherit; color: inherit; }
 
 /* home */
 .home-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding: clamp(24px, 4vw, 48px) 0 2rem; }
-.hero-photo { position: relative; padding: 20px 40px 60px 10px; }
-.polaroid.big { width: min(100%, 380px); z-index: 1; }
-.polaroid.small { position: absolute; width: 150px; padding: 8px 8px 0; z-index: 2; }
-.polaroid.small figcaption { font-size: 1.1rem; padding: 0.3rem 0 0.4rem; }
-.polaroid.small .tape { width: 50px; height: 16px; top: -7px; }
-.polaroid.s1 { right: 0; top: 0; }
-.polaroid.s2 { right: 24px; bottom: 0; }
+.hero-photo { position: relative; min-height: 440px; }
+.polaroid.stack { position: absolute; width: min(78%, 340px); }
+.hero-photo.n1 .s0 { position: relative; width: min(100%, 380px); margin: 10px auto 0; }
+.hero-photo.n2 .s0 { left: 0; top: 30px; z-index: 2; }
+.hero-photo.n2 .s1 { right: 0; top: 0; z-index: 1; }
+.hero-photo.n3 { min-height: 520px; }
+.hero-photo.n3 .s0 { left: 8%; top: 70px; z-index: 3; }
+.hero-photo.n3 .s1 { right: 0; top: 0; width: min(58%, 250px); z-index: 2; }
+.hero-photo.n3 .s2 { left: 0; top: 0; width: min(50%, 210px); z-index: 1; }
+.polaroid.stack { transition: transform 0.3s ease; }
+.polaroid.stack:hover { transform: rotate(0deg) scale(1.03); z-index: 5; }
 .hero-copy h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); margin-bottom: 1.4rem; }
 .about-text p { font-size: 1.08rem; color: var(--ink-2); }
 .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.8rem; }
@@ -256,7 +260,7 @@ button { font: inherit; color: inherit; }
   .card-grid.three { grid-template-columns: minmax(0, 1fr); }
   .feature, .ad-viewer, .home-hero { grid-template-columns: minmax(0, 1fr); }
   .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-photo { max-width: 460px; }
+  .hero-photo { max-width: 460px; width: 100%; margin: 0 auto; }
   .feature.flip > :first-child { order: 0; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -268,8 +272,8 @@ button { font: inherit; color: inherit; }
   .notes { grid-template-columns: minmax(0, 1fr); }
   .doors { gap: 1.2rem; }
   .door-label { font-size: 1.4rem; }
-  .polaroid.small { width: 110px; }
-  .hero-photo { padding: 10px 30px 50px 0; }
+  .hero-photo, .hero-photo.n3 { min-height: 0; aspect-ratio: 1 / 1.18; margin-bottom: 1rem; }
+  .hero-photo.n1 { aspect-ratio: auto; }
   .bar-row { grid-template-columns: 7.5em minmax(0, 1fr) 3.2em; font-size: 0.78rem; }
   .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .switcher { flex-wrap: wrap; border-radius: 20px; width: 100%; }

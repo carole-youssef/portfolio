@@ -1,7 +1,9 @@
 // All site copy lives here so it's easy to edit without touching layout code.
 
 export const profile = {
-  photo: '', // TODO: put your photo in public/work/ (e.g. 'work/carole.jpg'). A placeholder shows until then.
+  // Up to 3 photos of you for the Polaroid stack on the home page. Put files in public/work/.
+  // The first one is the main photo. A placeholder shows while this is empty.
+  photos: [],
   name: 'Carole Youssef',
   linkedin: 'https://www.linkedin.com/in/carole-youssef/',
   github: 'https://github.com/carole-youssef',
