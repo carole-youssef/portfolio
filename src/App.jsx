@@ -970,7 +970,7 @@ function About({ go }) {
           </div>
           <div className="notes">
             {about.facts.map((f, i) => (
-              <motion.div key={f.k} className={`note-card n${i}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.08 }} whileHover={{ rotate: 0, y: -3 }}>
+              <motion.div key={f.k} className={`note-card n${i}${f.wide ? ' wide' : ''}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.08 }} whileHover={{ rotate: 0, y: -3 }}>
                 <span className="note-k">{f.k}</span>
                 <span className="note-v">{f.v}</span>
               </motion.div>
