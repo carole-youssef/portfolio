@@ -859,7 +859,7 @@ const thin = { ...line, strokeWidth: 1.6, opacity: 0.55 };
 
 function DoorIcon({ id }) {
   return (
-    <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
+    <svg viewBox="0 0 200 200" role="img" aria-hidden="true" shapeRendering="geometricPrecision">
       <defs>
         <linearGradient id="door-bg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#e4ebf2" />
@@ -890,38 +890,32 @@ function DoorIcon({ id }) {
       )}
       {id === 'product' && (
         <g>
-          <path d="M66 92 L114 72 L114 128 L66 108 Z" fill="#fff" {...line} />
-          <rect x="56" y="90" width="10" height="20" rx="2" fill="#fff" {...line} />
-          <path d="M74 111 L80 134 L92 134 L88 115" {...line} />
-          <path d="M126 88 Q134 100 126 112" {...line} />
-          <path d="M136 80 Q148 100 136 120" {...line} />
+          <path d="M72 88 L118 68 Q122 66 122 71 L122 129 Q122 134 118 132 L72 112 Z" fill="#fff" {...line} />
+          <rect x="60" y="88" width="12" height="24" rx="3" fill="#fff" {...line} />
+          <path d="M80 115 L86 136 L98 136 L93 119" fill="#fff" {...line} />
+          <path d="M134 88 Q141 100 134 112" {...line} />
+          <path d="M145 80 Q156 100 145 120" {...line} />
         </g>
       )}
       {id === 'design' && (
         <g>
-          <path d="M58 126 C72 82 118 132 142 76" {...line} />
-          <line x1="58" y1="126" x2="84" y2="98" {...thin} strokeWidth="2" />
-          <line x1="142" y1="76" x2="120" y2="110" {...thin} strokeWidth="2" />
-          <rect x="53" y="121" width="10" height="10" fill="#fff" {...line} strokeWidth="2.4" />
-          <rect x="137" y="71" width="10" height="10" fill="#fff" {...line} strokeWidth="2.4" />
-          <circle cx="84" cy="98" r="4" fill="#fff" {...line} strokeWidth="2.2" />
-          <circle cx="120" cy="110" r="4" fill="#fff" {...line} strokeWidth="2.2" />
-          <g transform="translate(100 62) rotate(-35)">
-            <path d="M0 -18 L9 2 L0 20 L-9 2 Z" fill="#fff" {...line} strokeWidth="2.6" />
-            <circle cx="0" cy="4" r="2.4" fill={INK} />
-            <line x1="0" y1="4" x2="0" y2="-18" {...line} strokeWidth="1.8" />
-          </g>
+          <path d="M100 56 L124 84 Q128 90 124 98 L110 128 L90 128 L76 98 Q72 90 76 84 Z" fill="#fff" {...line} />
+          <line x1="100" y1="56" x2="100" y2="98" {...line} />
+          <circle cx="100" cy="104" r="6" fill="#fff" {...line} />
+          <rect x="86" y="128" width="28" height="14" rx="3" fill="#fff" {...line} />
+          <line x1="92" y1="142" x2="92" y2="148" {...line} />
+          <line x1="108" y1="142" x2="108" y2="148" {...line} />
         </g>
       )}
       {id === 'community' && (
         <g>
-          <circle cx="76" cy="92" r="9" fill="#fff" {...line} />
-          <circle cx="124" cy="92" r="9" fill="#fff" {...line} />
-          <circle cx="100" cy="84" r="11" fill="#fff" {...line} />
-          <path d="M60 130 Q60 108 76 108 Q86 108 90 114" {...line} />
-          <path d="M140 130 Q140 108 124 108 Q114 108 110 114" {...line} />
-          <path d="M80 132 Q80 102 100 102 Q120 102 120 132" fill="#fff" {...line} />
-          <path transform="translate(100 60) scale(0.75)" d="M0 8 C-14 -4 -6 -16 0 -7 C6 -16 14 -4 0 8Z" fill="#fff" {...line} strokeWidth="3.4" />
+          <circle cx="62" cy="96" r="10" fill="#fff" {...line} />
+          <path d="M46 134 V127 Q46 114 62 114 Q78 114 78 127 V134" {...line} />
+          <circle cx="138" cy="96" r="10" fill="#fff" {...line} />
+          <path d="M122 134 V127 Q122 114 138 114 Q154 114 154 127 V134" {...line} />
+          <circle cx="100" cy="88" r="12" fill="#fff" {...line} />
+          <path d="M84 134 V123 Q84 108 100 108 Q116 108 116 123 V134" {...line} />
+          <path d="M100 66 C92 59 86 54 90 49 C93 45 98 47 100 51 C102 47 107 45 110 49 C114 54 108 59 100 66 Z" fill="#fff" {...line} strokeWidth="2.6" />
         </g>
       )}
     </svg>
