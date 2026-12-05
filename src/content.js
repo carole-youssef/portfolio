@@ -239,7 +239,9 @@ export const design = [
       { title: 'Creative strategy', text: 'The brief was a “Larger than Life” magazine cover. I went for a soft pastel aesthetic: a giant soap bar as the product shot, with a woman lounging in it like a bath, floating bubbles for depth, a tiled bathroom wall and chrome fixtures for realism.' },
       { title: 'Moodboard', text: 'I studied covers for their pastel palettes, bathroom sets, relaxed poses and how real and blurred bubbles create movement.', images: [{ src: 'work/process/sk-moodboard.jpg', caption: 'Cover moodboard with notes' }] },
       { title: 'Sketches', text: 'Two rough layouts to work out where the soap, model, masthead and bubbles would sit.', images: [{ src: 'work/process/sk-sketches.jpg', caption: 'Rough sketches' }] },
-      { title: 'Type and colour', text: 'I shortlisted soft editorial serifs for the masthead and thin sans-serifs for the cover lines, with a creamy pastel palette. Then I composited, colour-graded and built custom bubble brushes in Photoshop.', images: [{ src: 'work/process/sk-type-colour.jpg', caption: 'Typeface options and palette' }] },
+      { title: 'Type and colour', text: 'I shortlisted soft editorial serifs for the masthead and thin sans-serifs for the cover lines, with a creamy pastel palette.', images: [{ src: 'work/process/sk-type-colour.jpg', caption: 'Typeface options and palette' }] },
+      { title: 'Early concept', text: 'My first draft was called “Soap”: a model lying on a yellow soap bar against mint green. It felt flat, so I moved to pink tiles, put her inside the soap as if it were a bath, and renamed it SOAKED.', images: [{ src: 'work/process/sk-early.jpg', caption: 'Early “Soap” concept' }] },
+      { title: 'Building it in layers', text: 'In Photoshop: the pink bathroom, a water puddle, the soap bar recoloured and hollowed out to replace the tub, the model matched to the light with Levels and Color Balance, foam and bubbles painted with a custom bubble brush I made, then the masthead, cover lines, barcode and price.', images: [{ src: 'work/process/sk-stages.jpg', caption: 'All seven build stages, from the Photoshop layers' }] },
     ],
   },
   {
@@ -247,6 +249,10 @@ export const design = [
     meta: 'Editorial · Photoshop · Concept / class piece · 2025',
     text: 'A digital album cover composite: a figure on a country road at a pink sunset, with custom curved display type.',
     images: ['work/velvet-static.jpg'],
+    process: [
+      { title: 'Choosing the mood', text: 'I wanted a nostalgic, indie, film-photo feel. I tried four backgrounds (a sunset dirt road, a yellow field, a boardwalk and a lake dock), several cameras and two pairs of headphones. I kept the dirt road and a small film camera on a wrist strap, and dropped the headphones because the cover is about photos, not gear.', images: [{ src: 'work/process/vs-options.jpg', caption: 'Options I tried: backgrounds, cameras and props' }] },
+      { title: 'Building it in layers', text: 'The background went in first, then the back half of the camera strap, then the model, matched to the sunset with shadows, Levels and Color Balance, then the front of the camera, so the strap wraps naturally around her hand. Then came the arched title, a film-grain layer and a final colour balance to tie it together.', images: [{ src: 'work/process/vs-stages.jpg', caption: 'All seven build stages, from the Photoshop layers' }] },
+    ],
   },
   {
     title: 'Accessible interactive ebook',
@@ -260,6 +266,11 @@ export const design = [
 <meta property="schema:accessibilityFeature">tableOfContents</meta>
 <meta property="schema:accessibilityHazard">noFlashingHazard</meta>`,
     codeLabel: 'A few lines of the accessibility metadata in the package file',
+    process: [
+      { title: 'Research first', text: 'I started by reviewing an existing ebook, Alice’s Adventures in Wonderland in Apple Books, for design, function and ease of use. I liked the page-turn animation and dark mode, but the pages felt plain with no images or media, and the metadata was thin.' },
+      { title: 'A simple ebook', text: 'Next I turned Little Women into a clean, reflowable EPUB: I prepared the manuscript, styled it in InDesign and designed the cover.', images: [{ src: 'work/process/eb-little-women.jpg', caption: 'Little Women cover' }] },
+      { title: 'Fixing what I found', text: 'For the Chelsea F.C. book I fixed every problem from my review: embedded anthem audio and a fan video, photos, custom fonts, a clickable table of contents, full metadata, and accessibility work (alt text, ARIA, reading order and page navigation). I built the cover in layers and checked the finished book with Ace by DAISY.', images: [{ src: 'work/process/eb-cover-stages.jpg', caption: 'Cover build stages' }] },
+    ],
   },
 ];
 
