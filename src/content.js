@@ -292,6 +292,7 @@ export const skills = [
   { group: 'Design', items: ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Canva', 'Procreate', 'Brand identity', 'Typography', 'Illustration', 'Print production', 'Generative AI imagery'] },
   { group: 'Product & research', items: ['Funnel analysis', 'Ad performance analysis', 'Experiment design', 'Heuristic UX review', 'Accessibility (WCAG)', 'Research writing'] },
   { group: 'Engineering', items: ['React', 'JavaScript', 'Java', 'C++ / OpenGL', 'Oracle SQL', 'Git'] },
+  { group: 'Security & networks', items: ['Wireshark', 'Packet analysis', 'Sniffing & spoofing labs', 'Cryptography in Python', 'Diffie-Hellman', 'ElGamal', 'Elliptic-curve crypto', 'TCP/IP, DNS, HTTP'] },
 ];
 
 export const community = {
