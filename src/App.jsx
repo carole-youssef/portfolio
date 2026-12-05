@@ -3,7 +3,7 @@ import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiArrowRight, FiX, FiChevronLeft, FiChevronRight, FiPlay, FiFileText,
 } from 'react-icons/fi';
-import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch, moodboard } from './content';
+import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch, moodboard, church } from './content';
 import { ScalingChart, ModelsChart, CplChart, SchemaDiagram } from './components/Charts';
 
 const TABS = [
@@ -12,6 +12,7 @@ const TABS = [
   { id: 'software', label: 'Software' },
   { id: 'product', label: 'Product & Marketing' },
   { id: 'design', label: 'Design' },
+  { id: 'community', label: 'Community' },
 ];
 const charts = { scaling: ScalingChart, models: ModelsChart };
 
@@ -474,6 +475,98 @@ function Flipbook({ pages, title }) {
   );
 }
 
+function Church() {
+  const { sample } = church;
+  const [tab, setTab] = useState('attendance');
+  const [grid, setGrid] = useState(sample.present);
+  const toggle = (r, c) => setGrid((g) => g.map((row, i) => (i === r ? row.map((v, j) => (j === c ? 1 - v : v)) : row)));
+  const t = church.tabs.find((x) => x.id === tab);
+  return (
+    <div className="church">
+      <div className="church-head">
+        <span className="tape" aria-hidden />
+        <p className="community-role">{church.short}</p>
+        <h3>{church.title}</h3>
+        <div className="church-roles">
+          {church.roles.map((r) => (
+            <div key={r.role}>
+              <h4>{r.role}</h4>
+              <p className="meta">{r.when}</p>
+              <p>{r.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="church-posters">
+        <h4 className="hand-head small">marketing for the church</h4>
+        <div className="poster-row">
+          {church.posters.map((p, i) => (
+            <figure key={p.src} className="polaroid" style={{ '--tilt': `${i ? 2 : -2}deg` }}>
+              <div className="poster-img"><img src={p.src} alt={p.caption} loading="lazy" /></div>
+              <figcaption>{p.caption}</figcaption>
+              <p className="poster-text">{p.text}</p>
+            </figure>
+          ))}
+        </div>
+      </div>
+      <div className="hub">
+        <h4 className="hand-head small">the class, in one spreadsheet</h4>
+        <p>{church.hubIntro}</p>
+        <div className="sheet-ui">
+          <div className="sheet-body">
+            {tab === 'attendance' && (
+              <table>
+                <thead><tr><th>Student</th>{sample.weeks.map((w) => <th key={w}>{w}</th>)}<th>Present</th><th>Rate</th></tr></thead>
+                <tbody>
+                  {sample.students.map((st, r) => {
+                    const n = grid[r].reduce((a, b) => a + b, 0);
+                    return (
+                      <tr key={st}>
+                        <td>{st}</td>
+                        {grid[r].map((v, c) => (
+                          <td key={c} className="cb"><input type="checkbox" checked={!!v} onChange={() => toggle(r, c)} aria-label={`${st}, ${sample.weeks[c]}`} /></td>
+                        ))}
+                        <td className="num">{n}</td>
+                        <td className="num"><span className={n / grid[r].length < 0.7 ? 'low' : ''}>{Math.round((n / grid[r].length) * 100)}%</span></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+            {tab === 'info' && (
+              <table>
+                <thead><tr><th>Student</th><th>Birthday</th><th>Parent contact</th><th>Dietary</th></tr></thead>
+                <tbody>{sample.info.map((x) => <tr key={x.name}><td>{x.name}</td><td>{x.dob}</td><td>{x.contact}</td><td>{x.diet}</td></tr>)}</tbody>
+              </table>
+            )}
+            {tab === 'plan' && (
+              <table>
+                <thead><tr><th>Week</th><th>Lesson</th><th>Lead</th><th>Notes</th></tr></thead>
+                <tbody>{sample.plan.map((x) => <tr key={x.week}><td>{x.week}</td><td>{x.topic}</td><td>{x.lead}</td><td>{x.note}</td></tr>)}</tbody>
+              </table>
+            )}
+            {tab === 'points' && (
+              <table>
+                <thead><tr><th>Student</th><th>Points</th><th /></tr></thead>
+                <tbody>{sample.students.map((st, i) => <tr key={st}><td>{st}</td><td className="num">{sample.points[i]}</td><td><span className="pts-bar" style={{ width: `${sample.points[i] * 6}px` }} /></td></tr>)}</tbody>
+              </table>
+            )}
+          </div>
+          <div className="sheet-tabs" role="tablist">
+            {church.tabs.map((x) => (
+              <button key={x.id} role="tab" aria-selected={tab === x.id} className={tab === x.id ? 'on' : ''} onClick={() => setTab(x.id)}>{x.label}</button>
+            ))}
+          </div>
+        </div>
+        <p className="hub-note">{t.text}</p>
+        {tab === 'attendance' && <code className="formula">=COUNTIF(B2:BA2, TRUE)  ·  =Present / 52</code>}
+        <Tags items={church.skills} />
+      </div>
+    </div>
+  );
+}
+
 function Process({ steps }) {
   return (
     <section className="process">
@@ -624,11 +717,41 @@ function MiniChart() {
   );
 }
 
+function Community() {
+  return (
+    <>
+      <PanelIntro scribble="where I give back" title="My community" text="Outside of school and work, I teach Sunday school, ran a summer camp group, design for my church and help lead a student association. It’s where a lot of my organising, teaching and design happens." />
+      <section className="home-block">
+        <h2 className="hand-head">student leadership</h2>
+        <div className="community">
+          <div className="community-main">
+            <span className="tape" aria-hidden />
+            <p className="community-role">{community.role}</p>
+            <h3>{community.title}</h3>
+            <ul className="community-events">
+              {community.events.map((e) => <li key={e}>{e}</li>)}
+            </ul>
+          </div>
+          <div className="community-stat">
+            <span className="big-num">{community.reach}</span>
+            <span>{community.reachLabel}</span>
+          </div>
+        </div>
+      </section>
+      <section className="home-block">
+        <h2 className="hand-head">my church</h2>
+        <Church />
+      </section>
+    </>
+  );
+}
+
 const DOORS = [
   { id: 'ai-data', label: 'AI & Data', note: 'questions I answered with data', tilt: -4, chart: true },
   { id: 'software', label: 'Software', note: 'things I built', tilt: 3, src: 'work/carnival-game-poster.jpg' },
   { id: 'product', label: 'Product & Marketing', note: 'the Piston AI story', tilt: -2, src: 'work/piston-three-mistakes.jpg' },
   { id: 'design', label: 'Design', note: 'brands, covers & an ebook', tilt: 4, src: 'work/tritons-truck.jpg' },
+  { id: 'community', label: 'Community', note: 'teaching, church & student life', tilt: -3, src: 'work/church/fall-fair.jpg' },
 ];
 
 function About({ go }) {
@@ -675,23 +798,6 @@ function About({ go }) {
         </div>
       </section>
 
-      <section className="home-block">
-        <h2 className="hand-head">my community</h2>
-        <div className="community">
-          <div className="community-main">
-            <span className="tape" aria-hidden />
-            <p className="community-role">{community.role}</p>
-            <h3>{community.title}</h3>
-            <ul className="community-events">
-              {community.events.map((e) => <li key={e}>{e}</li>)}
-            </ul>
-          </div>
-          <div className="community-stat">
-            <span className="big-num">{community.reach}</span>
-            <span>{community.reachLabel}</span>
-          </div>
-        </div>
-      </section>
 
       <section className="home-block">
         <h2 className="hand-head">the path so far</h2>
@@ -746,7 +852,7 @@ function About({ go }) {
   );
 }
 
-const PANELS = { 'ai-data': AiData, software: Software, product: Product, design: Design, about: About };
+const PANELS = { 'ai-data': AiData, software: Software, product: Product, design: Design, community: Community, about: About };
 
 /* ---------- page ---------- */
 

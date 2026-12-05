@@ -289,10 +289,49 @@ export const community = {
   events: ['Sip & Seek nights', 'Study halls', 'On-campus liturgies', 'Collabs with other student associations at York and U of T'],
 };
 
+export const church = {
+  title: 'St. Moses & St. Katherine Coptic Orthodox Church',
+  short: 'SMSK',
+  roles: [
+    { role: 'Sunday school teacher, Grade 4/5', when: 'Volunteer · since early 2026', text: 'I teach a class of 18 students each week, with lessons on spirituality, church history and liturgy, and I share the class with a rotating team of volunteer teachers.' },
+    { role: 'Summer camp counsellor', when: 'Paid · Summer 2026', text: 'I led groups of kids aged 6 to 14 and made the lesson slides for our sessions.' },
+  ],
+  hubIntro: 'To keep the class organised, I built the whole program in one Google Sheets workbook with a tab for each job. Below is a working copy with sample data, so no real student details are shown. Tick the boxes and the totals update the same way my COUNTIF formulas do.',
+  tabs: [
+    { id: 'info', label: 'Info List', text: 'A family directory for all 18 students: birthdays, parent contacts, preferred emails, addresses and dietary needs. It means allergies and emergency contacts are one click away.' },
+    { id: 'plan', label: 'Lesson Plan', text: 'A full-year weekly calendar with each lesson’s topic, a link to its lesson file, which volunteer is leading, who is away, and the birthdays and church events coming up.' },
+    { id: 'attendance', label: 'Attendance', text: 'A 52-week checkbox tracker. COUNTIF adds up each student’s weeks present and turns it into an attendance rate, so I can see who we haven’t seen in a while.' },
+    { id: 'points', label: 'Points', text: 'A points and tickets tracker that rewards participation, which keeps the kids excited to come back each week.' },
+  ],
+  sample: {
+    students: ['Student A', 'Student B', 'Student C', 'Student D', 'Student E'],
+    weeks: ['Sep 7', 'Sep 14', 'Sep 21', 'Sep 28', 'Oct 5', 'Oct 12'],
+    present: [[1, 1, 1, 0, 1, 1], [1, 0, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [0, 1, 0, 1, 1, 0], [1, 1, 1, 1, 0, 1]],
+    plan: [
+      { week: 'Sep 7', topic: 'Spirituality: prayer', lead: 'Carole', note: '1 birthday' },
+      { week: 'Sep 14', topic: 'History: St. Moses the Strong', lead: 'Volunteer 2', note: '' },
+      { week: 'Sep 21', topic: 'Liturgy: parts of the church', lead: 'Volunteer 3', note: 'Carole away' },
+      { week: 'Sep 28', topic: 'Spirituality: fasting', lead: 'Carole', note: 'Church picnic' },
+    ],
+    info: [
+      { name: 'Student A', dob: 'Mar 2016', contact: 'Parent A', diet: 'None' },
+      { name: 'Student B', dob: 'Jul 2015', contact: 'Parent B', diet: 'Nut allergy' },
+      { name: 'Student C', dob: 'Jan 2016', contact: 'Parent C', diet: 'None' },
+      { name: 'Student D', dob: 'Oct 2015', contact: 'Parent D', diet: 'Vegetarian' },
+    ],
+    points: [12, 9, 15, 6, 11],
+  },
+  posters: [
+    { src: 'work/church/fall-fair.jpg', caption: 'Sunday school Fall Fair poster', text: 'A bright, kid-friendly poster in a paper-collage style for our Sunday school Fall Fair: “Holy-ween” costumes, a BBQ, a bouncy castle and a petting zoo.' },
+    { src: 'work/church/servants-day.jpg', caption: 'Servants’ Spiritual Day poster', text: 'A calmer watercolour design for a day of talks for church servants, built around the SMSK logo, the theme verse and the speaker.' },
+  ],
+  skills: ['Google Sheets', 'COUNTIF formulas', 'Checkboxes & data validation', 'Volunteer scheduling', 'Curriculum planning', 'Record keeping', 'Teaching'],
+};
+
 export const about = {
   intro: [
     'I’m happiest surrounded by my friends and family, and I’m usually the one who reaches out first. New face in the room? Group chat gone quiet? I’m probably already saying hi.',
-    'Faith and community are a big part of who I am. I love serving in my church, and as an executive with the Orthodox Christian Student Association, affiliated with U of T, I help run events that bring 60 to 100 students together each time.',
+    'Faith and community are a big part of who I am. I love serving in my church, where I teach Sunday school and worked as a summer camp counsellor, and as an executive with the Orthodox Christian Student Association, affiliated with U of T, I help run events that bring 60 to 100 students together each time.',
     'I’m creative to my core. Designing a poster, illustrating a scene, getting the colours on a brand just right: that’s how I recharge. I also studied computer science, so there’s a curious, techy side to everything I make.',
   ],
   facts: [

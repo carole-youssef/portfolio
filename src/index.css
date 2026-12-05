@@ -269,7 +269,7 @@ button { font: inherit; color: inherit; }
 .what { font-family: var(--serif); font-size: 1.3rem; line-height: 1.1; }
 .detail-line { font-size: 0.88rem; color: var(--ink-2); }
 .doors-intro { color: var(--ink-2); margin: -0.6rem 0 2rem; }
-.doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.doors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem; }
 .door { position: relative; border: 0; cursor: pointer; background: var(--paper); padding: 12px 12px 14px; box-shadow: var(--shadow); text-align: left; display: grid; gap: 0.2rem; }
 .door-img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--soft); margin-bottom: 0.5rem; }
 .door-img img, .door-img svg { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -397,3 +397,35 @@ button { font: inherit; color: inherit; }
 .page-blank { width: 100%; height: 100%; }
 .hint.center { text-align: center; margin: 0; font-size: 1.1rem; }
 .icon-btn:disabled { opacity: 0.35; cursor: default; }
+
+/* church: SMSK */
+.church { display: grid; gap: 1.6rem; }
+.church-head { position: relative; background: var(--paper); box-shadow: var(--shadow); padding: 1.8rem; transform: rotate(0.4deg); }
+.church-head h3 { margin: 0.4rem 0 1.2rem; }
+.church-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.church-roles h4 { margin: 0 0 0.15rem; font-size: 1.05rem; }
+.church-roles .meta { font-size: 0.8rem; color: var(--ink-2); margin-bottom: 0.4rem; }
+.hub { display: grid; gap: 0.8rem; }
+.hub .hand-head.small { margin-bottom: 0; }
+.sheet-ui { background: #fff; border: 1px solid #d5dbe3; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+.sheet-body { overflow-x: auto; min-height: 230px; }
+.sheet-ui table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.sheet-ui th, .sheet-ui td { border: 1px solid #e3e7ec; padding: 0.4rem 0.6rem; text-align: left; white-space: nowrap; }
+.sheet-ui th { background: #f1f4f7; font-weight: 600; color: var(--ink-2); font-size: 0.78rem; }
+.sheet-ui td.cb { text-align: center; }
+.sheet-ui td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet-ui input[type=checkbox] { accent-color: #188038; width: 15px; height: 15px; cursor: pointer; }
+.sheet-ui .low { color: #c5221f; font-weight: 600; }
+.sheet-tabs { display: flex; gap: 2px; background: #f1f4f7; border-top: 1px solid #d5dbe3; padding: 0 6px; overflow-x: auto; }
+.sheet-tabs button { border: 0; background: none; padding: 0.55rem 0.9rem; font: inherit; font-size: 0.82rem; color: var(--ink-2); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+.sheet-tabs button.on { background: #fff; color: #188038; font-weight: 600; border-bottom-color: #188038; }
+.pts-bar { display: inline-block; height: 10px; border-radius: 5px; background: var(--blue); vertical-align: middle; }
+.hub-note { font-size: 0.95rem; }
+.formula { justify-self: start; font-size: 0.8rem; background: var(--ink); color: #dbe6f2; padding: 0.35rem 0.7rem; border-radius: 6px; }
+@media (max-width: 700px) { .church-roles { grid-template-columns: minmax(0, 1fr); } }
+.church-posters .hand-head.small { margin-bottom: 1rem; }
+.poster-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.poster-img { aspect-ratio: 3 / 4; overflow: hidden; background: var(--blue-soft); }
+.poster-img img { width: 100%; height: 100%; object-fit: contain; }
+.poster-text { font-size: 0.88rem; padding: 0 0.2rem 1rem; color: var(--ink-2); }
+@media (max-width: 700px) { .poster-row { grid-template-columns: minmax(0, 1fr); } }
