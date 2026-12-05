@@ -291,7 +291,7 @@ export const photoSearch = {
 
 export const moodboard = {
   title: 'City moodboards: what does a city look like online?',
-  meta: 'Full-stack web app · AI image analysis · 2025',
+  meta: 'Personal project · Full-stack web app · AI image analysis · 2025',
   text: 'I collected 123 Instagram posts (733 images) about five cities and built a web app that turns them into moodboards. Each image goes through an AI model that labels its scene, k-means clustering that pulls out its three main colours, and sentiment analysis on its caption. Users sign up, browse a city, filter by mood, favourite or shuffle posts, and save their own boards.',
   method: [
     { title: 'Collect', text: 'Gathered posts per city with Instaloader into a CSV of captions, places, dates and hashtags.' },
