@@ -52,6 +52,7 @@ export const research = [
     ],
     tools: ['Python', 'pandas', 'scikit-learn', 'Matplotlib'],
     chart: 'models',
+    paper: 'work/papers/heart-disease-prediction.pdf',
     stat: '88.9%', statLabel: 'accuracy from the simplest model',
   },
   {
@@ -69,6 +70,7 @@ export const research = [
     ],
     tools: ['Python', 'scikit-learn', 'MLxtend (Apriori)', 'Matplotlib'],
     image: 'work/segmentation-chart.jpg',
+    paper: 'work/papers/wholesale-segmentation.pdf',
     imageAlt: 'Elbow method curve and scatter plot of the three customer segments',
     stat: '92%', statLabel: 'confidence on the top product bundle',
   },

@@ -188,6 +188,11 @@ function AiData() {
             <h4>What I found</h4>
             <ul className="findings">{p.findings.map((f) => <li key={f}>{f}</li>)}</ul>
             <Tags items={p.tools} />
+            {p.paper && (
+              <a className="text-link" href={p.paper} target="_blank" rel="noopener noreferrer">
+                Read the full research paper (PDF) <FiArrowUpRight aria-hidden />
+              </a>
+            )}
           </article>
         )}
       </Sheet>
