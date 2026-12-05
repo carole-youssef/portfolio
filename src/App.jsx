@@ -1060,7 +1060,7 @@ function About({ go }) {
               <span className="tape" aria-hidden />
               <span className="door-img"><DoorIcon id={d.id} /></span>
               <span className="door-label">{d.label}</span>
-              <span className="door-note">{d.note} <FiArrowRight aria-hidden /></span>
+              <span className="door-note"><span>{d.note}</span><FiArrowRight className="door-arrow" aria-hidden /></span>
             </motion.button>
           ))}
         </div>

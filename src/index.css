@@ -469,3 +469,4 @@ button { font: inherit; color: inherit; }
 .pick-hook { font-size: 0.9rem; color: var(--ink-2); line-height: 1.5; }
 .pick-cta { margin-top: 0.3rem; font-weight: 600; font-size: 0.88rem; color: var(--navy); display: inline-flex; align-items: center; gap: 0.3rem; }
 @media (max-width: 900px) { .picks { grid-template-columns: minmax(0, 1fr); } }
+.door-note .door-arrow { flex: 0 0 auto; width: 1em; height: 1em; }
