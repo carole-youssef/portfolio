@@ -925,7 +925,7 @@ function DoorIcon({ id }) {
 const DOORS = [
   { id: 'ai-data', label: 'AI & Data', note: 'nosy questions, nerdy answers', tilt: -4, chart: true },
   { id: 'software', label: 'Software', note: 'bugs squashed, apps shipped', tilt: 3, src: 'work/carnival-game-poster.jpg' },
-  { id: 'product', label: 'Product & Marketing', note: 'my startup era, Piston AI', tilt: -2, src: 'work/piston-three-mistakes.jpg' },
+  { id: 'product', label: 'Product & Marketing', note: 'my startup era', tilt: -2, src: 'work/piston-three-mistakes.jpg' },
   { id: 'design', label: 'Design', note: 'pixels, paper & way too many fonts', tilt: 4, src: 'work/tritons-truck.jpg' },
   { id: 'community', label: 'Community', note: 'where my heart lives', tilt: -3, src: 'work/church/fall-fair.jpg' },
 ];
