@@ -899,13 +899,12 @@ function DoorIcon({ id }) {
       )}
       {id === 'design' && (
         <g>
-          <path d="M54 82 L86 110 L72 112 Z" fill="#fff" {...line} />
-          <path d="M72 112 L102 104 L130 112 L100 132 Z" fill="#fff" {...line} />
-          <path d="M102 104 L114 50 L130 112 Z" fill="#fff" {...line} />
-          <path d="M86 110 L102 104 L100 132" {...line} strokeWidth="2" />
-          <path d="M130 112 L150 70 L140 110" fill="#fff" {...line} />
-          <path d="M150 70 L162 76 L148 79" fill="#fff" {...line} />
-          <line x1="114" y1="50" x2="116" y2="110" {...line} strokeWidth="2" />
+          <path d="M100 58 L132 112 L68 112 Z" fill="#fff" {...line} />
+          <path d="M100 58 L100 112" {...line} strokeWidth="2" />
+          <path d="M100 58 L84 112" {...line} strokeWidth="1.6" opacity="0.6" />
+          <path d="M50 112 L150 112 L132 136 L68 136 Z" fill="#fff" {...line} />
+          <path d="M50 112 L76 124 L68 136 M150 112 L124 124 L132 136 M76 124 L124 124" {...line} strokeWidth="2" />
+          <path d="M44 148 Q58 142 72 148 T100 148 T128 148 T156 148" {...line} strokeWidth="2" opacity="0.6" />
         </g>
       )}
       {id === 'community' && (
