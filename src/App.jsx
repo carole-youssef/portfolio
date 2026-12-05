@@ -995,7 +995,7 @@ function About({ go }) {
 
       <section className="home-block">
         <h2 className="hand-head">my toolbox</h2>
-        <div className="stepper" role="tablist" aria-label="Skill groups">
+        <div className="toolbox-tabs" role="tablist" aria-label="Skill groups">
           {skills.map((s) => (
             <button key={s.group} role="tab" aria-selected={group === s.group} className={group === s.group ? 'on' : ''} onClick={() => setGroup(s.group)}>
               {s.group}
