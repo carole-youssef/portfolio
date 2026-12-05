@@ -504,9 +504,9 @@ function Process({ steps }) {
 }
 
 const slide = {
-  enter: (dir) => ({ x: dir === 0 ? 0 : dir > 0 ? 60 : -60, opacity: 0, scale: 0.98 }),
-  center: { x: 0, opacity: 1, scale: 1 },
-  exit: (dir) => ({ x: dir === 0 ? 0 : dir > 0 ? -60 : 60, opacity: 0, scale: 0.98, transition: { duration: 0.22, ease: 'easeIn' } }),
+  enter: (dir) => ({ rotateY: dir === 0 ? 0 : dir > 0 ? 90 : -90, opacity: dir === 0 ? 0 : 1 }),
+  center: { rotateY: 0, opacity: 1, transition: { rotateY: { duration: 0.32, ease: [0.2, 0.7, 0.3, 1] }, opacity: { duration: 0.2 } } },
+  exit: (dir) => ({ rotateY: dir === 0 ? 0 : dir > 0 ? -90 : 90, opacity: dir === 0 ? 0 : 1, transition: { duration: 0.24, ease: [0.6, 0, 0.9, 0.5] } }),
 };
 
 function Design() {
@@ -552,10 +552,9 @@ function Design() {
             {d.book ? <Flipbook pages={d.book} title={d.title} /> : (
             <div className="gallery">
                 <div className="gallery-stage">
-                  <AnimatePresence initial={false} custom={dir}>
+                  <AnimatePresence initial={false} custom={dir} mode="wait">
                     <motion.img key={d.images[idx]} src={d.images[idx]} alt={`${d.title}, piece ${idx + 1} of ${d.images.length}`}
                       custom={dir} variants={slide} initial="enter" animate="center" exit="exit"
-                      transition={{ x: { type: 'spring', stiffness: 220, damping: 30 }, opacity: { duration: 0.3, ease: 'easeInOut' }, scale: { duration: 0.4, ease: 'easeOut' } }}
                       draggable="false" />
                   </AnimatePresence>
                 </div>

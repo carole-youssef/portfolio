@@ -192,8 +192,8 @@ button { font: inherit; color: inherit; }
 .detail-sub { color: var(--navy); font-weight: 600; margin-bottom: 1.6rem; }
 .detail .chart { margin-bottom: 0.6rem; }
 .gallery { margin: 1.4rem 0; }
-.gallery-stage { position: relative; height: min(62vh, 560px); background: var(--paper); box-shadow: var(--shadow); overflow: hidden; }
-.gallery-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px; user-select: none; will-change: transform, opacity; }
+.gallery-stage { position: relative; height: min(62vh, 560px); perspective: 1400px; }
+.gallery-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px; background: var(--paper); box-shadow: var(--shadow); backface-visibility: hidden; user-select: none; will-change: transform, opacity; }
 @media (max-width: 600px) { .gallery-stage { height: min(52vh, 420px); } }
 .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.9rem; font-size: 0.9rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .code { margin-top: 0.4rem; padding: 1rem 1.1rem; background: var(--ink); color: #dbe6f2; border-radius: 12px; font-size: 0.78rem; line-height: 1.6; overflow-x: auto; }
