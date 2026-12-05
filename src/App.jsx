@@ -413,6 +413,72 @@ function Product() {
 
 /* ---------- Design ---------- */
 
+function Flipbook({ pages, title }) {
+  const leaves = [];
+  for (let i = 0; i < pages.length; i += 2) leaves.push([pages[i], pages[i + 1]]);
+  const [flipped, setFlipped] = useState(0);
+  const total = leaves.length;
+  const next = () => setFlipped((f) => Math.min(f + 1, total));
+  const prev = () => setFlipped((f) => Math.max(f - 1, 0));
+  const shift = flipped === 0 ? '-25%' : flipped === total ? '25%' : '0%';
+  return (
+    <div className="flipbook-wrap">
+      <motion.div className="flipbook" animate={{ x: shift }} transition={{ type: 'spring', stiffness: 120, damping: 20 }}>
+        {leaves.map(([front, back], i) => {
+          const isFlipped = i < flipped;
+          return (
+            <motion.div
+              key={front} className="leaf"
+              style={{ zIndex: isFlipped ? i + 1 : total - i + 1 }}
+              animate={{ rotateY: isFlipped ? -180 : 0 }}
+              transition={{ duration: 0.8, ease: [0.645, 0.045, 0.355, 1] }}
+              onClick={() => (isFlipped ? prev() : next())}
+            >
+              <div className="leaf-face front"><img src={front} alt={`${title}, page ${i * 2 + 1}`} loading="lazy" /><span className="leaf-shade" /></div>
+              <div className="leaf-face back">{back ? <img src={back} alt={`${title}, page ${i * 2 + 2}`} loading="lazy" /> : <div className="leaf-end">The end</div>}<span className="leaf-shade" /></div>
+            </motion.div>
+          );
+        })}
+      </motion.div>
+      <div className="gallery-nav">
+        <button className="icon-btn" onClick={prev} disabled={flipped === 0} aria-label="Previous page"><FiChevronLeft /></button>
+        <span>{flipped === 0 ? 'Cover' : flipped === total ? 'Back cover' : `Pages ${flipped * 2}–${flipped * 2 + 1}`}</span>
+        <button className="icon-btn" onClick={next} disabled={flipped === total} aria-label="Next page"><FiChevronRight /></button>
+      </div>
+      <p className="hint center">Click a page to turn it</p>
+    </div>
+  );
+}
+
+function Process({ steps }) {
+  return (
+    <section className="process">
+      <h4 className="hand-head small">how it came together</h4>
+      <ol>
+        {steps.map((st, i) => (
+          <li key={st.title}>
+            <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <strong>{st.title}</strong>
+              <p>{st.text}</p>
+              {st.images && (
+                <div className={`process-imgs n${st.images.length}`}>
+                  {st.images.map((im) => (
+                    <figure key={im.src}>
+                      <a href={im.src} target="_blank" rel="noopener noreferrer"><img src={im.src} alt={im.caption} loading="lazy" /></a>
+                      <figcaption>{im.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function Design() {
   const [open, setOpen] = useState(null);
   const [idx, setIdx] = useState(0);
@@ -428,7 +494,7 @@ function Design() {
   }, [d, move]);
   return (
     <>
-      <PanelIntro scribble="the creative side" title="Selected design work" text="Brand systems, illustration, editorial covers and an accessible ebook. Click any piece to see the full set." />
+      <PanelIntro scribble="the creative side" title="Selected design work" text="Brand systems, illustration, editorial covers and an accessible ebook. Click any piece to see the full set, plus the moodboards, sketches and drafts behind it." />
       <div className="design-grid">
         {design.map((p, i) => (
           <motion.button
@@ -439,7 +505,7 @@ function Design() {
             <span className="tape" aria-hidden />
             <span className="tile-img"><img src={p.cover || p.images[0]} alt="" loading="lazy" /></span>
             <span className="tile-title">{p.title}</span>
-            <span className="tile-meta">{p.meta}{p.images.length > 1 ? ` · ${p.images.length} pieces` : ''}</span>
+            <span className="tile-meta">{p.meta}{p.images.length > 1 ? ` · ${p.images.length} pieces` : ''}{p.process ? ' · process inside' : ''}</span>
           </motion.button>
         ))}
       </div>
@@ -448,19 +514,21 @@ function Design() {
           <article className="detail">
             <p className="meta">{d.meta}</p>
             <h3>{d.title}</h3>
+            {d.book ? <Flipbook pages={d.book} title={d.title} /> : (
             <div className="gallery">
-              <AnimatePresence mode="wait">
-                <motion.img key={d.images[idx]} src={d.images[idx]} alt={`${d.title}, piece ${idx + 1} of ${d.images.length}`}
-                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} />
-              </AnimatePresence>
-              {d.images.length > 1 && (
-                <div className="gallery-nav">
-                  <button className="icon-btn" onClick={() => move(-1)} aria-label="Previous"><FiChevronLeft /></button>
-                  <span>{idx + 1} / {d.images.length}</span>
-                  <button className="icon-btn" onClick={() => move(1)} aria-label="Next"><FiChevronRight /></button>
-                </div>
-              )}
-            </div>
+                <AnimatePresence mode="wait">
+                  <motion.img key={d.images[idx]} src={d.images[idx]} alt={`${d.title}, piece ${idx + 1} of ${d.images.length}`}
+                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} />
+                </AnimatePresence>
+                {d.images.length > 1 && (
+                  <div className="gallery-nav">
+                    <button className="icon-btn" onClick={() => move(-1)} aria-label="Previous"><FiChevronLeft /></button>
+                    <span>{idx + 1} / {d.images.length}</span>
+                    <button className="icon-btn" onClick={() => move(1)} aria-label="Next"><FiChevronRight /></button>
+                  </div>
+                )}
+              </div>
+            )}
             <p>{d.text}</p>
             {d.code && (
               <>
@@ -468,6 +536,7 @@ function Design() {
                 <pre className="code"><code>{d.code}</code></pre>
               </>
             )}
+            {d.process && <Process steps={d.process} />}
           </article>
         )}
       </Sheet>

@@ -188,6 +188,14 @@ export const design = [
     meta: 'Brand identity · Solo · Illustrator · 2024',
     text: 'A full brand for a Greek seafood food truck. The concept ties Greece’s link to the sea to its mythology: a trident-and-wave logo, Greek-flag blue and white, a Greek key border, and the line “Feast like the Gods!”. I researched the audience and built a moodboard, then carried the system across a printed menu, sticker, truck wrap, Instagram story ad and web banner.',
     images: ['work/tritons-truck.jpg', 'work/tritons-menu.jpg', 'work/tritons-instagram.jpg', 'work/tritons-sticker.jpg'],
+    process: [
+      { title: 'The brief', text: 'I was assigned Southern European cuisine and chose Greek mains. Researching it, I kept coming back to Greece’s bond with the sea: 6,000 islands, fresh seafood, Poseidon, and the dolphin as the national animal. That became the concept: seafood, the sea and mythology, in the blue and white of the Greek flag.' },
+      { title: 'Moodboard', text: 'I collected logos, menus, sticker sheets, truck wraps and ads I liked, and noted what each could teach me before drawing anything.', images: [{ src: 'work/process/tt-moodboard-1.jpg', caption: 'Logo and menu inspiration' }, { src: 'work/process/tt-moodboard-2.jpg', caption: 'Sticker and social ad inspiration' }] },
+      { title: 'Colour and type', text: 'Two palettes: Greek-flag blues and whites as the base, with sea-glass greens as accents. For type I shortlisted Spartacus and Diogenes for headings, with Pottery Wheel and Latin Modern for menu text.', images: [{ src: 'work/process/tt-colour-type.jpg', caption: 'Palette and typeface shortlist' }] },
+      { title: 'Names and sketches', text: 'I brainstormed names (Poseidon’s Pavilion, Santorini Seafood, Sparta Shore) and sketched a mark for each. Triton’s Tavern(a), after Poseidon’s son, won because his trident is simple enough to work at any size. I then redrew it as clean linework.', images: [{ src: 'work/process/tt-sketches.jpg', caption: 'Rough logo sketches and name ideas' }, { src: 'work/process/tt-linework.jpg', caption: 'Trident linework' }] },
+      { title: 'Drafts and critique', text: 'I tested the logo in full colour, greyscale and one colour so it would hold up anywhere. My first sticker was a Greek column; after critique I swapped it for the tagline on a trident pattern, which reads faster and ties back to the logo. The menu started as text only before the illustrations and Greek key border went in.', images: [{ src: 'work/process/tt-logo-sheet.jpg', caption: 'Logo in full colour, greyscale and one colour' }, { src: 'work/process/tt-sticker-evolution.jpg', caption: 'Sticker: draft vs. final' }, { src: 'work/process/tt-menu-draft.jpg', caption: 'Menu: first text-only draft' }] },
+      { title: 'Final system', text: 'For the food I traced reference photos into flat illustrations in the brand colours, then rolled everything out across the truck, menu, sticker, Instagram story and web banner.', images: [{ src: 'work/process/tt-ad-reference.jpg', caption: 'Reference photo vs. the final Instagram ad' }] },
+    ],
   },
   {
     title: 'Piston AI: brand & ad campaign',
@@ -201,6 +209,12 @@ export const design = [
     meta: 'Illustrated carousel · Solo · Illustrator · 2024',
     text: 'A five-slide Instagram carousel for adventurous travellers, with fully illustrated landscapes of Valle de la Luna, Huascarán and Kaieteur Falls. Built with the pen tool, Shape Builder, gradient blends, custom brushes and texture effects.',
     images: ['work/sa-1-title.jpg', 'work/sa-2-map.jpg', 'work/sa-3-valle.jpg', 'work/sa-4-huascaran.jpg', 'work/sa-5-kaieteur.jpg'],
+    process: [
+      { title: 'The idea', text: 'Travel and taking photos of places are hobbies of mine, so I pitched an Instagram series on underrated natural destinations for curious travellers. I planned soft blues, greens and browns with hints of pink and yellow to keep it calm, and short captions so the art could breathe.', images: [{ src: 'work/process/sa-proposal.jpg', caption: 'The proposal' }] },
+      { title: 'Moodboard', text: 'I gathered illustrated landscapes, a palette and hand-drawn texture brushes to define a style: graphic illustration with a little realism in the foreground.', images: [{ src: 'work/process/sa-moodboard.jpg', caption: 'Moodboard, palette and textures' }] },
+      { title: 'Reference to illustration', text: 'Each scene started from a reference photo. I traced the shapes with the pen tool, built clouds with the shape builder and blurred them, painted foliage with an oval brush, and roughened edges for texture.', images: [{ src: 'work/process/sa-valle-de-la-luna.jpg', caption: 'Valle de la Luna: reference vs. illustration' }, { src: 'work/process/sa-huascaran.jpg', caption: 'Huascarán: reference vs. illustration' }, { src: 'work/process/sa-kaieteur-falls.jpg', caption: 'Kaieteur Falls: reference vs. illustration' }] },
+      { title: 'Critique and final', text: 'In critique the map felt unfinished, so I added an “On the map!” headline in the series’ bubbly type and darkened the sea to make the pins pop.', images: [{ src: 'work/process/sa-map-evolution.jpg', caption: 'Map: reference, draft and final' }] },
+    ],
   },
   {
     title: 'Tastify: AI branding studio concept',
@@ -208,12 +222,25 @@ export const design = [
     text: 'A mock project I set myself: an AI-assisted branding and social content studio for cafés. It never launched, but I designed the whole identity (8 logo concepts, a teal and peach system with line icons, a launch carousel), wrote a 4-week go-to-market plan, and made a spec campaign for Baroness bubble tea to show the offer. Baroness is concept work, not affiliated with the brand.',
     cover: 'work/baroness-duo.jpg',
     images: ['work/tastify-1.jpg', 'work/tastify-2.jpg', 'work/tastify-3.jpg', 'work/baroness-duo.jpg', 'work/baroness-lychee.jpg', 'work/baroness-matcha.jpg', 'work/baroness-purple-yam.jpg'],
+    process: [
+      { title: 'Plan first', text: 'Before designing anything I wrote a four-week plan: pick a niche (cafés and dessert shops), write the value proposition, research AI tools, and price a starter kit of 3 posts, AI captions and a story template.' },
+      { title: 'Identity', text: 'My first logo idea was a fork and knife whose handles turn into circuit lines. I simplified it into a friendlier line mark with dots, drew a matching icon set at the same stroke weight, and chose a teal and peach palette.', images: [{ src: 'work/process/tf-identity.jpg', caption: 'Logo explorations and icon set' }] },
+      { title: 'Launch carousel', text: 'I used the system for a 7-slide launch post: one idea and one icon per slide.', images: [{ src: 'work/process/tf-carousel.jpg', caption: 'Launch carousel slides' }] },
+      { title: 'Moodboard per drink', text: 'For the Baroness concept I gave each drink its own world: cut out the real cup, then picked props and textures that match the flavour, like orchids and lilac marble for Purple Yam, lychees and ocean waves for Lychee Paradise, and a whisk and tray for matcha.', images: [{ src: 'work/process/tf-moodboard.jpg', caption: 'Drink cut-outs, props and textures' }] },
+      { title: 'Drafts to final', text: 'Each poster went through rounds. Purple Yam moved from a flat gradient and all caps to the marble texture and softer title case. Lychee went from a cup that filled the frame to a smaller cup with room to breathe. Matcha switched to the real Baroness cup and got its logo tab back.', images: [{ src: 'work/process/tf-purple-yam-evolution.jpg', caption: 'Purple Yam: v1, v2, final' }, { src: 'work/process/tf-lychee-evolution.jpg', caption: 'Lychee Paradise: v1, v2, final' }, { src: 'work/process/tf-matcha-evolution.jpg', caption: 'Uji Matcha: v1, v2, final' }] },
+    ],
   },
   {
     title: 'SOAKED magazine cover',
     meta: 'Editorial · Photoshop compositing · 2025',
     text: '“Larger Than Life” brief: a figure lounging in a giant soap bar on a pink tiled wall. I wrote the creative strategy and mood board first, then composited, retouched and set the type.',
     images: ['work/soaked-cover.jpg'],
+    process: [
+      { title: 'Creative strategy', text: 'The brief was a “Larger than Life” magazine cover. I went for a soft pastel aesthetic: a giant soap bar as the product shot, with a woman lounging in it like a bath, floating bubbles for depth, a tiled bathroom wall and chrome fixtures for realism.' },
+      { title: 'Moodboard', text: 'I studied covers for their pastel palettes, bathroom sets, relaxed poses and how real and blurred bubbles create movement.', images: [{ src: 'work/process/sk-moodboard.jpg', caption: 'Cover moodboard with notes' }] },
+      { title: 'Sketches', text: 'Two rough layouts to work out where the soap, model, masthead and bubbles would sit.', images: [{ src: 'work/process/sk-sketches.jpg', caption: 'Rough sketches' }] },
+      { title: 'Type and colour', text: 'I shortlisted soft editorial serifs for the masthead and thin sans-serifs for the cover lines, with a creamy pastel palette. Then I composited, colour-graded and built custom bubble brushes in Photoshop.', images: [{ src: 'work/process/sk-type-colour.jpg', caption: 'Typeface options and palette' }] },
+    ],
   },
   {
     title: 'Velvet Static album cover',
@@ -223,6 +250,7 @@ export const design = [
   },
   {
     title: 'Accessible interactive ebook',
+    book: ['work/book/b0.jpg', 'work/book/b1.jpg', 'work/book/b2.jpg', 'work/book/b3.jpg', 'work/book/b4.jpg', 'work/book/b5.jpg', 'work/book/b6.jpg', 'work/book/b7.jpg'],
     meta: 'Digital publishing · Class project · 2025',
     text: 'Where design meets code: an EPUB3 ebook on the history of Chelsea F.C., built in InDesign and hand-edited in Sigil (XHTML and CSS). It embeds the anthem audio and fan video, has a designed cover and clickable table of contents, and carries alt text and full accessibility metadata targeting WCAG 2.1 AA, verified with Ace by DAISY.',
     images: ['work/chelsea-ebook.jpg', 'work/ebook-toc.jpg', 'work/ebook-page-1.jpg', 'work/ebook-page-2.jpg'],
