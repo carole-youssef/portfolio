@@ -57,10 +57,9 @@ function Sheet({ open, onClose, children, label, center = false }) {
             onClick={(e) => e.stopPropagation()}
             {...(center
               ? {
-                  initial: { rotateY: -180, scale: 0.35, opacity: 0 },
-                  animate: { rotateY: 0, scale: 1, opacity: 1 },
-                  exit: { rotateY: 180, scale: 0.35, opacity: 0 },
-                  transition: { duration: 0.6, ease: [0.45, 0.05, 0.35, 1], opacity: { duration: 0.2 } },
+                  initial: { rotateY: -75, scale: 0.8, opacity: 0 },
+                  animate: { rotateY: 0, scale: 1, opacity: 1, transition: { type: 'spring', stiffness: 140, damping: 20, mass: 0.9, opacity: { duration: 0.25 } } },
+                  exit: { rotateY: 60, scale: 0.85, opacity: 0, transition: { duration: 0.3, ease: [0.4, 0, 1, 1] } },
                 }
               : {
                   initial: { x: '100%' }, animate: { x: 0 }, exit: { x: '100%' },
@@ -504,13 +503,22 @@ function Process({ steps }) {
   );
 }
 
+const slide = {
+  enter: (dir) => ({ x: dir === 0 ? 0 : dir > 0 ? 60 : -60, opacity: 0, scale: 0.98 }),
+  center: { x: 0, opacity: 1, scale: 1 },
+  exit: (dir) => ({ x: dir === 0 ? 0 : dir > 0 ? -60 : 60, opacity: 0, scale: 0.98, transition: { duration: 0.22, ease: 'easeIn' } }),
+};
+
 function Design() {
   const [open, setOpen] = useState(null);
-  const [idx, setIdx] = useState(0);
+  const [[idx, dir], setPos] = useState([0, 0]);
   const close = useCallback(() => setOpen(null), []);
   const d = open === null ? null : design[open];
-  const show = (i) => { setOpen(i); setIdx(0); };
-  const move = useCallback((dir) => d && setIdx((x) => (x + dir + d.images.length) % d.images.length), [d]);
+  const show = (i) => {
+    design[i].images.forEach((src) => { const im = new Image(); im.src = src; });
+    setOpen(i); setPos([0, 0]);
+  };
+  const move = useCallback((step) => d && setPos(([x]) => [(x + step + d.images.length) % d.images.length, step]), [d]);
   useEffect(() => {
     if (!d) return;
     const k = (e) => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); };
@@ -524,8 +532,10 @@ function Design() {
         {design.map((p, i) => (
           <motion.button
             key={p.title} className={`design-tile t${i}`} onClick={() => show(i)}
-            initial={{ opacity: 0, y: 16, rotate: 0 }} animate={{ opacity: 1, y: 0, rotate: [-2, 2.5, -1.5, 3, -3, 1.5][i % 6] }}
-            whileHover={{ rotate: 0, y: -4, scale: 1.02, zIndex: 2 }} transition={{ delay: i * 0.06 }}
+            initial={{ opacity: 0, y: 16, rotate: 0 }}
+            animate={{ opacity: 1, y: 0, rotate: [-2, 2.5, -1.5, 3, -3, 1.5][i % 6], transition: { delay: i * 0.06, type: 'spring', stiffness: 180, damping: 22 } }}
+            whileHover={{ rotate: 0, y: -6, scale: 1.03, zIndex: 2, transition: { type: 'spring', stiffness: 300, damping: 24 } }}
+            whileTap={{ scale: 0.98 }}
           >
             <span className="tape" aria-hidden />
             <span className="tile-img"><img src={p.cover || p.images[0]} alt="" loading="lazy" /></span>
@@ -541,10 +551,14 @@ function Design() {
             <h3>{d.title}</h3>
             {d.book ? <Flipbook pages={d.book} title={d.title} /> : (
             <div className="gallery">
-                <AnimatePresence mode="wait">
-                  <motion.img key={d.images[idx]} src={d.images[idx]} alt={`${d.title}, piece ${idx + 1} of ${d.images.length}`}
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} />
-                </AnimatePresence>
+                <div className="gallery-stage">
+                  <AnimatePresence initial={false} custom={dir}>
+                    <motion.img key={d.images[idx]} src={d.images[idx]} alt={`${d.title}, piece ${idx + 1} of ${d.images.length}`}
+                      custom={dir} variants={slide} initial="enter" animate="center" exit="exit"
+                      transition={{ x: { type: 'spring', stiffness: 220, damping: 30 }, opacity: { duration: 0.3, ease: 'easeInOut' }, scale: { duration: 0.4, ease: 'easeOut' } }}
+                      draggable="false" />
+                  </AnimatePresence>
+                </div>
                 {d.images.length > 1 && (
                   <div className="gallery-nav">
                     <button className="icon-btn" onClick={() => move(-1)} aria-label="Previous"><FiChevronLeft /></button>

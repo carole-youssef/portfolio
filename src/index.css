@@ -186,13 +186,15 @@ button { font: inherit; color: inherit; }
 .sheet-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(8, 18, 38, 0.45); backdrop-filter: blur(3px); }
 .sheet { position: absolute; top: 0; right: 0; bottom: 0; width: min(720px, 100%); background: var(--bg); overflow-y: auto; padding: clamp(24px, 4vw, 48px); box-shadow: -20px 0 60px rgba(8, 18, 38, 0.2); }
 .sheet-backdrop.center { display: grid; place-items: center; padding: clamp(12px, 3vw, 40px); perspective: 1800px; }
-.sheet.sheet-center { position: relative; inset: auto; width: min(820px, 100%); max-height: 100%; border-radius: 4px; background: var(--paper); box-shadow: 0 30px 80px rgba(8, 18, 38, 0.35); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sheet.sheet-center { position: relative; inset: auto; width: min(820px, 100%); max-height: 100%; border-radius: 4px; background: var(--paper); box-shadow: 0 30px 80px rgba(8, 18, 38, 0.35); backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform, opacity; }
 .sheet-close { position: sticky; top: 0; float: right; margin: -8px -8px 0 0; z-index: 2; }
 .detail h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0.4rem 0 0.3rem; padding-right: 48px; }
 .detail-sub { color: var(--navy); font-weight: 600; margin-bottom: 1.6rem; }
 .detail .chart { margin-bottom: 0.6rem; }
 .gallery { margin: 1.4rem 0; }
-.gallery img { width: 100%; max-height: 62vh; object-fit: contain; background: var(--paper); padding: 12px; box-shadow: var(--shadow); }
+.gallery-stage { position: relative; height: min(62vh, 560px); background: var(--paper); box-shadow: var(--shadow); overflow: hidden; }
+.gallery-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px; user-select: none; will-change: transform, opacity; }
+@media (max-width: 600px) { .gallery-stage { height: min(52vh, 420px); } }
 .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.9rem; font-size: 0.9rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .code { margin-top: 0.4rem; padding: 1rem 1.1rem; background: var(--ink); color: #dbe6f2; border-radius: 12px; font-size: 0.78rem; line-height: 1.6; overflow-x: auto; }
 
