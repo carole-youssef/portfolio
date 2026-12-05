@@ -208,7 +208,7 @@ export const design = [
     title: '3 natural destinations in South America',
     meta: 'Illustrated carousel · Solo · Illustrator · 2024',
     text: 'A five-slide Instagram carousel for adventurous travellers, with fully illustrated landscapes of Valle de la Luna, Huascarán and Kaieteur Falls. Built with the pen tool, Shape Builder, gradient blends, custom brushes and texture effects.',
-    images: ['work/sa-1-title.jpg', 'work/sa-2-map.jpg', 'work/sa-3-valle.jpg', 'work/sa-4-huascaran.jpg', 'work/sa-5-kaieteur.jpg'],
+    images: ['work/sa-1-title.jpg', 'work/sa-2-map.jpg', 'work/sa-3-valle.jpg', 'work/sa-4-huascaran.jpg', 'work/sa-5-kaieteur.jpg', 'work/sa-6-references.jpg'],
     process: [
       { title: 'The idea', text: 'Travel and taking photos of places are hobbies of mine, so I pitched an Instagram series on underrated natural destinations for curious travellers. I planned soft blues, greens and browns with hints of pink and yellow to keep it calm, and short captions so the art could breathe.', images: [{ src: 'work/process/sa-proposal.jpg', caption: 'The proposal' }] },
       { title: 'Moodboard', text: 'I gathered illustrated landscapes, a palette and hand-drawn texture brushes to define a style: graphic illustration with a little realism in the foreground.', images: [{ src: 'work/process/sa-moodboard.jpg', caption: 'Moodboard, palette and textures' }] },
@@ -256,7 +256,7 @@ export const design = [
   },
   {
     title: 'Accessible interactive ebook',
-    book: ['work/book/b0.jpg', 'work/book/b1.jpg', 'work/book/b2.jpg', 'work/book/b3.jpg', 'work/book/b4.jpg', 'work/book/b5.jpg', 'work/book/b6.jpg', 'work/book/b7.jpg'],
+    book: ['work/book/b0.jpg', ...Array.from({ length: 31 }, (_, i) => `work/book/p${String(i + 1).padStart(2, '0')}.jpg`)],
     meta: 'Digital publishing · Class project · 2025',
     text: 'Where design meets code: an EPUB3 ebook on the history of Chelsea F.C., built in InDesign and hand-edited in Sigil (XHTML and CSS). It embeds the anthem audio and fan video, has a designed cover and clickable table of contents, and carries alt text and full accessibility metadata targeting WCAG 2.1 AA, verified with Ace by DAISY.',
     images: ['work/chelsea-ebook.jpg', 'work/ebook-toc.jpg', 'work/ebook-page-1.jpg', 'work/ebook-page-2.jpg'],

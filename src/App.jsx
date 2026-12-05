@@ -40,7 +40,7 @@ function Tags({ items }) {
   return <ul className="tags">{items.map((t) => <li key={t}>{t}</li>)}</ul>;
 }
 
-function Sheet({ open, onClose, children, label }) {
+function Sheet({ open, onClose, children, label, center = false }) {
   useEffect(() => {
     if (!open) return;
     const k = (e) => e.key === 'Escape' && onClose();
@@ -51,12 +51,21 @@ function Sheet({ open, onClose, children, label }) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="sheet-backdrop" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div className={`sheet-backdrop${center ? ' center' : ''}`} onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <motion.aside
-            className="sheet" role="dialog" aria-modal="true" aria-label={label}
+            className={`sheet${center ? ' sheet-center' : ''}`} role="dialog" aria-modal="true" aria-label={label}
             onClick={(e) => e.stopPropagation()}
-            initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 260 }}
+            {...(center
+              ? {
+                  initial: { rotateY: -180, scale: 0.35, opacity: 0 },
+                  animate: { rotateY: 0, scale: 1, opacity: 1 },
+                  exit: { rotateY: 180, scale: 0.35, opacity: 0 },
+                  transition: { duration: 0.6, ease: [0.45, 0.05, 0.35, 1], opacity: { duration: 0.2 } },
+                }
+              : {
+                  initial: { x: '100%' }, animate: { x: 0 }, exit: { x: '100%' },
+                  transition: { type: 'spring', damping: 30, stiffness: 260 },
+                })}
           >
             <button className="icon-btn sheet-close" onClick={onClose} aria-label="Close"><FiX /></button>
             {children}
@@ -525,7 +534,7 @@ function Design() {
           </motion.button>
         ))}
       </div>
-      <Sheet open={!!d} onClose={close} label={d?.title}>
+      <Sheet open={!!d} onClose={close} label={d?.title} center>
         {d && (
           <article className="detail">
             <p className="meta">{d.meta}</p>
