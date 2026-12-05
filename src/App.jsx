@@ -503,10 +503,13 @@ function Process({ steps }) {
   );
 }
 
+const TURN = { duration: 0.7, ease: [0.45, 0.05, 0.35, 1] };
 const slide = {
-  enter: (dir) => (dir === 0 ? { opacity: 0 } : { opacity: 0, scale: 0.94, rotate: dir > 0 ? -2 : 2, y: 10, zIndex: 1 }),
-  center: { opacity: 1, scale: 1, rotate: 0, x: 0, y: 0, zIndex: 1, transition: { type: 'spring', stiffness: 200, damping: 24, opacity: { duration: 0.25 } } },
-  exit: (dir) => ({ opacity: 0, x: dir >= 0 ? -260 : 260, y: -30, rotate: dir >= 0 ? -12 : 12, zIndex: 2, transition: { duration: 0.45, ease: [0.4, 0, 0.6, 1], opacity: { duration: 0.35, delay: 0.1 } } }),
+  enter: (dir) => (dir === 0 ? { opacity: 0 } : dir > 0 ? { rotateY: 0, opacity: 1, zIndex: 0 } : { rotateY: -120, opacity: 1, zIndex: 2 }),
+  center: (dir) => ({ rotateY: 0, opacity: 1, zIndex: dir < 0 ? 2 : 1, transition: dir === 0 ? { duration: 0.25 } : TURN }),
+  exit: (dir) => (dir > 0
+    ? { rotateY: -120, zIndex: 2, transition: TURN }
+    : { opacity: 0, zIndex: 0, transition: { duration: 0.01, delay: TURN.duration } }),
 };
 
 function Design() {
