@@ -288,3 +288,174 @@ export const photoSearch = {
     { subject: 'Toronto', location: 'Ontario', year: 2020, src: 'work/photo-ontario.jpg' },
   ],
 };
+
+export const moodboard = {
+  title: 'City moodboards: what does a city look like online?',
+  meta: 'Full-stack web app · AI image analysis · 2025',
+  text: 'I collected 123 Instagram posts (733 images) about five cities and built a web app that turns them into moodboards. Each image goes through an AI model that labels its scene, k-means clustering that pulls out its three main colours, and sentiment analysis on its caption. Users sign up, browse a city, filter by mood, favourite or shuffle posts, and save their own boards.',
+  method: [
+    { title: 'Collect', text: 'Gathered posts per city with Instaloader into a CSV of captions, places, dates and hashtags.' },
+    { title: 'See', text: 'CLIP matched each image against 30 scene labels, like skyline, market, neon lights or cafés.' },
+    { title: 'Colour', text: 'K-means on each image’s pixels found its three dominant colours.' },
+    { title: 'Feel', text: 'TextBlob scored each caption as positive, neutral or negative.' },
+    { title: 'Build', text: 'A Flask app with logins and saved boards, filtering by sentiment and colour-led layouts.' },
+  ],
+  tools: ['Python', 'Flask', 'SQLAlchemy', 'CLIP (Hugging Face)', 'scikit-learn k-means', 'TextBlob', 'pandas', 'Instaloader', 'JavaScript'],
+  cities: [
+  {
+    "name": "Tokyo",
+    "posts": 29,
+    "palette": [
+      "#1e1f24",
+      "#5a575c",
+      "#9f9193",
+      "#c1c2c5",
+      "#b63f2f",
+      "#3c83ae"
+    ],
+    "themes": [
+      [
+        "city skyline",
+        7
+      ],
+      [
+        "nightlife",
+        4
+      ],
+      [
+        "skyscrapers",
+        4
+      ],
+      [
+        "neon lights",
+        2
+      ]
+    ],
+    "positive": 10
+  },
+  {
+    "name": "New York",
+    "posts": 24,
+    "palette": [
+      "#242223",
+      "#4f423b",
+      "#6f6f6d",
+      "#d0cec9",
+      "#b4aea8",
+      "#a27f64"
+    ],
+    "themes": [
+      [
+        "city skyline",
+        6
+      ],
+      [
+        "skyscrapers",
+        5
+      ],
+      [
+        "cafes / restaurants",
+        5
+      ],
+      [
+        "market scenes",
+        2
+      ]
+    ],
+    "positive": 17
+  },
+  {
+    "name": "London",
+    "posts": 22,
+    "palette": [
+      "#85736b",
+      "#4e3a37",
+      "#d1ced1",
+      "#251e20",
+      "#b3a29c",
+      "#1868b0"
+    ],
+    "themes": [
+      [
+        "cafes / restaurants",
+        7
+      ],
+      [
+        "city skyline",
+        4
+      ],
+      [
+        "historic buildings",
+        3
+      ],
+      [
+        "market scenes",
+        2
+      ]
+    ],
+    "positive": 36
+  },
+  {
+    "name": "Barcelona",
+    "posts": 24,
+    "palette": [
+      "#352e2a",
+      "#67534a",
+      "#937c69",
+      "#b6a795",
+      "#bdcacf",
+      "#569bdc"
+    ],
+    "themes": [
+      [
+        "historic buildings",
+        6
+      ],
+      [
+        "cafes / restaurants",
+        6
+      ],
+      [
+        "city skyline",
+        5
+      ],
+      [
+        "crowds",
+        2
+      ]
+    ],
+    "positive": 33
+  },
+  {
+    "name": "Bangkok",
+    "posts": 24,
+    "palette": [
+      "#282421",
+      "#8f6754",
+      "#bc9c83",
+      "#505351",
+      "#c9cecf",
+      "#6c949f"
+    ],
+    "themes": [
+      [
+        "city skyline",
+        9
+      ],
+      [
+        "market scenes",
+        5
+      ],
+      [
+        "cafes / restaurants",
+        2
+      ],
+      [
+        "nightlife",
+        2
+      ]
+    ],
+    "positive": 33
+  }
+],
+};

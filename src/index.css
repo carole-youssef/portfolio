@@ -332,3 +332,25 @@ button { font: inherit; color: inherit; }
 .brs-process .step-num { font-family: var(--hand); font-size: 1.5rem; color: var(--blue); line-height: 1; }
 .brs-process p { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
 @media (max-width: 860px) { .brs-process { grid-template-columns: minmax(0, 1fr); } }
+
+.mb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; align-items: start; margin-top: 3.5rem; }
+.mb-steps { list-style: none; padding: 0; margin: 1rem 0 1.2rem; display: grid; gap: 0.6rem; }
+.mb-steps li { display: grid; grid-template-columns: 1.8rem 1fr; gap: 0.5rem; font-size: 0.95rem; color: var(--ink-2); }
+.mb-steps strong { color: var(--ink); }
+.mb-steps .step-num { font-family: var(--hand); font-size: 1.4rem; color: var(--blue); line-height: 1; }
+.mb-board { position: relative; background: var(--paper); box-shadow: var(--shadow); padding: 1.8rem 1.5rem 1.5rem; transform: rotate(0.6deg); }
+.mb-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+.mb-tabs button { font: inherit; font-size: 0.85rem; font-weight: 500; padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; }
+.mb-tabs button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.mb-label { font-family: var(--hand); font-size: 1.35rem; color: var(--navy); margin: 0.2rem 0 0.5rem; }
+.mb-palette { display: grid; grid-template-columns: repeat(6, 1fr); height: 110px; margin-bottom: 1.2rem; box-shadow: 0 2px 8px rgba(43, 55, 71, 0.15); }
+.mb-palette span { position: relative; transform-origin: bottom; }
+.mb-palette em { position: absolute; bottom: 0.35rem; left: 0; right: 0; text-align: center; font-style: normal; font-size: 0.62rem; letter-spacing: 0.03em; color: inherit; opacity: 0.85; }
+.mb-themes { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.45rem; }
+.mb-themes li { display: grid; grid-template-columns: 9.5rem 1fr 1.6rem; gap: 0.6rem; align-items: center; font-size: 0.88rem; text-transform: capitalize; }
+.mb-bar { height: 10px; background: var(--blue-soft); border-radius: 999px; overflow: hidden; }
+.mb-bar span { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
+.mb-n { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.mb-mood { font-size: 0.9rem; color: var(--ink-2); margin: 0; }
+.mb-mood strong { color: var(--navy); font-size: 1.1rem; }
+@media (max-width: 860px) { .mb { grid-template-columns: minmax(0, 1fr); } .mb-themes li { grid-template-columns: 7.5rem 1fr 1.4rem; } }

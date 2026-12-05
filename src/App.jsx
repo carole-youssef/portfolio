@@ -3,7 +3,7 @@ import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiArrowRight, FiX, FiChevronLeft, FiChevronRight, FiPlay, FiFileText,
 } from 'react-icons/fi';
-import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch } from './content';
+import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch, moodboard } from './content';
 import { ScalingChart, ModelsChart, CplChart, SchemaDiagram } from './components/Charts';
 
 const TABS = [
@@ -79,6 +79,60 @@ function PanelIntro({ title, text, scribble }) {
 
 /* ---------- AI & Data ---------- */
 
+const lum = (h) => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+
+function CityMoodboard() {
+  const [c, setC] = useState(0);
+  const city = moodboard.cities[c];
+  const max = Math.max(...city.themes.map((t) => t[1]));
+  return (
+    <section className="mb">
+      <div className="mb-text">
+        <p className="meta">{moodboard.meta}</p>
+        <h3>{moodboard.title}</h3>
+        <p>{moodboard.text}</p>
+        <ol className="mb-steps">
+          {moodboard.method.map((m, i) => (
+            <li key={m.title}><span className="step-num">{i + 1}</span><div><strong>{m.title}</strong> {m.text}</div></li>
+          ))}
+        </ol>
+        <Tags items={moodboard.tools} />
+      </div>
+      <div className="mb-board">
+        <span className="tape" aria-hidden />
+        <div className="mb-tabs" role="tablist" aria-label="Choose a city">
+          {moodboard.cities.map((ct, i) => (
+            <button key={ct.name} role="tab" aria-selected={i === c} className={i === c ? 'on' : ''} onClick={() => setC(i)}>{ct.name}</button>
+          ))}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div key={city.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
+            <p className="mb-label">{city.name}’s palette</p>
+            <div className="mb-palette">
+              {city.palette.map((hex, i) => (
+                <motion.span key={hex} style={{ background: hex, color: lum(hex) > 0.6 ? '#2b3747' : '#fff' }} title={hex} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: i * 0.05 }}>
+                  <em>{hex}</em>
+                </motion.span>
+              ))}
+            </div>
+            <p className="mb-label">What people photograph</p>
+            <ul className="mb-themes">
+              {city.themes.map(([t, n]) => (
+                <li key={t}>
+                  <span>{t}</span>
+                  <span className="mb-bar"><motion.span initial={{ width: 0 }} animate={{ width: `${(n / max) * 100}%` }} transition={{ duration: 0.5 }} /></span>
+                  <span className="mb-n">{n}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mb-mood"><strong>{city.positive}%</strong> of captions read as positive · {city.posts} posts</p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
 function AiData() {
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
@@ -107,6 +161,7 @@ function AiData() {
           </motion.button>
         ))}
       </div>
+      <CityMoodboard />
       <Sheet open={!!p} onClose={close} label={p?.subtitle}>
         {p && (
           <article className="detail">
