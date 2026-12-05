@@ -293,7 +293,7 @@ export const church = {
   title: 'St. Moses & St. Katherine Coptic Orthodox Church',
   short: 'SMSK',
   roles: [
-    { role: 'Sunday school teacher, JK/SK', when: 'Volunteer · since early 2026', text: 'I teach a class of about 10 junior and senior kindergarten kids each week, turning Bible stories, saints and prayers into lessons little ones can follow.' },
+    { role: 'Sunday school teacher, JK/SK', when: 'Volunteer · since early 2026', text: 'I teach a class of about 15 junior and senior kindergarten kids each week, turning Bible stories, saints and prayers into lessons little ones can follow.' },
     { role: 'Summer camp counsellor', when: 'Paid · Summer 2026', text: 'I led groups of kids aged 6 to 14 and made the lesson slides for our sessions.' },
   ],
   hubIntro: 'To keep the Sunday school organised, I built a Google Sheets workbook for each grade, with a tab for each job. Below is a working copy with sample data, so no real student details are shown. Tick the boxes and the totals update the same way my COUNTIF formulas do.',
