@@ -854,12 +854,12 @@ function Community() {
 }
 
 const INK = '#3f5269';
-const line = { stroke: INK, strokeWidth: 3, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+const line = { stroke: INK, strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const thin = { ...line, strokeWidth: 1.6, opacity: 0.55 };
 
 function DoorIcon({ id }) {
   return (
-    <svg viewBox="0 0 200 200" role="img" aria-hidden="true" shapeRendering="geometricPrecision">
+    <svg viewBox="0 0 200 200" role="img" aria-hidden="true" shapeRendering="geometricPrecision" fill="none">
       <defs>
         <linearGradient id="door-bg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#e4ebf2" />
@@ -890,21 +890,22 @@ function DoorIcon({ id }) {
       )}
       {id === 'product' && (
         <g>
+          <path d="M82 112 L88 136 L100 136 L96 117" fill="#fff" {...line} />
           <path d="M72 88 L118 68 Q122 66 122 71 L122 129 Q122 134 118 132 L72 112 Z" fill="#fff" {...line} />
           <rect x="60" y="88" width="12" height="24" rx="3" fill="#fff" {...line} />
-          <path d="M80 115 L86 136 L98 136 L93 119" fill="#fff" {...line} />
           <path d="M134 88 Q141 100 134 112" {...line} />
           <path d="M145 80 Q156 100 145 120" {...line} />
         </g>
       )}
       {id === 'design' && (
         <g>
-          <path d="M100 56 L124 84 Q128 90 124 98 L110 128 L90 128 L76 98 Q72 90 76 84 Z" fill="#fff" {...line} />
-          <line x1="100" y1="56" x2="100" y2="98" {...line} />
-          <circle cx="100" cy="104" r="6" fill="#fff" {...line} />
-          <rect x="86" y="128" width="28" height="14" rx="3" fill="#fff" {...line} />
-          <line x1="92" y1="142" x2="92" y2="148" {...line} />
-          <line x1="108" y1="142" x2="108" y2="148" {...line} />
+          <path d="M54 82 L86 110 L72 112 Z" fill="#fff" {...line} />
+          <path d="M72 112 L102 104 L130 112 L100 132 Z" fill="#fff" {...line} />
+          <path d="M102 104 L114 50 L130 112 Z" fill="#fff" {...line} />
+          <path d="M86 110 L102 104 L100 132" {...line} strokeWidth="2" />
+          <path d="M130 112 L150 70 L140 110" fill="#fff" {...line} />
+          <path d="M150 70 L162 76 L148 79" fill="#fff" {...line} />
+          <line x1="114" y1="50" x2="116" y2="110" {...line} strokeWidth="2" />
         </g>
       )}
       {id === 'community' && (
