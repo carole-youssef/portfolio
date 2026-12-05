@@ -968,13 +968,23 @@ function About({ go }) {
           <div className="about-text">
             {about.intro.map((t) => <p key={t}>{t}</p>)}
           </div>
-          <div className="notes">
-            {about.facts.map((f, i) => (
-              <motion.div key={f.k} className={`note-card n${i}${f.wide ? ' wide' : ''}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.08 }} whileHover={{ rotate: 0, y: -3 }}>
-                <span className="note-k">{f.k}</span>
-                <span className="note-v">{f.v}</span>
-              </motion.div>
-            ))}
+          <div className="notes-row">
+            <div className="offclock">
+              <span className="note-k">off the clock</span>
+              <div className="stickies">
+                {about.interests.map((t, k) => (
+                  <motion.span key={t} className={`sticky s${k}`} initial={{ opacity: 0, y: 8, rotate: 0 }} animate={{ opacity: 1, y: 0, rotate: [-3, 3, 2, -2, -4][k % 5] }} transition={{ delay: 0.4 + k * 0.06 }} whileHover={{ rotate: 0, scale: 1.06 }}>{t}</motion.span>
+                ))}
+              </div>
+            </div>
+            <div className="notes">
+              {about.facts.map((f, i) => (
+                <motion.div key={f.k} className={`note-card n${i}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.08 }} whileHover={{ rotate: 0, y: -3 }}>
+                  <span className="note-k">{f.k}</span>
+                  <span className="note-v">{f.v}</span>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
