@@ -560,10 +560,13 @@ function Flipbook({ pages, title }) {
     setMoving(dir > 0 ? flipped : flipped - 1);
     setFlipped(nextVal);
   };
-  useEffect(() => { all.forEach((src) => { if (src.includes('/')) { const im = new Image(); im.src = src; } }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const face = (src, n) => {
+  useEffect(() => {
+    all.slice(Math.max(0, (flipped - 2) * 2), (flipped + 3) * 2).forEach((src) => { if (src.includes('/')) { const im = new Image(); im.src = src; } });
+  }, [flipped]); // eslint-disable-line react-hooks/exhaustive-deps
+  const face = (src, n, near) => {
     if (src === 'blue') return <div className="page-blue" />;
     if (src === 'blank') return <div className="page-blank" />;
+    if (!near) return <div className="page-blank" />;
     return <img src={src} alt={`${title}, page ${n}`} draggable="false" />;
   };
   const shift = flipped === 0 ? '-25%' : flipped === total ? '25%' : '0%';
@@ -573,6 +576,7 @@ function Flipbook({ pages, title }) {
         {leaves.map(([front, back], i) => {
           const isFlipped = i < flipped;
           const z = i === moving ? 100 : isFlipped ? i + 1 : total - i + 1;
+          const near = Math.abs(i - flipped) <= 2;
           return (
             <motion.div
               key={i} className="leaf"
@@ -583,8 +587,8 @@ function Flipbook({ pages, title }) {
               onAnimationComplete={() => setMoving((m) => (m === i ? null : m))}
               onClick={() => turn(isFlipped ? -1 : 1)}
             >
-              <div className={`leaf-face front${i === 0 ? ' cover' : ''}`}>{face(front, i * 2 + 1)}</div>
-              <div className="leaf-face back">{face(back, i * 2 + 2)}</div>
+              <div className={`leaf-face front${i === 0 ? ' cover' : ''}`}>{face(front, i * 2 + 1, near)}</div>
+              <div className="leaf-face back">{face(back, i * 2 + 2, near)}</div>
             </motion.div>
           );
         })}
@@ -617,6 +621,7 @@ function Church() {
               <h4>{r.role}</h4>
               <p className="meta">{r.when}</p>
               <p>{r.text}</p>
+              {r.points && <ul className="role-points">{r.points.map((x) => <li key={x}>{x}</li>)}</ul>}
             </div>
           ))}
         </div>
@@ -935,6 +940,14 @@ const DOORS = [
   { id: 'community', label: 'Community', note: 'where my heart lives', tilt: -3, src: 'work/church/fall-fair.jpg' },
 ];
 
+const NOTE_TILT = [-1, 1.2, 0.8, -1.4];
+
+const PICKS = [
+  { tab: 'product', img: 'work/piston-three-mistakes.jpg', kicker: 'Startup · Co-founder & Head of Marketing', title: 'Piston AI', hook: 'Dug into $3.9K of ad data, found the angles getting leads at half the cost ($21 vs $42), and rebuilt the brand around them.' },
+  { tab: 'ai-data', palette: ['#1e1f24', '#5a575c', '#9f9193', '#c1c2c5', '#b63f2f', '#3c83ae'], kicker: 'Personal project · AI image analysis', title: 'City moodboards', hook: 'Turned 733 Instagram images into living moodboards for five cities using CLIP, k-means colour and caption sentiment.' },
+  { tab: 'design', img: 'work/tritons-truck.jpg', kicker: 'Brand identity', title: 'Triton’s Taverna', hook: 'A full brand for a Greek seafood food truck, from moodboard and sketches to the truck wrap, menu and ads.' },
+];
+
 function About({ go }) {
   const [group, setGroup] = useState(skills[0].group);
   return (
@@ -970,12 +983,35 @@ function About({ go }) {
           </div>
           <div className="notes">
             {about.facts.map((f, i) => (
-              <motion.div key={f.k} className={`note-card n${i}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.08 }} whileHover={{ rotate: 0, y: -3 }}>
+              <motion.div key={f.k} className={`note-card n${i}`} initial={{ opacity: 0, y: 10, rotate: NOTE_TILT[i % 4] }} animate={{ opacity: 1, y: 0, rotate: NOTE_TILT[i % 4] }} transition={{ delay: 0.35 + i * 0.08 }} whileHover={{ rotate: 0, y: -3 }}>
                 <span className="note-k">{f.k}</span>
                 <span className="note-v">{f.v}</span>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="home-block start-here">
+        <h2 className="hand-head">start here</h2>
+        <p className="doors-intro">Short on time? These three show the best of what I do.</p>
+        <div className="picks">
+          {PICKS.map((k, i) => (
+            <motion.button key={k.title} className="pick" onClick={() => { go(k.tab); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} whileHover={{ y: -4 }}>
+              <span className="pick-img">
+                {k.palette ? (
+                  <span className="pick-palette">{k.palette.map((c) => <span key={c} style={{ background: c }} />)}</span>
+                ) : <img src={k.img} alt="" loading="lazy" />}
+              </span>
+              <span className="pick-body">
+                <span className="pick-kicker">{k.kicker}</span>
+                <span className="pick-title">{k.title}</span>
+                <span className="pick-hook">{k.hook}</span>
+                <span className="pick-cta">See it <FiArrowRight aria-hidden /></span>
+              </span>
+            </motion.button>
+          ))}
         </div>
       </section>
 
