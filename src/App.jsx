@@ -854,93 +854,74 @@ function Community() {
 }
 
 const INK = '#3f5269';
-const Face = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx="-9" cy="0" r="3.2" fill={INK} />
-    <circle cx="9" cy="0" r="3.2" fill={INK} />
-    <path d="M-5 6 Q0 11 5 6" stroke={INK} strokeWidth="2.6" fill="none" strokeLinecap="round" />
-    <ellipse cx="-16" cy="7" rx="4.5" ry="2.8" fill="#f4b9c1" opacity="0.8" />
-    <ellipse cx="16" cy="7" rx="4.5" ry="2.8" fill="#f4b9c1" opacity="0.8" />
-  </g>
-);
-const Sparkle = ({ x, y, r = 8, c = '#f2cf7c' }) => (
-  <path transform={`translate(${x} ${y})`} d={`M0 ${-r} Q${r * 0.18} ${-r * 0.18} ${r} 0 Q${r * 0.18} ${r * 0.18} 0 ${r} Q${-r * 0.18} ${r * 0.18} ${-r} 0 Q${-r * 0.18} ${-r * 0.18} 0 ${-r}Z`} fill={c} />
-);
-const st = { stroke: INK, strokeWidth: 5, strokeLinejoin: 'round', strokeLinecap: 'round' };
+const line = { stroke: INK, strokeWidth: 3, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+const thin = { ...line, strokeWidth: 1.6, opacity: 0.55 };
 
 function DoorIcon({ id }) {
-  const bg = { 'ai-data': '#dbe7f1', software: '#e3e0f0', product: '#f3e3e1', design: '#e1ece6', community: '#f2ead8' }[id];
   return (
     <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
-      <rect width="200" height="200" fill={bg} />
-      <circle cx="100" cy="104" r="70" fill="#fff" opacity="0.45" />
+      <defs>
+        <linearGradient id="door-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#e4ebf2" />
+          <stop offset="1" stopColor="#d3deea" />
+        </linearGradient>
+      </defs>
+      <rect width="200" height="200" fill="url(#door-bg)" />
+      <circle cx="100" cy="100" r="62" fill="#fff" opacity="0.7" />
+      <circle cx="100" cy="100" r="74" {...thin} />
       {id === 'ai-data' && (
         <g>
-          <rect x="38" y="112" width="22" height="44" rx="5" fill="#a9bfd6" {...st} />
-          <rect x="68" y="88" width="22" height="68" rx="5" fill="#8aa6c4" {...st} />
-          <rect x="98" y="100" width="22" height="56" rx="5" fill="#c6d5e4" {...st} />
-          <line x1="30" y1="158" x2="132" y2="158" {...st} />
-          <line x1="146" y1="122" x2="170" y2="148" {...st} strokeWidth="11" />
-          <circle cx="126" cy="96" r="32" fill="#fff" {...st} />
-          <Face x={126} y={94} s={0.95} />
-          <Sparkle x={58} y={58} r={11} />
-          <Sparkle x={172} y={58} r={8} c="#f4b9c1" />
+          <line x1="64" y1="128" x2="136" y2="128" {...line} />
+          <rect x="70" y="104" width="12" height="24" fill="#fff" {...line} />
+          <rect x="90" y="88" width="12" height="40" fill="#fff" {...line} />
+          <rect x="110" y="96" width="12" height="32" fill="#fff" {...line} />
+          <path d="M70 84 L96 70 L112 78 L134 62" {...line} />
+          <circle cx="134" cy="62" r="3.5" fill={INK} />
+          <circle cx="96" cy="70" r="3" fill={INK} />
         </g>
       )}
       {id === 'software' && (
         <g>
-          <rect x="46" y="58" width="108" height="76" rx="10" fill="#fff" {...st} />
-          <rect x="56" y="68" width="88" height="56" rx="5" fill="#cdd9f0" />
-          <Face x={100} y={92} />
-          <path d="M30 144 H170 L160 160 H40 Z" fill="#b8c7da" {...st} />
-          <g transform="translate(150 50)">
-            <rect x="-22" y="-16" width="44" height="30" rx="10" fill="#fff" {...st} strokeWidth="4" />
-            <path d="M-10 -6 L-15 -1 L-10 4 M10 -6 L15 -1 L10 4 M3 -8 L-3 6" stroke={INK} strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
-          <Sparkle x={44} y={46} r={9} />
+          <rect x="58" y="66" width="84" height="64" rx="6" fill="#fff" {...line} />
+          <line x1="58" y1="80" x2="142" y2="80" {...line} />
+          <circle cx="67" cy="73" r="1.8" fill={INK} /><circle cx="74" cy="73" r="1.8" fill={INK} /><circle cx="81" cy="73" r="1.8" fill={INK} />
+          <path d="M88 94 L78 105 L88 116 M112 94 L122 105 L112 116 M104 90 L96 120" {...line} />
         </g>
       )}
       {id === 'product' && (
         <g>
-          <path d="M52 90 L120 60 L120 146 L52 116 Z" fill="#fff" {...st} />
-          <rect x="34" y="88" width="22" height="30" rx="6" fill="#e8a7ae" {...st} />
-          <path d="M62 116 L70 148 Q72 154 78 152 L86 150 Q91 148 89 142 L82 122" fill="#e8a7ae" {...st} />
-          <Face x={88} y={100} s={0.9} />
-          <path d="M136 84 Q146 103 136 122" {...st} fill="none" />
-          <path d="M150 72 Q166 103 150 134" {...st} fill="none" />
-          <path transform="translate(160 46) scale(0.9)" d="M0 8 C-12 -4 -4 -14 0 -6 C4 -14 12 -4 0 8Z" fill="#f4b9c1" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-          <Sparkle x={48} y={58} r={10} />
+          <path d="M66 92 L114 72 L114 128 L66 108 Z" fill="#fff" {...line} />
+          <rect x="56" y="90" width="10" height="20" rx="2" fill="#fff" {...line} />
+          <path d="M74 111 L80 134 L92 134 L88 115" {...line} />
+          <path d="M126 88 Q134 100 126 112" {...line} />
+          <path d="M136 80 Q148 100 136 120" {...line} />
         </g>
       )}
       {id === 'design' && (
         <g>
-          <path d="M100 46 C140 46 168 72 166 104 C164 130 140 128 132 138 C124 150 140 162 118 164 C74 168 36 140 36 104 C36 70 64 46 100 46 Z" fill="#fff" {...st} />
-          <circle cx="70" cy="80" r="9" fill="#f4b9c1" stroke={INK} strokeWidth="3.5" />
-          <circle cx="98" cy="68" r="9" fill="#f2cf7c" stroke={INK} strokeWidth="3.5" />
-          <circle cx="128" cy="76" r="9" fill="#9fc7b2" stroke={INK} strokeWidth="3.5" />
-          <circle cx="60" cy="110" r="9" fill="#8aa6c4" stroke={INK} strokeWidth="3.5" />
-          <Face x={102} y={110} />
-          <g transform="rotate(38 150 60)">
-            <rect x="144" y="20" width="12" height="50" rx="5" fill="#c9a27a" {...st} strokeWidth="4" />
-            <path d="M143 70 H157 L154 88 Q150 96 146 88 Z" fill="#8aa6c4" {...st} strokeWidth="4" />
+          <path d="M58 126 C72 82 118 132 142 76" {...line} />
+          <line x1="58" y1="126" x2="84" y2="98" {...thin} strokeWidth="2" />
+          <line x1="142" y1="76" x2="120" y2="110" {...thin} strokeWidth="2" />
+          <rect x="53" y="121" width="10" height="10" fill="#fff" {...line} strokeWidth="2.4" />
+          <rect x="137" y="71" width="10" height="10" fill="#fff" {...line} strokeWidth="2.4" />
+          <circle cx="84" cy="98" r="4" fill="#fff" {...line} strokeWidth="2.2" />
+          <circle cx="120" cy="110" r="4" fill="#fff" {...line} strokeWidth="2.2" />
+          <g transform="translate(100 62) rotate(-35)">
+            <path d="M0 -18 L9 2 L0 20 L-9 2 Z" fill="#fff" {...line} strokeWidth="2.6" />
+            <circle cx="0" cy="4" r="2.4" fill={INK} />
+            <line x1="0" y1="4" x2="0" y2="-18" {...line} strokeWidth="1.8" />
           </g>
-          <Sparkle x={42} y={52} r={9} c="#f4b9c1" />
         </g>
       )}
       {id === 'community' && (
         <g>
-          <circle cx="62" cy="104" r="19" fill="#fff" {...st} />
-          <path d="M34 160 Q34 128 62 128 Q90 128 90 160 Z" fill="#a9bfd6" {...st} />
-          <circle cx="138" cy="104" r="19" fill="#fff" {...st} />
-          <path d="M110 160 Q110 128 138 128 Q166 128 166 160 Z" fill="#e8a7ae" {...st} />
-          <circle cx="100" cy="94" r="22" fill="#fff" {...st} />
-          <path d="M66 164 Q66 124 100 124 Q134 124 134 164 Z" fill="#f2cf7c" {...st} />
-          <Face x={62} y={103} s={0.6} />
-          <Face x={138} y={103} s={0.6} />
-          <Face x={100} y={93} s={0.7} />
-          <path transform="translate(100 46) scale(1.5)" d="M0 8 C-12 -4 -4 -14 0 -6 C4 -14 12 -4 0 8Z" fill="#f4b9c1" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
-          <Sparkle x={48} y={56} r={8} />
-          <Sparkle x={156} y={60} r={7} c="#a9bfd6" />
+          <circle cx="76" cy="92" r="9" fill="#fff" {...line} />
+          <circle cx="124" cy="92" r="9" fill="#fff" {...line} />
+          <circle cx="100" cy="84" r="11" fill="#fff" {...line} />
+          <path d="M60 130 Q60 108 76 108 Q86 108 90 114" {...line} />
+          <path d="M140 130 Q140 108 124 108 Q114 108 110 114" {...line} />
+          <path d="M80 132 Q80 102 100 102 Q120 102 120 132" fill="#fff" {...line} />
+          <path transform="translate(100 60) scale(0.75)" d="M0 8 C-14 -4 -6 -16 0 -7 C6 -16 14 -4 0 8Z" fill="#fff" {...line} strokeWidth="3.4" />
         </g>
       )}
     </svg>
