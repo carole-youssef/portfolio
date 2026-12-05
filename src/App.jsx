@@ -97,6 +97,9 @@ function CityMoodboard() {
           ))}
         </ol>
         <Tags items={moodboard.tools} />
+        <a className="text-link" href={moodboard.href} target="_blank" rel="noopener noreferrer">
+          View the code on GitHub <FiArrowUpRight aria-hidden />
+        </a>
       </div>
       <div className="mb-board">
         <span className="tape" aria-hidden />

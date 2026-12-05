@@ -300,6 +300,7 @@ export const moodboard = {
     { title: 'Feel', text: 'TextBlob scored each caption as positive, neutral or negative.' },
     { title: 'Build', text: 'A Flask app with logins and saved boards, filtering by sentiment and colour-led layouts.' },
   ],
+  href: 'https://github.com/carole-youssef/city-moodboard',
   tools: ['Python', 'Flask', 'SQLAlchemy', 'CLIP (Hugging Face)', 'scikit-learn k-means', 'TextBlob', 'pandas', 'Instaloader', 'JavaScript'],
   cities: [
   {
