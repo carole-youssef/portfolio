@@ -521,7 +521,7 @@ function Design() {
             <span className="tape" aria-hidden />
             <span className="tile-img"><img src={p.cover || p.images[0]} alt="" loading="lazy" /></span>
             <span className="tile-title">{p.title}</span>
-            <span className="tile-meta">{p.meta}{p.images.length > 1 ? ` · ${p.images.length} pieces` : ''}{p.process ? ' · process inside' : ''}</span>
+            <span className="tile-meta">{p.meta}{p.images.length > 1 ? ` · ${p.images.length} pieces` : ''}</span>
           </motion.button>
         ))}
       </div>
