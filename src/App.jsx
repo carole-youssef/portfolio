@@ -503,25 +503,55 @@ function Process({ steps }) {
   );
 }
 
-const TURN = { duration: 0.7, ease: [0.45, 0.05, 0.35, 1] };
-const slide = {
-  enter: (dir) => (dir === 0 ? { opacity: 0 } : dir > 0 ? { rotateY: 0, opacity: 1, zIndex: 0 } : { rotateY: -120, opacity: 1, zIndex: 2 }),
-  center: (dir) => ({ rotateY: 0, opacity: 1, zIndex: dir < 0 ? 2 : 1, transition: dir === 0 ? { duration: 0.25 } : TURN }),
-  exit: (dir) => (dir > 0
-    ? { rotateY: -120, zIndex: 2, transition: TURN }
-    : { opacity: 0, zIndex: 0, transition: { duration: 0.01, delay: TURN.duration } }),
-};
+function Carousel({ images, title, idx, setIdx }) {
+  const n = images.length;
+  const go = (i) => setIdx(Math.min(Math.max(i, 0), n - 1));
+  return (
+    <div className="carousel">
+      <div className="carousel-window">
+        <motion.div
+          className="carousel-track"
+          animate={{ x: `${-idx * 100}%` }}
+          transition={{ type: 'spring', stiffness: 260, damping: 32 }}
+          drag={n > 1 ? 'x' : false} dragDirectionLock dragElastic={0.18} dragMomentum={false}
+          dragConstraints={{ left: 0, right: 0 }}
+          onDragEnd={(e, { offset, velocity }) => {
+            if (offset.x < -60 || velocity.x < -400) go(idx + 1);
+            else if (offset.x > 60 || velocity.x > 400) go(idx - 1);
+          }}
+        >
+          {images.map((src, i) => (
+            <div className="carousel-slide" key={src}>
+              <img src={src} alt={`${title}, piece ${i + 1} of ${n}`} draggable="false" />
+            </div>
+          ))}
+        </motion.div>
+        {n > 1 && idx > 0 && <button className="carousel-arrow left" onClick={() => go(idx - 1)} aria-label="Previous"><FiChevronLeft /></button>}
+        {n > 1 && idx < n - 1 && <button className="carousel-arrow right" onClick={() => go(idx + 1)} aria-label="Next"><FiChevronRight /></button>}
+        {n > 1 && <span className="carousel-count">{idx + 1}/{n}</span>}
+      </div>
+      {n > 1 && (
+        <div className="carousel-dots">
+          {images.map((src, i) => (
+            <button key={src} className={i === idx ? 'on' : ''} onClick={() => go(i)} aria-label={`Show piece ${i + 1}`} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 
 function Design() {
   const [open, setOpen] = useState(null);
-  const [[idx, dir], setPos] = useState([0, 0]);
+  const [idx, setIdx] = useState(0);
   const close = useCallback(() => setOpen(null), []);
   const d = open === null ? null : design[open];
   const show = (i) => {
     design[i].images.forEach((src) => { const im = new Image(); im.src = src; });
-    setOpen(i); setPos([0, 0]);
+    setOpen(i); setIdx(0);
   };
-  const move = useCallback((step) => d && setPos(([x]) => [(x + step + d.images.length) % d.images.length, step]), [d]);
+  const move = useCallback((step) => d && setIdx((x) => Math.min(Math.max(x + step, 0), d.images.length - 1)), [d]);
   useEffect(() => {
     if (!d) return;
     const k = (e) => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); };
@@ -553,22 +583,7 @@ function Design() {
             <p className="meta">{d.meta}</p>
             <h3>{d.title}</h3>
             {d.book ? <Flipbook pages={d.book} title={d.title} /> : (
-            <div className="gallery">
-                <div className="gallery-stage">
-                  <AnimatePresence initial={false} custom={dir}>
-                    <motion.img key={d.images[idx]} src={d.images[idx]} alt={`${d.title}, piece ${idx + 1} of ${d.images.length}`}
-                      custom={dir} variants={slide} initial="enter" animate="center" exit="exit"
-                      draggable="false" />
-                  </AnimatePresence>
-                </div>
-                {d.images.length > 1 && (
-                  <div className="gallery-nav">
-                    <button className="icon-btn" onClick={() => move(-1)} aria-label="Previous"><FiChevronLeft /></button>
-                    <span>{idx + 1} / {d.images.length}</span>
-                    <button className="icon-btn" onClick={() => move(1)} aria-label="Next"><FiChevronRight /></button>
-                  </div>
-                )}
-              </div>
+            <Carousel images={d.images} title={d.title} idx={idx} setIdx={setIdx} />
             )}
             <p>{d.text}</p>
             {d.code && (
