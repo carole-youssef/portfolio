@@ -190,7 +190,7 @@ function AiData() {
             <Tags items={p.tools} />
             {p.paper && (
               <a className="text-link" href={p.paper} target="_blank" rel="noopener noreferrer">
-                Read the full research paper (PDF) <FiArrowUpRight aria-hidden />
+                {p.paperLabel || 'Read the full research paper (PDF)'} <FiArrowUpRight aria-hidden />
               </a>
             )}
           </article>

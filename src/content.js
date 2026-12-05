@@ -34,6 +34,8 @@ export const research = [
     ],
     tools: ['Python', 'TF-IDF', 'K-means', 'Cosine similarity', 'Distributed agents', 'Profiling'],
     chart: 'scaling',
+    paper: 'work/papers/distributed-tweet-recommender.pdf',
+    paperLabel: 'Read the full project report (PDF)',
     stat: '5x', statLabel: 'faster with cosine similarity than K-means',
   },
   {
@@ -286,7 +288,7 @@ export const design = [
 ];
 
 export const skills = [
-  { group: 'Data & AI', items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'SQL', 'Classification', 'Clustering', 'Association rules', 'NLP (NLTK, TF-IDF)', 'Network analysis', 'MATLAB'] },
+  { group: 'Data & AI', items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'SQL', 'Classification', 'Clustering', 'Association rules', 'NLP (NLTK, TF-IDF, Word2Vec)', 'Network analysis (NetworkX)', 'MATLAB'] },
   { group: 'Design', items: ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Canva', 'Procreate', 'Brand identity', 'Typography', 'Illustration', 'Print production', 'Generative AI imagery'] },
   { group: 'Product & research', items: ['Funnel analysis', 'Ad performance analysis', 'Experiment design', 'Heuristic UX review', 'Accessibility (WCAG)', 'Research writing'] },
   { group: 'Engineering', items: ['React', 'JavaScript', 'Java', 'C++ / OpenGL', 'Oracle SQL', 'Git'] },
