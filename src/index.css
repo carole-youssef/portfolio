@@ -453,5 +453,3 @@ button { font: inherit; color: inherit; }
 .toolbox-tabs button:hover { color: var(--ink); }
 .toolbox-tabs button.on { color: var(--navy); }
 .toolbox-tabs button.on::after { transform: scaleX(1); }
-
-.note-card.wide { grid-column: 1 / -1; }

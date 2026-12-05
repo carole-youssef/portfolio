@@ -353,7 +353,6 @@ export const about = {
     { k: 'Graduated', v: 'Computer Science, Toronto Metropolitan University' },
     { k: 'Happiest when', v: 'I’m with my friends and family' },
     { k: 'In three words', v: 'Creative, bubbly, social' },
-    { k: 'Off the clock', v: 'Travel · Matcha · Colouring · Cooking · Thrifting', wide: true },
   ],
   timeline: [
     { when: '2024', what: 'Design & layout studies', detail: 'Brand identity, illustration and print production in Illustrator.' },
