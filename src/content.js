@@ -348,12 +348,12 @@ export const about = {
     'Faith and community are a big part of who I am. I love serving in my church, where I teach Sunday school and worked as a summer camp counsellor, and as an executive with the Orthodox Christian Student Association, affiliated with U of T, I help run events that bring 60 to 100 students together each time.',
     'I’m creative to my core. Designing a poster, illustrating a scene, getting the colours on a brand just right: that’s how I recharge. I also studied computer science, so there’s a curious, techy side to everything I make.',
   ],
-  interests: ['Travel', 'Matcha', 'Colouring', 'Cooking', 'Thrifting'],
   facts: [
     { k: 'Based in', v: 'Toronto, Canada' },
     { k: 'Graduated', v: 'Computer Science, Toronto Metropolitan University' },
     { k: 'Happiest when', v: 'I’m with my friends and family' },
     { k: 'In three words', v: 'Creative, bubbly, social' },
+    { k: 'Off the clock', v: 'Travel · Matcha · Colouring · Cooking · Thrifting', wide: true },
   ],
   timeline: [
     { when: '2024', what: 'Design & layout studies', detail: 'Brand identity, illustration and print production in Illustrator.' },
