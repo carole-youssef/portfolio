@@ -414,36 +414,52 @@ function Product() {
 /* ---------- Design ---------- */
 
 function Flipbook({ pages, title }) {
+  const all = [...pages, 'blank', 'blue'];
   const leaves = [];
-  for (let i = 0; i < pages.length; i += 2) leaves.push([pages[i], pages[i + 1]]);
-  const [flipped, setFlipped] = useState(0);
+  for (let i = 0; i < all.length; i += 2) leaves.push([all[i], all[i + 1]]);
   const total = leaves.length;
-  const next = () => setFlipped((f) => Math.min(f + 1, total));
-  const prev = () => setFlipped((f) => Math.max(f - 1, 0));
+  const [flipped, setFlipped] = useState(0);
+  const [moving, setMoving] = useState(null);
+  const turn = (dir) => {
+    if (moving !== null) return;
+    const nextVal = Math.min(Math.max(flipped + dir, 0), total);
+    if (nextVal === flipped) return;
+    setMoving(dir > 0 ? flipped : flipped - 1);
+    setFlipped(nextVal);
+  };
+  useEffect(() => { all.forEach((src) => { if (src.includes('/')) { const im = new Image(); im.src = src; } }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const face = (src, n) => {
+    if (src === 'blue') return <div className="page-blue" />;
+    if (src === 'blank') return <div className="page-blank" />;
+    return <img src={src} alt={`${title}, page ${n}`} draggable="false" />;
+  };
   const shift = flipped === 0 ? '-25%' : flipped === total ? '25%' : '0%';
   return (
     <div className="flipbook-wrap">
-      <motion.div className="flipbook" animate={{ x: shift }} transition={{ type: 'spring', stiffness: 120, damping: 20 }}>
+      <div className="flipbook" style={{ transform: `translateX(${shift})` }}>
         {leaves.map(([front, back], i) => {
           const isFlipped = i < flipped;
+          const z = i === moving ? 100 : isFlipped ? i + 1 : total - i + 1;
           return (
             <motion.div
-              key={front} className="leaf"
-              style={{ zIndex: isFlipped ? i + 1 : total - i + 1 }}
+              key={i} className="leaf"
+              style={{ zIndex: z }}
+              initial={false}
               animate={{ rotateY: isFlipped ? -180 : 0 }}
-              transition={{ duration: 0.8, ease: [0.645, 0.045, 0.355, 1] }}
-              onClick={() => (isFlipped ? prev() : next())}
+              transition={{ duration: 0.7, ease: [0.45, 0.05, 0.35, 1] }}
+              onAnimationComplete={() => setMoving((m) => (m === i ? null : m))}
+              onClick={() => turn(isFlipped ? -1 : 1)}
             >
-              <div className="leaf-face front"><img src={front} alt={`${title}, page ${i * 2 + 1}`} loading="lazy" /><span className="leaf-shade" /></div>
-              <div className="leaf-face back">{back ? <img src={back} alt={`${title}, page ${i * 2 + 2}`} loading="lazy" /> : <div className="leaf-end">The end</div>}<span className="leaf-shade" /></div>
+              <div className={`leaf-face front${i === 0 ? ' cover' : ''}`}>{face(front, i * 2 + 1)}</div>
+              <div className="leaf-face back">{face(back, i * 2 + 2)}</div>
             </motion.div>
           );
         })}
-      </motion.div>
+      </div>
       <div className="gallery-nav">
-        <button className="icon-btn" onClick={prev} disabled={flipped === 0} aria-label="Previous page"><FiChevronLeft /></button>
-        <span>{flipped === 0 ? 'Cover' : flipped === total ? 'Back cover' : `Pages ${flipped * 2}–${flipped * 2 + 1}`}</span>
-        <button className="icon-btn" onClick={next} disabled={flipped === total} aria-label="Next page"><FiChevronRight /></button>
+        <button className="icon-btn" onClick={() => turn(-1)} disabled={flipped === 0} aria-label="Previous page"><FiChevronLeft /></button>
+        <span>{flipped === 0 ? 'Cover' : flipped === total ? 'Back cover' : `Spread ${flipped} of ${total - 1}`}</span>
+        <button className="icon-btn" onClick={() => turn(1)} disabled={flipped === total} aria-label="Next page"><FiChevronRight /></button>
       </div>
       <p className="hint center">Click a page to turn it</p>
     </div>
