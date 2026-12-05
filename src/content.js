@@ -120,6 +120,15 @@ export const brs = {
   ],
 };
 
+export const myAudio = {
+  title: 'MyAudio: a Java music library app',
+  meta: 'Object-oriented programming · Java coursework',
+  text: 'A command-line app that manages songs, audiobooks and podcasts. You browse a simulated online store, download content into your library, build playlists, sort, and play things back. I built the class hierarchy (AudioContent with Song, AudioBook and Podcast subclasses, plus Seasons and Playlists), the library logic, and a search layer that uses HashMaps from title, artist and genre to store indexes so lookups are instant. Downloads work by range, by artist or by genre, with errors for anything already in your library.',
+  tools: ['Java', 'OOP & inheritance', 'Polymorphism', 'HashMap indexes', 'ArrayLists', 'Custom exceptions', 'File parsing'],
+  href: 'https://github.com/carole-youssef/myaudio-app',
+  store: [{"type": "SONG", "id": "123", "title": "Yesterday", "year": 1965, "length": 2, "artist": "The Beatles", "composer": "Paul McCartney", "genre": "POP"}, {"type": "SONG", "id": "391", "title": "Here", "year": 2015, "length": 3, "artist": "Alessia Cara", "composer": "Alessia Cara", "genre": "POP"}, {"type": "SONG", "id": "374", "title": "Man's Not Hot", "year": 2017, "length": 2, "artist": "Michael Dapaah", "composer": "Michael Dapaah", "genre": "RAP"}, {"type": "SONG", "id": "185", "title": "Wicked Game", "year": 1989, "length": 4, "artist": "Chris Isaak", "composer": "Chris Isaak", "genre": "ROCK"}, {"type": "SONG", "id": "875", "title": "Clocks", "year": 2002, "length": 5, "artist": "Coldplay", "composer": "Guy Berryman, Chris Martin", "genre": "ROCK"}, {"type": "SONG", "id": "222", "title": "Scars To Your Beautiful", "year": 2015, "length": 4, "artist": "Alessia Cara", "composer": "Alessia Cara", "genre": "POP"}, {"type": "SONG", "id": "823", "title": "Radioactive", "year": 2012, "length": 3, "artist": "Imagine Dragons", "composer": "Josh Mosser, A. Grant, Dan Reynolds, Wayne Sermon, Ben McKee", "genre": "ROCK"}, {"type": "SONG", "id": "872", "title": "Feelin' Good", "year": 1965, "length": 3, "artist": "Nina Simone", "composer": "Anthony Newley, Leslie Bricusse", "genre": "JAZZ"}, {"type": "SONG", "id": "443", "title": "Wild Things", "year": 2015, "length": 4, "artist": "Alessia Cara", "composer": "Alessia Cara", "genre": "POP"}, {"type": "AUDIOBOOK", "id": "894", "title": "Harry Potter and the Goblet of Fire", "year": 2015, "length": 1236, "artist": "J.K. Rowling", "narrator": "Jim Dale", "chapters": ["The Riddle House", "The Scar", "The Invitation", "Back to The Burrow"]}, {"type": "AUDIOBOOK", "id": "376", "title": "Moby Dick", "year": 2018, "length": 1422, "artist": "Herman Melville", "narrator": "Pete Cross", "chapters": ["Loomings", "The Carpet-Bag", "The Spouter-Inn"]}, {"type": "AUDIOBOOK", "id": "284", "title": "Shogun", "year": 2018, "length": 3213, "artist": "James Clavel", "narrator": "Ralph Lister", "chapters": []}],
+};
+
 export const moreOnGithub = [
   {
     title: 'ChatGPT usage survey analysis',

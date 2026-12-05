@@ -1,9 +1,9 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiArrowRight, FiX, FiChevronLeft, FiChevronRight, FiPlay, FiFileText,
 } from 'react-icons/fi';
-import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch, moodboard, church } from './content';
+import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch, moodboard, church, myAudio } from './content';
 import { ScalingChart, ModelsChart, CplChart, SchemaDiagram } from './components/Charts';
 
 const TABS = [
@@ -242,6 +242,112 @@ function BrsWalkthrough() {
   );
 }
 
+const MA_HELP = [
+  'STORE              list the store',
+  'DOWNLOAD 1-4       download a range of store items',
+  'DOWNLOADA <artist> download everything by an artist',
+  'DOWNLOADG <genre>  download every song in a genre',
+  'SONGS / BOOKS      list your library',
+  'PLAYSONG <n>       play song n from your library',
+  'BOOKTOC <n>        chapters of audiobook n',
+  'SEARCH <title> · SEARCHA <artist> · SEARCHG <genre> · SEARCHP <text>',
+  'MAKEPL <name> · ADDTOPL <name> <song n> · PRINTPL <name>',
+  'SORTBYYEAR · SORTBYNAME · SORTBYLENGTH',
+];
+
+function MyAudioDemo() {
+  const store = myAudio.store;
+  const [lines, setLines] = useState(['MyAudio> type HELP, or tap a command below']);
+  const [lib, setLib] = useState([]);
+  const [pls, setPls] = useState({});
+  const [cmd, setCmd] = useState('');
+  const [hist, setHist] = useState([]);
+  const outRef = useRef(null);
+  useEffect(() => { if (outRef.current) outRef.current.scrollTop = outRef.current.scrollHeight; }, [lines]);
+  const info = (c, n) => `${n}. ${c.title} (${c.year}) · ${c.type === 'SONG' ? `${c.artist} · ${c.genre} · ${c.length} min` : `${c.artist}, narrated by ${c.narrator}`}`;
+  const run = (raw) => {
+    const input = raw.trim();
+    if (!input) return;
+    const [head, ...rest] = input.split(/\s+/);
+    const act = head.toUpperCase();
+    const arg = rest.join(' ');
+    const lc = arg.toLowerCase();
+    const out = [];
+    let nextLib = lib;
+    const add = (items) => {
+      items.forEach((c) => {
+        if (nextLib.some((x) => x.id === c.id)) out.push(`${c.type === 'SONG' ? 'Song' : 'Audiobook'} ${c.title} already downloaded`);
+        else { nextLib = [...nextLib, c]; out.push(`${c.type === 'SONG' ? 'SONG' : 'AUDIOBOOK'} ${c.title} added to library`); }
+      });
+    };
+    const songs = () => nextLib.filter((c) => c.type === 'SONG');
+    switch (act) {
+      case 'HELP': out.push(...MA_HELP); break;
+      case 'STORE': store.forEach((c, i) => out.push(info(c, i + 1))); break;
+      case 'DOWNLOAD': {
+        const m = arg.match(/^(\d+)(?:\s*-\s*|\s+)?(\d+)?$/);
+        if (!m) { out.push('Usage: DOWNLOAD 1-4'); break; }
+        const from = +m[1]; const to = +(m[2] || m[1]);
+        if (from < 1 || to > store.length || from > to) { out.push(`Store index must be 1 to ${store.length}`); break; }
+        add(store.slice(from - 1, to)); break;
+      }
+      case 'DOWNLOADA': { const hits = store.filter((c) => c.artist.toLowerCase() === lc); if (!hits.length) out.push(`No content by ${arg} in the store`); add(hits); break; }
+      case 'DOWNLOADG': { const hits = store.filter((c) => c.genre && c.genre.toLowerCase() === lc); if (!hits.length) out.push(`No ${arg.toUpperCase()} songs in the store`); add(hits); break; }
+      case 'SONGS': if (!songs().length) out.push('No songs yet. Try DOWNLOAD 1-4'); songs().forEach((c, i) => out.push(info(c, i + 1))); break;
+      case 'BOOKS': { const b = nextLib.filter((c) => c.type === 'AUDIOBOOK'); if (!b.length) out.push('No audiobooks yet. Try DOWNLOAD 10-11'); b.forEach((c, i) => out.push(info(c, i + 1))); break; }
+      case 'PLAYSONG': { const c = songs()[+arg - 1]; out.push(c ? `▶ Now playing ${c.title} by ${c.artist} (${c.length} min)` : 'Song not found'); break; }
+      case 'BOOKTOC': { const c = nextLib.filter((x) => x.type === 'AUDIOBOOK')[+arg - 1]; if (!c) out.push('Audiobook not found'); else c.chapters.forEach((t, i) => out.push(`Chapter ${i + 1}. ${t}`)); break; }
+      case 'SEARCH': { const i = store.findIndex((c) => c.title.toLowerCase() === lc); out.push(i < 0 ? `No matches for ${arg}` : info(store[i], i + 1)); break; }
+      case 'SEARCHA': { const h = store.map((c, i) => [c, i]).filter(([c]) => c.artist.toLowerCase() === lc); if (!h.length) out.push(`No matches for ${arg}`); h.forEach(([c, i]) => out.push(info(c, i + 1))); break; }
+      case 'SEARCHG': { const h = store.map((c, i) => [c, i]).filter(([c]) => c.genre && c.genre.toLowerCase() === lc); if (!h.length) out.push(`No matches for ${arg}`); h.forEach(([c, i]) => out.push(info(c, i + 1))); break; }
+      case 'SEARCHP': { const h = store.map((c, i) => [c, i]).filter(([c]) => JSON.stringify(c).toLowerCase().includes(lc)); if (!lc || !h.length) out.push(`No matches for ${arg}`); else h.forEach(([c, i]) => out.push(info(c, i + 1))); break; }
+      case 'SORTBYYEAR': case 'SORTBYNAME': case 'SORTBYLENGTH': {
+        const key = { SORTBYYEAR: (c) => c.year, SORTBYNAME: (c) => c.title, SORTBYLENGTH: (c) => c.length }[act];
+        const sorted = [...songs()].sort((x, y) => (key(x) > key(y) ? 1 : key(x) < key(y) ? -1 : 0));
+        nextLib = [...sorted, ...nextLib.filter((c) => c.type !== 'SONG')];
+        if (!sorted.length) out.push('No songs to sort');
+        sorted.forEach((c, i) => out.push(info(c, i + 1))); break;
+      }
+      case 'MAKEPL': if (!arg) out.push('Usage: MAKEPL Workout'); else if (pls[lc]) out.push(`Playlist ${arg} already exists`); else { setPls({ ...pls, [lc]: { name: arg, items: [] } }); out.push(`Playlist ${arg} created`); } break;
+      case 'ADDTOPL': {
+        const m = arg.match(/^(.+)\s+(\d+)$/); const pl = m && pls[m[1].toLowerCase()]; const c = m && songs()[+m[2] - 1];
+        if (!pl) out.push('Usage: ADDTOPL <playlist> <song n>. Make one with MAKEPL first');
+        else if (!c) out.push('Song not found in your library');
+        else { setPls({ ...pls, [m[1].toLowerCase()]: { ...pl, items: [...pl.items, c] } }); out.push(`${c.title} added to ${pl.name}`); }
+        break;
+      }
+      case 'PRINTPL': { const pl = pls[lc]; if (!pl) out.push('Playlist not found'); else if (!pl.items.length) out.push(`${pl.name} is empty`); else pl.items.forEach((c, i) => out.push(info(c, i + 1))); break; }
+      case 'PLAYLISTS': { const k = Object.values(pls); if (!k.length) out.push('No playlists yet'); k.forEach((p, i) => out.push(`${i + 1}. ${p.name}`)); break; }
+      case 'CLEAR': setLines([]); setCmd(''); return;
+      default: out.push(`Unknown command ${head}. Type HELP`);
+    }
+    setLib(nextLib);
+    setLines((l) => [...l, `> ${input}`, ...out].slice(-200));
+    setHist((h) => [...h, input]);
+    setCmd('');
+  };
+  const quick = ['STORE', 'DOWNLOAD 1-4', 'SONGS', 'SEARCHA Alessia Cara', 'DOWNLOADG ROCK', 'SORTBYYEAR', 'PLAYSONG 1'];
+  return (
+    <div className="ma-demo">
+      <span className="tape" aria-hidden />
+      <div className="ma-term" onClick={() => document.getElementById('ma-input')?.focus()}>
+        <div className="ma-bar"><span /><span /><span /><em>MyAudio · {lib.length} in library</em></div>
+        <div className="ma-out" ref={outRef} aria-live="polite">
+          {lines.map((l, i) => <div key={i} className={l.startsWith('> ') ? 'cmd' : ''}>{l}</div>)}
+        </div>
+        <form className="ma-in" onSubmit={(e) => { e.preventDefault(); run(cmd); }}>
+          <span>MyAudio&gt;</span>
+          <input id="ma-input" value={cmd} onChange={(e) => setCmd(e.target.value)} autoComplete="off" spellCheck="false" aria-label="Type a MyAudio command"
+            onKeyDown={(e) => { if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); setCmd(hist[hist.length - 1]); } }} />
+        </form>
+      </div>
+      <div className="ma-quick">
+        {quick.map((q) => <button key={q} type="button" onClick={() => run(q)}>{q}</button>)}
+      </div>
+    </div>
+  );
+}
+
 function PhotoSearchDemo() {
   const locs = [...new Set(photoSearch.photos.map((p) => p.location))];
   const [loc, setLoc] = useState(locs[0]);
@@ -333,6 +439,19 @@ function Software() {
           <p>{photoSearch.text}</p>
           <Tags items={photoSearch.tools} />
           <p className="hint">Give the search a try. It runs on the same data as the original.</p>
+        </div>
+      </div>
+      <div className="feature flip">
+        <MyAudioDemo />
+        <div className="feature-text">
+          <p className="meta">{myAudio.meta}</p>
+          <h3>{myAudio.title}</h3>
+          <p>{myAudio.text}</p>
+          <Tags items={myAudio.tools} />
+          <p className="hint">Try it: type commands, or tap one. It runs the same store as the original app. The original prompts you for each value; here you type it on one line.</p>
+          <a className="text-link" href={myAudio.href} target="_blank" rel="noopener noreferrer">
+            View the code on GitHub <FiArrowUpRight aria-hidden />
+          </a>
         </div>
       </div>
       <div className="card-grid two">
