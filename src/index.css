@@ -481,3 +481,6 @@ button { font: inherit; color: inherit; }
 .resume-body { display: grid; gap: 0.35rem; padding: 1rem 1.1rem 1.2rem; align-content: start; }
 .resume-best { font-size: 0.88rem; color: var(--ink-2); margin-bottom: 0.3rem; }
 @media (max-width: 900px) { .resumes { grid-template-columns: minmax(0, 1fr); } }
+
+.btn.small.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+.btn.small.ghost:hover, .btn.small.ghost.on { background: var(--navy); color: #fff; }

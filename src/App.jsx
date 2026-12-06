@@ -13,13 +13,13 @@ const TABS = [
   { id: 'product', label: 'Product & Marketing' },
   { id: 'design', label: 'Design' },
   { id: 'community', label: 'Community' },
-  { id: 'resumes', label: 'Resumes' },
 ];
+const HIDDEN_TABS = [{ id: 'resumes', label: 'Resumes' }];
 const charts = { scaling: ScalingChart, models: ModelsChart };
 
 function readHash() {
   const h = window.location.hash.replace('#', '');
-  return TABS.some((t) => t.id === h) ? h : 'about';
+  return [...TABS, ...HIDDEN_TABS].some((t) => t.id === h) ? h : 'about';
 }
 
 function useHashTab() {
@@ -1119,6 +1119,7 @@ export default function App() {
           <div className="topbar-links">
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FiLinkedin /></a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FiGithub /></a>
+            <button className={`btn small ghost${tab === 'resumes' ? ' on' : ''}`} onClick={() => { go('resumes'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><FiFileText aria-hidden /> Resumes</button>
             <a href="#contact" className="btn small" onClick={toContact}>Contact</a>
           </div>
         </div>
@@ -1138,7 +1139,7 @@ export default function App() {
           </div>
         </nav>
 
-        <section id="panel" className="wrap panel" role="tabpanel" aria-label={TABS.find((t) => t.id === tab).label}>
+        <section id="panel" className="wrap panel" role="tabpanel" aria-label={[...TABS, ...HIDDEN_TABS].find((t) => t.id === tab).label}>
           <AnimatePresence mode="wait">
             <motion.div key={tab} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
               <Panel go={go} />
