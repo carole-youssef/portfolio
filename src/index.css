@@ -471,3 +471,13 @@ button { font: inherit; color: inherit; }
 @media (max-width: 900px) { .picks { grid-template-columns: minmax(0, 1fr); } }
 .door-note { display: flex; justify-content: space-between; gap: 0.6rem; }
 .door-note .door-arrow { flex: 0 0 auto; width: 1em; height: 1em; }
+
+/* resumes tab */
+.resumes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; }
+.resume-card { display: grid; grid-template-rows: auto 1fr; background: var(--paper); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.resume-thumb { display: block; aspect-ratio: 8.5 / 7; overflow: hidden; background: #fff; border-bottom: 1px solid #e3e9f0; }
+.resume-thumb img { width: 100%; display: block; transition: transform 0.4s ease; transform-origin: top center; }
+.resume-card:hover .resume-thumb img { transform: scale(1.03); }
+.resume-body { display: grid; gap: 0.35rem; padding: 1rem 1.1rem 1.2rem; align-content: start; }
+.resume-best { font-size: 0.88rem; color: var(--ink-2); margin-bottom: 0.3rem; }
+@media (max-width: 900px) { .resumes { grid-template-columns: minmax(0, 1fr); } }

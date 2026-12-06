@@ -12,8 +12,9 @@ export const profile = {
   github: 'https://github.com/carole-youssef',
   email: 'carole.syoussef@gmail.com',
   resumes: [
-    { label: 'Resume: Design', href: 'Carole-Youssef-Resume-Product-Design.pdf' },
-    { label: 'Resume: Research', href: 'Carole-Youssef-Resume-Research.pdf' },
+    { label: 'AI & Machine Learning', href: 'Carole-Youssef-Resume-AI.pdf', img: 'work/resume-ai.jpg', best: 'AI, machine learning and AI product roles', note: 'my vision-model web app, ML model comparisons and the distributed recommender, front and centre' },
+    { label: 'Research & Data', href: 'Carole-Youssef-Resume-Research.pdf', img: 'work/resume-research.jpg', best: 'Data analyst, data science and research roles', note: 'studies, clean data, careful method comparisons and clear recommendations' },
+    { label: 'Product & Design', href: 'Carole-Youssef-Resume-Product-Design.pdf', img: 'work/resume-product-design.jpg', best: 'Product, UX and graphic design roles', note: 'brand systems, UX flows and the marketing work behind them' },
   ],
 };
 

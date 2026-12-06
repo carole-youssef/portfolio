@@ -13,6 +13,7 @@ const TABS = [
   { id: 'product', label: 'Product & Marketing' },
   { id: 'design', label: 'Design' },
   { id: 'community', label: 'Community' },
+  { id: 'resumes', label: 'Resumes' },
 ];
 const charts = { scaling: ScalingChart, models: ModelsChart };
 
@@ -974,9 +975,7 @@ function About({ go }) {
           </motion.p>
           <div className="hero-actions">
             <a className="btn primary" href={`mailto:${profile.email}`}><FiMail aria-hidden /> Email me</a>
-            {profile.resumes.map((r) => (
-              <a key={r.href} className="btn" href={r.href} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden /> {r.label}</a>
-            ))}
+            <button className="btn" onClick={() => { go('resumes'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><FiFileText aria-hidden /> My resumes</button>
           </div>
           <div className="about-text">
             {about.intro.map((t) => <p key={t}>{t}</p>)}
@@ -1069,7 +1068,30 @@ function About({ go }) {
   );
 }
 
-const PANELS = { 'ai-data': AiData, software: Software, product: Product, design: Design, community: Community, about: About };
+function Resumes() {
+  return (
+    <>
+      <PanelIntro scribble="the paperwork" title="Resumes" text="Three versions, each tuned for a different kind of role. Click one to open the PDF." />
+      <div className="resumes">
+        {profile.resumes.map((r, i) => (
+          <motion.a key={r.href} className="resume-card" href={r.href} target="_blank" rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} whileHover={{ y: -5 }}>
+            <span className="resume-thumb"><img src={r.img} alt={`Preview of the ${r.label} resume`} loading="lazy" /></span>
+            <span className="resume-body">
+              <span className="pick-kicker">Best for</span>
+              <span className="resume-best">{r.best}</span>
+              <span className="pick-title">{r.label}</span>
+              <span className="pick-hook">Highlights {r.note}.</span>
+              <span className="pick-cta">Open PDF <FiArrowUpRight aria-hidden /></span>
+            </span>
+          </motion.a>
+        ))}
+      </div>
+    </>
+  );
+}
+
+const PANELS = { resumes: Resumes, 'ai-data': AiData, software: Software, product: Product, design: Design, community: Community, about: About };
 
 /* ---------- page ---------- */
 
@@ -1079,9 +1101,6 @@ function ContactLinks() {
       {profile.email && <a className="btn primary" href={`mailto:${profile.email}`}><FiMail aria-hidden /> {profile.email}</a>}
       <a className="btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><FiLinkedin aria-hidden /> LinkedIn</a>
       <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden /> GitHub</a>
-      {profile.resumes.map((r) => (
-        <a key={r.href} className="btn" href={r.href} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden /> {r.label}</a>
-      ))}
     </div>
   );
 }
