@@ -3,7 +3,7 @@ import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiArrowRight, FiX, FiChevronLeft, FiChevronRight, FiPlay, FiFileText,
 } from 'react-icons/fi';
-import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch, moodboard, church, myAudio } from './content';
+import { profile, research, software, brs, moreOnGithub, piston, design, skills, about, community, photoSearch, moodboard, church, myAudio, earlyWork } from './content';
 import { ScalingChart, ModelsChart, CplChart, SchemaDiagram } from './components/Charts';
 
 const TABS = [
@@ -825,6 +825,20 @@ function Design() {
           </article>
         )}
       </Sheet>
+      <section className="early">
+        <h4 className="hand-head small">where it started</h4>
+        <p className="early-intro">{earlyWork.intro}</p>
+        <div className="early-row">
+          {earlyWork.pieces.map((p, i) => (
+            <motion.figure key={p.src} className="polaroid early-piece"
+              initial={{ opacity: 0, y: 16, rotate: [-2, 1.5, -1][i] }} whileInView={{ opacity: 1, y: 0, rotate: [-2, 1.5, -1][i] }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
+              <a href={p.src} target="_blank" rel="noopener noreferrer" className="early-img"><img src={p.src} alt={p.alt} loading="lazy" /></a>
+              <figcaption>{p.title}</figcaption>
+              <p className="poster-text">{p.text}</p>
+            </motion.figure>
+          ))}
+        </div>
+      </section>
     </>
   );
 }

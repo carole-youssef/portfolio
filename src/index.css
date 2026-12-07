@@ -491,3 +491,12 @@ button { font: inherit; color: inherit; }
 .detail .text-link + .text-link { margin-left: 1.6rem; }
 .brs .brs-top { margin-bottom: 0; } .brs > .hand-head.small { margin: 0 0 0.2rem; }
 .more-card .card-sub { font-size: 1rem; }
+
+/* early work */
+.early { margin-top: 4.5rem; }
+.early-intro { color: var(--ink-2); max-width: 46rem; margin: 0 0 1.6rem; }
+.early-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+
+.early-img { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #fff; }
+.early-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+@media (max-width: 760px) { .early-row { grid-template-columns: minmax(0, 1fr); } }

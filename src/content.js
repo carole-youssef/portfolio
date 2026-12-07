@@ -590,3 +590,12 @@ export const moodboard = {
   }
 ],
 };
+
+export const earlyWork = {
+  intro: 'A few pieces from high school graphic design (2019 to 2021), where I first learned Illustrator and Photoshop.',
+  pieces: [
+    { src: 'work/early/hermes.jpg', title: 'Hermes vs. robot', alt: 'A classical bust of Hermes, half turned into a teal cyborg with a glowing green eye', text: 'A mythology project: a classical bust that turns half machine, painted and built up in Photoshop.' },
+    { src: 'work/early/la-raccolta.jpg', title: 'La Raccolta', alt: 'Poster with a rose made of salami slices above the La Raccolta logo', text: 'A brand for an Italian restaurant and grocery: logo, illustrated food, merch and this salami-rose poster.' },
+    { src: 'work/early/daystar.jpg', title: 'Daystar', alt: 'Album cover with colourful striped planets on a painted night sky', text: 'An album cover concept with hand-painted space, flat vector planets and a digital-clock title.' },
+  ],
+};
