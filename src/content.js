@@ -97,6 +97,7 @@ export const research = [
     imageAlt: 'Bar charts of what students use ChatGPT for and their biggest worries',
     paper: 'work/papers/chatgpt-in-education.pdf',
     paperLabel: 'Read the full survey report (PDF)',
+    code: 'https://github.com/carole-youssef/ChatGPT-data-analysis',
     stat: '71%', statLabel: 'of 104 students said allow it',
   },
 ];

@@ -194,6 +194,11 @@ function AiData() {
                 {p.paperLabel || 'Read the full research paper (PDF)'} <FiArrowUpRight aria-hidden />
               </a>
             )}
+            {p.code && (
+              <a className="text-link" href={p.code} target="_blank" rel="noopener noreferrer">
+                View the code on GitHub <FiArrowUpRight aria-hidden />
+              </a>
+            )}
           </article>
         )}
       </Sheet>
