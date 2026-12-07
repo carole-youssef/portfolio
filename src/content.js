@@ -295,6 +295,12 @@ export const design = [
     ],
   },
   {
+    title: 'Coptic icon',
+    meta: 'Illustration · Procreate · Personal piece · 2025',
+    text: 'A digital painting of the Virgin Mary holding Christ, in the traditional Coptic icon style: bold black outlines, gold halos, deep blue and red robes with soft painted folds, and the lettering that names Mary and Christ on either side. I painted it in Procreate, just for me.',
+    images: ['work/coptic-icon.jpg'],
+  },
+  {
     title: 'Accessible interactive ebook',
     book: ['work/book/b0.jpg', ...Array.from({ length: 31 }, (_, i) => `work/book/p${String(i + 1).padStart(2, '0')}.jpg`)],
     meta: 'Digital publishing · Class project · 2025',
