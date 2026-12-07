@@ -286,6 +286,7 @@ export const design = [
   },
   {
     title: 'Velvet Static album cover',
+    more: true,
     meta: 'Editorial · Photoshop · Concept / class piece · 2025',
     text: 'A digital album cover composite: a figure on a country road at a pink sunset, with custom curved display type.',
     images: ['work/velvet-static.jpg'],
@@ -296,6 +297,7 @@ export const design = [
   },
   {
     title: 'Coptic icon',
+    more: true,
     meta: 'Illustration · Procreate · Personal piece · 2025',
     text: 'A digital study of a hand-painted Coptic icon of the Virgin Mary holding Christ. I recreated it in Procreate, just for me, keeping the traditional style: bold black outlines, gold halos, deep blue and red robes with soft painted folds, and the lettering that names Mary and Christ on either side.',
     images: ['work/coptic-icon.jpg'],
@@ -308,6 +310,7 @@ export const design = [
   },
   {
     title: 'The Science of Baking: Banana Bread',
+    more: true,
     meta: 'Motion · Animaker · Team of 3 · CPS 621 · 2026',
     text: 'A one-minute animated explainer on the chemistry behind banana bread: why overripe bananas taste sweeter, how baking soda makes it rise, and what browns it in the oven. I did the animation and editing; teammates wrote the script and voiceover and built the presentation.',
     images: ['work/banana-bread-poster.jpg'],

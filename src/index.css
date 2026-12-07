@@ -526,3 +526,5 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) { .film-frames, .film-notes { grid-template-columns: minmax(0, 1fr); } .filmstrip { transform: none; } }
 
 .video-figure video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
+.more-grid { margin-top: 2.2rem; }
+.more-toggle { display: flex; justify-content: center; margin: 2.4rem 0 1rem; }

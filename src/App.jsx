@@ -813,8 +813,11 @@ function EarlyWork() {
 function Design() {
   const [open, setOpen] = useState(null);
   const [idx, setIdx] = useState(0);
+  const [showMore, setShowMore] = useState(false);
   const close = useCallback(() => setOpen(null), []);
   const d = open === null ? null : design[open];
+  const mainIdx = design.map((p, i) => i).filter((i) => !design[i].more);
+  const moreIdx = design.map((p, i) => i).filter((i) => design[i].more);
   const show = (i) => {
     design[i].images.forEach((src) => { const im = new Image(); im.src = src; });
     setOpen(i); setIdx(0);
@@ -828,13 +831,13 @@ function Design() {
   }, [d, move]);
   return (
     <>
-      <PanelIntro scribble="the creative side" title="Selected design work" text="Brand systems, illustration, editorial covers, a short animation and an accessible ebook. Click any piece to see the full set, plus the moodboards, sketches and drafts behind it." />
+      <PanelIntro scribble="the creative side" title="Selected design work" text="Brand systems, illustration, editorial covers and an accessible ebook. Click any piece to see the full set, plus the moodboards, sketches and drafts behind it." />
       <div className="design-grid">
-        {design.map((p, i) => (
+        {mainIdx.map((i, k) => { const p = design[i]; return (
           <motion.button
-            key={p.title} className={`design-tile t${i}`} onClick={() => show(i)}
+            key={p.title} className={`design-tile t${k}`} onClick={() => show(i)}
             initial={{ opacity: 0, y: 16, rotate: 0 }}
-            animate={{ opacity: 1, y: 0, rotate: [-2, 2.5, -1.5, 3, -3, 1.5][i % 6], transition: { delay: i * 0.06, type: 'spring', stiffness: 180, damping: 22 } }}
+            animate={{ opacity: 1, y: 0, rotate: [-2, 2.5, -1.5, 3, -3, 1.5][k % 6], transition: { delay: (k % 6) * 0.06, type: 'spring', stiffness: 180, damping: 22 } }}
             whileHover={{ rotate: 0, y: -6, scale: 1.03, zIndex: 2, transition: { type: 'spring', stiffness: 300, damping: 24 } }}
             whileTap={{ scale: 0.98 }}
           >
@@ -843,8 +846,27 @@ function Design() {
             <span className="tile-title">{p.title}</span>
             <span className="tile-meta">{p.meta}{p.images.length > 1 ? ` · ${p.images.length} pieces` : ''}</span>
           </motion.button>
-        ))}
+        ); })}
       </div>
+      {showMore && (
+      <div className="design-grid more-grid" id="more-design">
+        {moreIdx.map((i, k) => { const p = design[i]; return (
+          <motion.button
+            key={p.title} className={`design-tile t${k}`} onClick={() => show(i)}
+            initial={{ opacity: 0, y: 16, rotate: 0 }}
+            animate={{ opacity: 1, y: 0, rotate: [-2, 2.5, -1.5, 3, -3, 1.5][k % 6], transition: { delay: (k % 6) * 0.06, type: 'spring', stiffness: 180, damping: 22 } }}
+            whileHover={{ rotate: 0, y: -6, scale: 1.03, zIndex: 2, transition: { type: 'spring', stiffness: 300, damping: 24 } }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <span className="tape" aria-hidden />
+            <span className="tile-img"><img src={p.cover || p.images[0]} alt="" loading="lazy" /></span>
+            <span className="tile-title">{p.title}</span>
+            <span className="tile-meta">{p.meta}{p.images.length > 1 ? ` · ${p.images.length} pieces` : ''}</span>
+          </motion.button>
+        ); })}
+      </div>
+      )}
+      <div className="more-toggle"><button className="btn small ghost" aria-expanded={showMore} aria-controls="more-design" onClick={() => setShowMore((v) => !v)}>{showMore ? 'Show less' : `More design work (${moreIdx.length})`}</button></div>
       <Sheet open={!!d} onClose={close} label={d?.title} center>
         {d && (
           <article className="detail">
