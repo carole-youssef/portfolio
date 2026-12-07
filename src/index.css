@@ -98,7 +98,7 @@ button { font: inherit; color: inherit; }
 .stat { font-family: var(--hand); font-weight: 700; font-size: 3.4rem; line-height: 1; color: var(--navy); }
 .stat-label { font-size: 0.88rem; color: var(--ink-2); margin-bottom: 1.4rem; }
 .card-title { font-family: var(--serif); font-size: 1.55rem; line-height: 1.2; display: inline-flex; gap: 0.35rem; align-items: center; }
-.card-title.small { font-size: 1.1rem; }
+.card-title.small { font-size: 1.45rem; }
 .card-sub { color: var(--ink-2); font-size: 0.95rem; }
 .card-cta { margin-top: auto; padding-top: 1.3rem; display: inline-flex; align-items: center; gap: 0.4rem; color: var(--navy); font-weight: 600; font-size: 0.92rem; }
 
@@ -489,4 +489,5 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1100px) { .card-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .card-grid.four { grid-template-columns: minmax(0, 1fr); } }
 .detail .text-link + .text-link { margin-left: 1.6rem; }
-.brs .brs-top { margin-bottom: 0; } .brs > .hand-head.small { margin: 0 0 0.2rem; }
+.brs .brs-top { margin-bottom: 0; align-items: start; } .brs > .hand-head.small { margin: 0 0 0.2rem; }
+.more-card .card-sub { font-size: 1rem; }
