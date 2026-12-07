@@ -717,7 +717,7 @@ function Process({ steps }) {
               {st.images && (
                 <div className={`process-imgs n${st.images.length}`}>
                   {st.images.map((im) => (
-                    <figure key={im.src}>
+                    <figure key={im.src} className={im.small ? 'small' : undefined}>
                       <a href={im.src} target="_blank" rel="noopener noreferrer"><img src={im.src} alt={im.caption} loading="lazy" /></a>
                       <figcaption>{im.caption}</figcaption>
                     </figure>
