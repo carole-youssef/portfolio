@@ -484,3 +484,4 @@ button { font: inherit; color: inherit; }
 
 .btn.small.ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
 .btn.small.ghost:hover, .btn.small.ghost.on { background: var(--navy); color: #fff; }
+.brs-step-img { width: 100%; margin-top: 0.6rem; border: 1px solid #e3e9f0; background: #fff; display: block; }

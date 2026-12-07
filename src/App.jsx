@@ -433,6 +433,7 @@ function Software() {
               <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
               <strong>{p.title}</strong>
               <p>{p.text}</p>
+              {p.img && <a href={p.img} target="_blank" rel="noopener noreferrer"><img className="brs-step-img" src={p.img} alt={p.imgAlt} loading="lazy" /></a>}
             </motion.li>
           ))}
         </ol>
