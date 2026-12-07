@@ -81,7 +81,7 @@ export const research = [
     id: 'chatgpt',
     title: 'Should universities allow ChatGPT?',
     subtitle: 'Survey study on generative AI in education',
-    meta: 'Team of four · CPS 412 · Winter 2023',
+    meta: 'Team of four · University coursework · 2023',
     question:
       'ChatGPT had just launched and universities were debating whether to ban it. What do students actually use it for, what worries them, and should it be allowed?',
     method:
