@@ -828,7 +828,7 @@ function Design() {
   }, [d, move]);
   return (
     <>
-      <PanelIntro scribble="the creative side" title="Selected design work" text="Brand systems, illustration, editorial covers and an accessible ebook. Click any piece to see the full set, plus the moodboards, sketches and drafts behind it." />
+      <PanelIntro scribble="the creative side" title="Selected design work" text="Brand systems, illustration, editorial covers, a short animation and an accessible ebook. Click any piece to see the full set, plus the moodboards, sketches and drafts behind it." />
       <div className="design-grid">
         {design.map((p, i) => (
           <motion.button
@@ -850,7 +850,9 @@ function Design() {
           <article className="detail">
             <p className="meta">{d.meta}</p>
             <h3>{d.title}</h3>
-            {d.book ? <Flipbook pages={d.book} title={d.title} /> : (
+            {d.video ? (
+              <figure className="chart video-figure"><video src={d.video} poster={d.images[0]} controls playsInline preload="none" aria-label={`${d.title}, animated video`} /></figure>
+            ) : d.book ? <Flipbook pages={d.book} title={d.title} /> : (
             <Carousel images={d.images} title={d.title} idx={idx} setIdx={setIdx} />
             )}
             <p>{d.text}</p>

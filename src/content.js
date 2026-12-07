@@ -307,6 +307,21 @@ export const design = [
     ],
   },
   {
+    title: 'The Science of Baking: Banana Bread',
+    meta: 'Motion · Animaker · Team of 3 · CPS 621 · 2026',
+    text: 'A one-minute animated explainer on the chemistry behind banana bread: why overripe bananas taste sweeter, how baking soda makes it rise, and what browns it in the oven. I did the animation and editing; teammates wrote the script and voiceover and built the presentation.',
+    images: ['work/banana-bread-poster.jpg'],
+    cover: 'work/banana-bread-cover.jpg',
+    video: 'work/banana-bread.mp4',
+    process: [
+      { title: 'The story', text: 'The brief was a one-minute animation on any topic, using audio, images and animation. We picked baking science and split the story into three beats: enzymes breaking starch into sugar in overripe bananas, baking soda reacting to release carbon dioxide so the batter turns fluffy, and the Maillard reaction between proteins and sugars that browns the crust.', images: [{ src: 'work/process/bb-scene1.jpg', caption: 'Preparation scene' }, { src: 'work/process/bb-scene2.jpg', caption: 'The Maillard reaction scene' }] },
+      { title: 'Collecting materials', text: 'We generated the illustrations (bananas, beakers, the mixing bowl, the bread) with Gemini, mixed them with Animaker’s built-in character and props, and pulled a few GIFs from Giphy.', images: [{ src: 'work/process/bb-materials.jpg', caption: 'AI images, Animaker elements and GIFs' }] },
+      { title: 'Audio', text: 'The voiceover was recorded on Windows, then cropped and enhanced in Animaker. We layered in typewriter sounds for the animated titles, background music, and bubbling sounds for the batter.', images: [{ src: 'work/process/bb-audio.jpg', caption: 'Voiceover and sound effects' }] },
+      { title: 'Editing', text: 'I resized, enhanced, cropped and removed backgrounds from the images in Photopea, built paint-splatter and fade transitions between scenes, recorded audio for the GIFs, and synced every visual to the voiceover.', images: [{ src: 'work/process/bb-edits.jpg', caption: 'Image edits and transitions' }] },
+      { title: 'Animating', text: 'I built the video scene by scene on Animaker’s timeline: the character introducing each step, sugar dots streaming out of the bananas, popping “Fluffy!” clouds as the bread rises, and protein and sugar molecules meeting for the Maillard reaction. Then I exported it in 720p.', images: [{ src: 'work/process/bb-animate.jpg', caption: 'Building scenes in Animaker' }] },
+    ],
+  },
+  {
     title: 'Accessible interactive ebook',
     book: ['work/book/b0.jpg', ...Array.from({ length: 31 }, (_, i) => `work/book/p${String(i + 1).padStart(2, '0')}.jpg`)],
     meta: 'Digital publishing · Class project · 2025',

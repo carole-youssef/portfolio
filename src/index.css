@@ -524,3 +524,5 @@ button { font: inherit; color: inherit; }
 .text-link.inline { background: none; border: 0; padding: 0; margin-top: 0.4rem; cursor: pointer; font: inherit; font-weight: 600; color: var(--navy); display: flex; gap: 0.25rem; align-items: center; }
 @media (max-width: 1000px) { .film-frames, .film-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .film-frames, .film-notes { grid-template-columns: minmax(0, 1fr); } .filmstrip { transform: none; } }
+
+.video-figure video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
