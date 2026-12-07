@@ -297,8 +297,13 @@ export const design = [
   {
     title: 'Coptic icon',
     meta: 'Illustration · Procreate · Personal piece · 2025',
-    text: 'A digital painting of the Virgin Mary holding Christ, in the traditional Coptic icon style: bold black outlines, gold halos, deep blue and red robes with soft painted folds, and the lettering that names Mary and Christ on either side. I painted it in Procreate, just for me.',
+    text: 'A digital study of a hand-painted Coptic icon of the Virgin Mary holding Christ. I recreated it in Procreate, just for me, keeping the traditional style: bold black outlines, gold halos, deep blue and red robes with soft painted folds, and the lettering that names Mary and Christ on either side.',
     images: ['work/coptic-icon.jpg'],
+    process: [
+      { title: 'The reference', text: 'I worked from a hand-painted icon on gold leaf, signed Natalie, 2017. My goal was to translate it into digital painting while keeping its proportions, symbols and lettering faithful.', images: [{ src: 'work/process/ci-reference.jpg', caption: 'Reference icon by Natalie, 2017 (not my work)', small: true }] },
+      { title: 'Background, then line art', text: 'Instead of flat gold, I blended a warm gradient from pale gold at the top to deep brown at the bottom, so the figures would glow against it. Then I inked the outlines on top: the halos, the veil, the faces, the hands, the scroll and the lettering.', images: [{ src: 'work/process/ci-background.jpg', caption: 'Blended background' }, { src: 'work/process/ci-lineart.jpg', caption: 'Line art' }] },
+      { title: 'Colour and shading', text: 'I filled the halos in solid gold, then painted the robes, faces and hands with soft shading under the line art to give the folds depth, and finished with the small stars on Mary’s veil.', images: [{ src: 'work/process/ci-colour.jpg', caption: 'Colour and shading on the canvas', small: true }] },
+    ],
   },
   {
     title: 'Accessible interactive ebook',
