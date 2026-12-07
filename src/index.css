@@ -383,7 +383,7 @@ button { font: inherit; color: inherit; }
 .process-imgs.n3 { grid-template-columns: minmax(0, 1fr); }
 .process-imgs figure { margin: 0; background: #fff; padding: 0.5rem 0.5rem 0.3rem; box-shadow: 0 2px 8px rgba(43, 55, 71, 0.12); }
 .process-imgs img { display: block; width: 100%; max-height: 420px; object-fit: contain; background: #fff; }
-.process-imgs figure.small { max-width: 420px; }
+.process-imgs figure.small { max-width: 420px; justify-self: center; width: 100%; }
 .process-imgs figcaption { font-family: var(--hand); font-size: 1.1rem; color: var(--ink-2); text-align: center; padding-top: 0.3rem; }
 .flipbook-wrap { margin: 0.5rem 0 1.5rem; display: grid; justify-items: center; gap: 0.8rem; overflow: hidden; padding: 2rem 0 1rem; }
 .flipbook { position: relative; width: min(100%, 640px); aspect-ratio: 1280 / 900; perspective: 2400px; transition: transform 0.6s cubic-bezier(0.45, 0.05, 0.35, 1); }
