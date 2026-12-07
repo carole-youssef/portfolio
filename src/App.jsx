@@ -771,6 +771,45 @@ function Carousel({ images, title, idx, setIdx }) {
 }
 
 
+function EarlyWork() {
+  const [open, setOpen] = useState(null);
+  const close = useCallback(() => setOpen(null), []);
+  const p = earlyWork.pieces.find((x) => x.src === open);
+  return (
+    <section className="early">
+      <h4 className="hand-head small">where it started</h4>
+      <p className="early-intro">{earlyWork.intro}</p>
+      <div className="filmstrip">
+        <div className="film-frames">
+          {earlyWork.pieces.map((x, i) => (
+            <motion.button key={x.src} className="film-frame" onClick={() => setOpen(x.src)}
+              initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} whileHover={{ y: -4 }}
+              viewport={{ once: true }} transition={{ delay: i * 0.08 }} aria-label={`${x.title}, see the process`}>
+              <span className="film-img"><img src={x.src} alt={x.alt} loading="lazy" /><span className="film-date">{`'${x.year.slice(2)}`}</span></span>
+              <span className="film-label"><span className="film-num">{String(i + 1).padStart(2, '0')}A</span> {x.title}</span>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+      <div className="film-notes">
+        {earlyWork.pieces.map((x) => (
+          <p key={x.src}><strong>{x.title}.</strong> {x.text} <button className="text-link inline" onClick={() => setOpen(x.src)}>See the process <FiArrowRight aria-hidden /></button></p>
+        ))}
+      </div>
+      <Sheet open={!!p} onClose={close} label={p?.title} center>
+        {p && (
+          <article className="detail">
+            <p className="meta">High school graphic design · {p.year}</p>
+            <h3>{p.title}</h3>
+            <figure className="chart"><img src={p.src} alt={p.alt} /></figure>
+            <Process steps={p.process} />
+          </article>
+        )}
+      </Sheet>
+    </section>
+  );
+}
+
 function Design() {
   const [open, setOpen] = useState(null);
   const [idx, setIdx] = useState(0);
@@ -825,20 +864,7 @@ function Design() {
           </article>
         )}
       </Sheet>
-      <section className="early">
-        <h4 className="hand-head small">where it started</h4>
-        <p className="early-intro">{earlyWork.intro}</p>
-        <div className="early-row">
-          {earlyWork.pieces.map((p, i) => (
-            <motion.figure key={p.src} className="polaroid early-piece"
-              initial={{ opacity: 0, y: 16, rotate: [-2, 1.5, -1][i] }} whileInView={{ opacity: 1, y: 0, rotate: [-2, 1.5, -1][i] }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-              <a href={p.src} target="_blank" rel="noopener noreferrer" className="early-img"><img src={p.src} alt={p.alt} loading="lazy" /></a>
-              <figcaption>{p.title}</figcaption>
-              <p className="poster-text">{p.text}</p>
-            </motion.figure>
-          ))}
-        </div>
-      </section>
+      <EarlyWork />
     </>
   );
 }

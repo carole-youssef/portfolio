@@ -594,8 +594,24 @@ export const moodboard = {
 export const earlyWork = {
   intro: 'A few pieces from high school graphic design (2019 to 2021), where I first learned Illustrator and Photoshop.',
   pieces: [
-    { src: 'work/early/hermes.jpg', title: 'Hermes vs. robot', alt: 'A classical bust of Hermes, half turned into a teal cyborg with a glowing green eye', text: 'A mythology project: a classical bust that turns half machine, painted and built up in Photoshop.' },
-    { src: 'work/early/la-raccolta.jpg', title: 'La Raccolta', alt: 'Poster with a rose made of salami slices above the La Raccolta logo', text: 'A brand for an Italian restaurant and grocery: logo, illustrated food, merch and this salami-rose poster.' },
-    { src: 'work/early/daystar.jpg', title: 'Daystar', alt: 'Album cover with colourful striped planets on a painted night sky', text: 'An album cover concept with hand-painted space, flat vector planets and a digital-clock title.' },
+    { src: 'work/early/hermes.jpg', title: 'Hermes vs. robot', alt: 'A classical bust of Hermes, half turned into a teal cyborg with a glowing green eye', text: 'A mythology project: a classical bust that turns half machine, painted and built up in Photoshop.', year: '2021',
+      process: [
+        { title: 'The idea', text: 'The brief was mythology. I paired Hermes, the messenger god, with technology, since today our messages travel through machines.' },
+        { title: 'Painting textures', text: 'I hand-painted stone and gem textures in Photoshop (jade, granite, a purple rock and a thermal-camera test) to use on the bust and the set.', images: [{ src: 'work/early/process/h2.jpg', caption: 'Hand-painted textures' }] },
+        { title: 'Building the bust', text: 'I outlined the machine half first, with a gear and a glowing eye, then filled it with circuit-board detail and a wireframe jaw.', images: [{ src: 'work/early/process/h3.jpg', caption: 'Line work, then the finished machine half' }] },
+        { title: 'The exhibition', text: 'Next came a matching arm holding a caduceus, Hermes’ staff, and a gallery scene that shows both pieces on classical pillars.', images: [{ src: 'work/early/process/h4.jpg', caption: 'The arm and the gallery scene' }] },
+      ] },
+    { src: 'work/early/la-raccolta.jpg', title: 'La Raccolta', alt: 'Poster with a rose made of salami slices above the La Raccolta logo', text: 'A brand for an Italian restaurant and grocery: logo, illustrated food, merch and this salami-rose poster.', year: '2020',
+      process: [
+        { title: 'Logo', text: 'The logo is a serving board of bread, cheese and olive oil with the name on it. I tried a few versions before settling on the final one.', images: [{ src: 'work/early/process/l1.jpg', caption: 'Logo versions' }] },
+        { title: 'Illustrations', text: 'I drew each item as a flat vector illustration in Illustrator so the pieces could be reused across the brand.', images: [{ src: 'work/early/process/l2.jpg', caption: 'Bread, cheese, olive oil, board and knife' }] },
+        { title: 'The poster', text: 'For the launch poster I built a rose out of salami slices in Photoshop, testing a few versions before the final.', images: [{ src: 'work/early/process/l3.jpg', caption: 'Salami rose drafts and the final poster' }] },
+        { title: 'Merch', text: 'Finally I put the wordmark on a tote, an apron and a travel mug to see the brand in use.', images: [{ src: 'work/early/process/l4.jpg', caption: 'Merch mockups' }] },
+      ] },
+    { src: 'work/early/daystar.jpg', title: 'Daystar', alt: 'Album cover with colourful striped planets on a painted night sky', text: 'An album cover concept with hand-painted space, flat vector planets and a digital-clock title.', year: '2019',
+      process: [
+        { title: 'Drafts', text: 'I painted the night sky, drew the planets as flat vectors, then tried many layouts and title styles before choosing one.', images: [{ src: 'work/early/process/d1.jpg', caption: 'A few of the drafts' }] },
+        { title: 'Front and back', text: 'The final front uses a digital-clock font for the title, and the back cover places the track list along constellation lines.', images: [{ src: 'work/early/process/d2.jpg', caption: 'Final front and back covers' }] },
+      ] },
   ],
 };

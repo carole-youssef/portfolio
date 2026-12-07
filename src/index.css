@@ -500,3 +500,24 @@ button { font: inherit; color: inherit; }
 .early-img { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #fff; }
 .early-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
 @media (max-width: 760px) { .early-row { grid-template-columns: minmax(0, 1fr); } }
+.early-piece { border: 0; cursor: pointer; text-align: left; display: grid; color: var(--ink); font: inherit; }
+.early-title { font-family: var(--hand); font-size: 1.4rem; text-align: center; padding: 0.7rem 0 0.3rem; }
+.early-cta { font-weight: 600; font-size: 0.86rem; color: var(--navy); display: inline-flex; gap: 0.3rem; align-items: center; padding: 0 0.2rem 1rem; }
+
+/* film strip */
+.filmstrip { position: relative; background: #1d1f24; padding: 30px 22px; border-radius: 6px; box-shadow: var(--shadow); transform: rotate(-0.6deg); }
+.filmstrip::before, .filmstrip::after { content: ''; position: absolute; left: 14px; right: 14px; height: 12px;
+  background: repeating-linear-gradient(90deg, #edf1f5 0 14px, transparent 14px 30px); border-radius: 2px; opacity: 0.9; }
+.filmstrip::before { top: 9px; } .filmstrip::after { bottom: 9px; }
+.film-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.film-frame { border: 0; padding: 0; background: none; cursor: pointer; display: grid; gap: 6px; text-align: left; font: inherit; }
+.film-img { position: relative; display: block; aspect-ratio: 4 / 5; background: #fff; overflow: hidden; border: 3px solid #2b2e35; }
+.film-img img { width: 100%; height: 100%; object-fit: contain; display: block; filter: saturate(0.85) contrast(0.97) sepia(0.12); transition: filter 0.3s ease; }
+.film-frame:hover .film-img img { filter: none; }
+.film-date { position: absolute; right: 8px; bottom: 6px; font-family: 'Courier New', monospace; font-weight: 700; font-size: 0.95rem; color: #ff8a3d; text-shadow: 0 0 4px rgba(255, 120, 40, 0.7); }
+.film-label { font-family: 'Courier New', monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e9b44c; }
+.film-num { color: #c9cdd4; margin-right: 0.3rem; }
+.film-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.4rem; }
+.film-notes p { font-size: 0.9rem; color: var(--ink-2); margin: 0; }
+.text-link.inline { background: none; border: 0; padding: 0; margin-top: 0.4rem; cursor: pointer; font: inherit; font-weight: 600; color: var(--navy); display: flex; gap: 0.25rem; align-items: center; }
+@media (max-width: 760px) { .film-frames, .film-notes { grid-template-columns: minmax(0, 1fr); } .filmstrip { transform: none; } }
