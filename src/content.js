@@ -302,7 +302,8 @@ export const design = [
     process: [
       { title: 'The reference', text: 'I worked from a hand-painted icon on gold leaf, signed Natalie, 2017. My goal was to translate it into digital painting while keeping its proportions, symbols and lettering faithful.', images: [{ src: 'work/process/ci-reference.jpg', caption: 'Reference icon by Natalie, 2017 (not my work)', small: true }] },
       { title: 'Background, then line art', text: 'Instead of flat gold, I blended a warm gradient from pale gold at the top to deep brown at the bottom, so the figures would glow against it. Then I inked the outlines on top: the halos, the veil, the faces, the hands, the scroll and the lettering.', images: [{ src: 'work/process/ci-background.jpg', caption: 'Blended background' }, { src: 'work/process/ci-lineart.jpg', caption: 'Line art' }] },
-      { title: 'Colour and shading', text: 'I filled the halos in solid gold, then painted the robes, faces and hands with soft shading under the line art to give the folds depth, and finished with the small stars on Mary’s veil.', images: [{ src: 'work/process/ci-colour.jpg', caption: 'Colour and shading on the canvas', small: true }] },
+      { title: 'Colour and shading', text: 'Next I painted the robes, faces and hands with soft shading under the line art to give the folds depth, and added the small stars on Mary’s veil. At this point the halos were still see-through, showing the background.', images: [{ src: 'work/process/ci-shading.jpg', caption: 'Colour and shading, halos still open', small: true }] },
+      { title: 'Gold halos', text: 'Last, I filled both halos in solid gold so they stand out from the background like the gold leaf on a real icon.', images: [{ src: 'work/process/ci-colour.jpg', caption: 'Halos filled in gold', small: true }] },
     ],
   },
   {
