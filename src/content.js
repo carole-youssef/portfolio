@@ -119,7 +119,7 @@ export const brs = {
     { title: 'Product backlog', text: 'We wrote every feature as a user story from the developer’s point of view and ranked them by importance.' },
     { title: 'Task breakdown', text: 'Each story was split into concrete tasks, with the tools and functions each one needed.' },
     { title: 'Estimates vs. actuals', text: 'We estimated the effort for every story and task, then logged the real effort to see where we were off.' },
-    { title: 'Team velocity', img: 'work/process/brs-burndown.jpg', imgAlt: 'Burn-down chart of planned versus actual hours, labelled with team velocity', text: 'A velocity chart showed how much we finished each iteration, which set the scope of the next one.' },
+    { title: 'Team velocity', text: 'A velocity chart showed how much we finished each iteration, which set the scope of the next one.' },
     { title: 'Revised estimates', text: 'After each iteration we re-estimated what was left, using what we had learned.' },
     { title: 'Test plan', text: 'For the final iteration we wrote test conditions, inputs and expected outputs for every feature.' },
   ],
