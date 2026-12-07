@@ -77,6 +77,28 @@ export const research = [
     imageAlt: 'Elbow method curve and scatter plot of the three customer segments',
     stat: '92%', statLabel: 'confidence on the top product bundle',
   },
+  {
+    id: 'chatgpt',
+    title: 'Should universities allow ChatGPT?',
+    subtitle: 'Survey study on generative AI in education',
+    meta: 'Team of four · CPS 412 · Winter 2023',
+    question:
+      'ChatGPT had just launched and universities were debating whether to ban it. What do students actually use it for, what worries them, and should it be allowed?',
+    method:
+      'We designed a survey with five demographic and five opinion questions and shared it with students worldwide, collecting 104 responses. After cleaning the data in a spreadsheet, I analyzed and charted it in Python, breaking results down by age, gender and faculty.',
+    findings: [
+      '71.2% said universities should allow ChatGPT, with the strongest support from science, engineering and business students.',
+      'Students mostly use it as a study aid: explaining hard concepts (37), solving school problems (35) and quick research (33).',
+      'The same students worried about it: 71 of 104 called it a form of plagiarism, and most said it can weaken critical thinking.',
+      'About 47% had never used it at the time, so the results reflect early, cautious adoption.',
+    ],
+    tools: ['Python', 'pandas', 'Matplotlib', 'Survey design'],
+    image: 'work/chatgpt-survey-chart.jpg',
+    imageAlt: 'Bar charts of what students use ChatGPT for and their biggest worries',
+    paper: 'work/papers/chatgpt-in-education.pdf',
+    paperLabel: 'Read the full survey report (PDF)',
+    stat: '71%', statLabel: 'of 104 students said allow it',
+  },
 ];
 
 export const software = [
@@ -136,9 +158,9 @@ export const myAudio = {
 
 export const moreOnGithub = [
   {
-    title: 'ChatGPT usage survey analysis',
-    text: 'Python analysis and charts of survey responses about ChatGPT usage.',
-    href: 'https://github.com/carole-youssef/ChatGPT-data-analysis',
+    title: 'Sudoku solver',
+    text: 'A Python backtracking solver with a playable Pygame board and a button that lets the solver finish the puzzle.',
+    href: 'https://github.com/carole-youssef/sudoku_solver',
   },
   {
     title: 'All repositories',

@@ -158,11 +158,11 @@ function AiData() {
         title="Questions I’ve answered with data"
         text="Each project starts with a real question. Open one to see how I tested it and what I found, limits included."
       />
-      <div className="card-grid three">
+      <div className="card-grid four">
         {research.map((r, i) => (
           <motion.button
             key={r.id} className="card project-card" onClick={() => setOpen(r.id)}
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0, rotate: [-1.5, 1, -0.8][i] }} transition={{ delay: i * 0.07 }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0, rotate: [-1.5, 1, -0.8, 1.2][i % 4] }} transition={{ delay: i * 0.07 }}
             whileHover={{ y: -4, rotate: 0 }}
           >
             <span className="tape" aria-hidden />
