@@ -538,3 +538,5 @@ button { font: inherit; color: inherit; }
 .snap.tilt-l { transform: rotate(-3deg); }
 .snap.tilt-r { transform: rotate(2.5deg); margin-top: 1.4rem; }
 @media (max-width: 800px) { .community-split { grid-template-columns: 1fr; gap: 1.4rem; } }
+.community-split { margin-bottom: 0; }
+.community-split + .home-block { padding-top: 2rem; }

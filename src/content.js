@@ -357,7 +357,7 @@ export const community = {
   role: 'Executive · affiliated with U of T',
   reach: '60–100',
   reachLabel: 'people per event',
-  events: ['Sip & Seek nights', 'Bonfire nights', 'Study halls', 'On-campus liturgies', 'Collabs with York and TMU COCA'],
+  events: ['Sip & Seek nights', 'Bonfire nights', 'Picnics', 'Midnight praises', 'Study halls', 'On-campus liturgies', 'Collabs with York and TMU COCA'],
 };
 
 export const church = {
