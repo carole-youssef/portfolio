@@ -912,10 +912,12 @@ function Community() {
         <PanelIntro scribble="where I give back" title="My community" text="Outside of school and work, I teach Sunday school, ran a summer camp group, design for my church and help lead a student association. It’s where a lot of my organising, teaching and design happens." />
         <div className="community-photos">
           <figure className="snap tilt-l">
+            <span className="tape" aria-hidden />
             <img src="work/community-team.jpg" alt="Four of us smiling together at a church event" loading="lazy" />
             <figcaption>the girls, always</figcaption>
           </figure>
           <figure className="snap tilt-r">
+            <span className="tape" aria-hidden />
             <img src="work/community-hangout.jpg" alt="A group of us relaxing in a library room after an event" loading="lazy" />
             <figcaption>snacks + good company</figcaption>
           </figure>

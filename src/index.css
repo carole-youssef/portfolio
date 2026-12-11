@@ -541,5 +541,3 @@ button { font: inherit; color: inherit; }
 .community-split { margin-bottom: 0; }
 .community-split + .home-block { padding-top: 2rem; }
 .snap { position: relative; }
-.snap::before { content: ''; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; margin-left: -42px; background: rgba(190, 205, 224, 0.7); border-left: 1px dashed rgba(255,255,255,0.6); border-right: 1px dashed rgba(255,255,255,0.6); box-shadow: 0 1px 3px rgba(63, 82, 105, 0.18); transform: rotate(-4deg); z-index: 1; }
-.snap.tilt-r::before { transform: rotate(3deg); }
