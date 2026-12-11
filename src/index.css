@@ -531,8 +531,10 @@ button { font: inherit; color: inherit; }
 
 .community-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; align-items: center; margin-bottom: 2.2rem; }
 .community-split .panel-intro { margin-bottom: 0; max-width: none; }
-.community-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; align-items: center; }
-.community-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 18px rgba(63, 82, 105, 0.15); }
-.community-photos img:first-child { aspect-ratio: 4 / 5; }
-.community-photos img:last-child { aspect-ratio: 4 / 5; }
+.community-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; padding: 0.6rem 0; }
+.snap { margin: 0; background: #fff; padding: 0.55rem 0.55rem 0.4rem; border-radius: 3px; box-shadow: 0 8px 22px rgba(63, 82, 105, 0.2); }
+.snap img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 35%; border-radius: 1px; }
+.snap figcaption { font-family: var(--hand); font-weight: 700; font-size: 1.4rem; text-align: center; color: var(--blue-ink); padding: 0.45rem 0 0.2rem; line-height: 1.1; }
+.snap.tilt-l { transform: rotate(-3deg); }
+.snap.tilt-r { transform: rotate(2.5deg); margin-top: 1.4rem; }
 @media (max-width: 800px) { .community-split { grid-template-columns: 1fr; gap: 1.4rem; } }
