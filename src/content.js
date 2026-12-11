@@ -348,7 +348,7 @@ export const skills = [
   { group: 'Data & AI', items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'SQL', 'Classification', 'Clustering', 'Association rules', 'NLP (NLTK, TF-IDF, Word2Vec)', 'Network analysis (NetworkX)', 'MATLAB', 'Image & audio processing', 'ChatGPT', 'Gemini', 'Claude'] },
   { group: 'Design', items: ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Canva', 'Procreate', 'Graphic design', 'Brand identity', 'Typography', 'Illustration', 'Print production', 'Generative AI imagery', 'Nano Banana'] },
   { group: 'Product & research', items: ['Funnel analysis', 'Meta Ads', 'Ad performance analysis', 'Experiment design', 'Heuristic UX review', 'Accessibility (WCAG)', 'Research writing'] },
-  { group: 'Engineering', items: ['React', 'JavaScript', 'Python', 'Java', 'C', 'C++ / OpenGL', 'Lisp', 'Oracle SQL', 'Linux', 'Git', 'Functional programming (Haskell, Elixir, Rust)'] },
+  { group: 'Engineering', items: ['React', 'JavaScript', 'Node.js', 'Python', 'Java', 'C', 'C++ / OpenGL', 'Lisp', 'Oracle SQL', 'Linux', 'Git', 'Functional programming (Haskell, Elixir, Rust)'] },
   { group: 'Security & networks', items: ['Wireshark', 'Packet analysis', 'Sniffing & spoofing labs', 'Cryptography in Python', 'Diffie-Hellman', 'ElGamal', 'Elliptic-curve crypto', 'TCP/IP, DNS, HTTP'] },
 ];
 
