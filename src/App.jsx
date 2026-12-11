@@ -908,7 +908,13 @@ function Polaroid({ src, caption, tilt = -3, children, className = '' }) {
 function Community() {
   return (
     <>
-      <PanelIntro scribble="where I give back" title="My community" text="Outside of school and work, I teach Sunday school, ran a summer camp group, design for my church and help lead a student association. It’s where a lot of my organising, teaching and design happens." />
+      <div className="community-split">
+        <PanelIntro scribble="where I give back" title="My community" text="Outside of school and work, I teach Sunday school, ran a summer camp group, design for my church and help lead a student association. It’s where a lot of my organising, teaching and design happens." />
+        <div className="community-photos">
+          <img src="work/community-team.jpg" alt="Four of us smiling together at a church event" loading="lazy" />
+          <img src="work/community-hangout.jpg" alt="A group of us relaxing in a library room after an event" loading="lazy" />
+        </div>
+      </div>
       <section className="home-block">
         <h2 className="hand-head">student leadership</h2>
         <div className="community">

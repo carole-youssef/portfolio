@@ -528,3 +528,11 @@ button { font: inherit; color: inherit; }
 .video-figure video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
 .more-grid { margin-top: 2.2rem; }
 .more-toggle { display: flex; justify-content: center; margin: 2.4rem 0 1rem; }
+
+.community-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; align-items: center; margin-bottom: 2.2rem; }
+.community-split .panel-intro { margin-bottom: 0; max-width: none; }
+.community-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; align-items: center; }
+.community-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 18px rgba(63, 82, 105, 0.15); }
+.community-photos img:first-child { aspect-ratio: 4 / 5; }
+.community-photos img:last-child { aspect-ratio: 4 / 5; }
+@media (max-width: 800px) { .community-split { grid-template-columns: 1fr; gap: 1.4rem; } }
