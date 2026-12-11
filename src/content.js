@@ -345,7 +345,7 @@ export const design = [
 ];
 
 export const skills = [
-  { group: 'Data & AI', items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'SQL', 'Classification', 'Clustering', 'Association rules', 'NLP (NLTK, TF-IDF, Word2Vec)', 'Network analysis (NetworkX)', 'MATLAB', 'Image & audio processing'] },
+  { group: 'Data & AI', items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'SQL', 'Classification', 'Clustering', 'Association rules', 'NLP (NLTK, TF-IDF, Word2Vec)', 'Network analysis (NetworkX)', 'MATLAB', 'Image & audio processing', 'ChatGPT, Gemini & Claude'] },
   { group: 'Design', items: ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Canva', 'Procreate', 'Brand identity', 'Typography', 'Illustration', 'Print production', 'Generative AI imagery'] },
   { group: 'Product & research', items: ['Funnel analysis', 'Ad performance analysis', 'Experiment design', 'Heuristic UX review', 'Accessibility (WCAG)', 'Research writing'] },
   { group: 'Engineering', items: ['React', 'JavaScript', 'Java', 'C++ / OpenGL', 'Oracle SQL', 'Git', 'Functional programming (Haskell, Elixir, Rust)'] },
