@@ -1004,10 +1004,10 @@ function DoorIcon({ id }) {
       )}
       {id === 'community' && (
         <g>
-          <circle cx="62" cy="96" r="10" fill="#fff" {...line} />
-          <path d="M46 134 V127 Q46 114 62 114 Q78 114 78 127 V134" {...line} />
-          <circle cx="138" cy="96" r="10" fill="#fff" {...line} />
-          <path d="M122 134 V127 Q122 114 138 114 Q154 114 154 127 V134" {...line} />
+          <circle cx="66" cy="103" r="8" fill="#fff" {...line} />
+          <path d="M53 134 V128 Q53 118 66 118 Q79 118 79 128 V134" {...line} />
+          <circle cx="134" cy="103" r="8" fill="#fff" {...line} />
+          <path d="M121 134 V128 Q121 118 134 118 Q147 118 147 128 V134" {...line} />
           <circle cx="100" cy="88" r="12" fill="#fff" {...line} />
           <path d="M84 134 V123 Q84 108 100 108 Q116 108 116 123 V134" {...line} />
           <path d="M100 66 C92 59 86 54 90 49 C93 45 98 47 100 51 C102 47 107 45 110 49 C114 54 108 59 100 66 Z" fill="#fff" {...line} strokeWidth="2.6" />
