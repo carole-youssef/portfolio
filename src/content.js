@@ -413,9 +413,9 @@ export const church = {
 
 export const about = {
   intro: [
-    'I love turning data into something useful. I build and compare machine learning models in Python, from a CLIP-powered web app that analyses 733 Instagram images to classifiers that predict heart disease, and I like explaining what the numbers actually mean.',
-    'I’ve worked across the whole pipeline: cleaning data, choosing and evaluating models, benchmarking systems (I found where adding machines to a recommender stops helping), and building the apps and databases around them. Running Meta ad analysis as a startup co-founder taught me to tie results to real decisions.',
-    'Outside of code, I’m a people person. I teach Sunday school, help lead a student association, and I design on the side, which is why my projects tend to be clear, polished and easy to use.',
+    'I love turning data into something useful. I build and compare machine learning models in Python, from a CLIP-powered image app to heart disease classifiers, and I like explaining what the numbers mean.',
+    'I’ve covered the whole pipeline: cleaning data, evaluating models, benchmarking systems and building the apps around them. As a startup co-founder, I used Meta ad data to make real decisions.',
+    'Outside of code, I teach Sunday school, help lead a student association and design on the side, so my projects end up clear and easy to use.',
   ],
   facts: [
     { k: 'Based in', v: 'Toronto, Canada' },

@@ -545,8 +545,3 @@ button { font: inherit; color: inherit; }
 .pick-bars > span { position: relative; flex: 1; max-width: 70px; background: var(--blue-ink); border-radius: 4px 4px 0 0; }
 .pick-bars > span:nth-child(2) { background: #3c83ae; }
 .pick-bars em { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font: 600 0.7rem/1 Inter, sans-serif; font-style: normal; color: #fff; }
-@media (min-width: 901px) {
-  .home-hero { align-items: stretch; }
-  .hero-photo { align-content: space-between; }
-  .hero-copy { align-self: start; }
-}
