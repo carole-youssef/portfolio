@@ -413,24 +413,23 @@ export const church = {
 
 export const about = {
   intro: [
-    'I’m happiest surrounded by my friends and family, and I’m usually the one who reaches out first. New face in the room? Group chat gone quiet? I’m probably already saying hi.',
-    'Faith and community are a big part of who I am. I love serving in my church, where I teach Sunday school and worked as a summer camp counsellor, and as an executive with the Orthodox Christian Student Association, affiliated with U of T, I help run events that bring 60 to 100 students together each time.',
-    'I’m creative to my core. Designing a poster, illustrating a scene, getting the colours on a brand just right: that’s how I recharge. I also studied computer science, so there’s a curious, techy side to everything I make.',
+    'I love turning data into something useful. I build and compare machine learning models in Python, from a CLIP-powered web app that analyses 733 Instagram images to classifiers that predict heart disease, and I like explaining what the numbers actually mean.',
+    'I’ve worked across the whole pipeline: cleaning data, choosing and evaluating models, benchmarking systems (I found where adding machines to a recommender stops helping), and building the apps and databases around them. Running Meta ad analysis as a startup co-founder taught me to tie results to real decisions.',
+    'Outside of code, I’m a people person. I teach Sunday school, help lead a student association, and I design on the side, which is why my projects tend to be clear, polished and easy to use.',
   ],
   facts: [
     { k: 'Based in', v: 'Toronto, Canada' },
     { k: 'Graduated', v: 'Computer Science, Toronto Metropolitan University' },
-    { k: 'Happiest when', v: 'I’m with my friends and family' },
-    { k: 'In three words', v: 'Creative, bubbly, social' },
+    { k: 'Focus', v: 'AI engineering & data' },
+    { k: 'In three words', v: 'Curious, creative, social' },
   ],
   timeline: [
-    { when: '2024', what: 'Design & layout studies', detail: 'Brand identity, illustration and print production in Illustrator.' },
     { when: '2024–25', what: 'Databases & data science', detail: 'Built Voiture, benchmarked a distributed recommender.' },
-    { when: '2025', what: 'Tastify concept', detail: 'A mock AI branding studio for cafés, designed end to end.' },
-    { when: '2025', what: 'Photoshop & computer graphics', detail: 'Editorial composites and a 3D OpenGL game.' },
-    { when: '2026', what: 'Piston AI', detail: 'Co-Founder & Head of Marketing, April to July.' },
+    { when: '2025', what: 'City moodboards', detail: 'A vision-model web app: CLIP, k-means colour and caption sentiment.' },
+    { when: '2025', what: 'Computer graphics', detail: 'A 3D OpenGL game with custom GLSL shaders.' },
     { when: '2026', what: 'Machine learning & data mining', detail: 'Classification, clustering and association rules.' },
-    { when: 'Next', what: 'What’s next', detail: 'Research, product and data roles in creative tech.' },
+    { when: '2026', what: 'Piston AI', detail: 'Co-Founder & Head of Marketing, April to July. Analysed $3.9K of Meta ad data.' },
+    { when: 'Next', what: 'What’s next', detail: 'AI engineering and data roles.' },
   ],
 };
 

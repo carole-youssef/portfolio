@@ -1028,9 +1028,9 @@ const DOORS = [
 const NOTE_TILT = [-1, 1.2, 0.8, -1.4];
 
 const PICKS = [
-  { tab: 'product', img: 'work/piston-three-mistakes.jpg', kicker: 'Startup · Co-founder & Head of Marketing', title: 'Piston AI', hook: 'Dug into $3.9K of ad data, found the angles getting leads at half the cost ($21 vs $42), and rebuilt the brand around them.' },
-  { tab: 'ai-data', palette: ['#1e1f24', '#5a575c', '#9f9193', '#c1c2c5', '#b63f2f', '#3c83ae'], kicker: 'Personal project · AI image analysis', title: 'City moodboards', hook: 'Turned 733 Instagram images into living moodboards for five cities using CLIP, k-means colour and caption sentiment.' },
-  { tab: 'design', img: 'work/tritons-truck.jpg', kicker: 'Brand identity', title: 'Triton’s Taverna', hook: 'A full brand for a Greek seafood food truck, from moodboard and sketches to the truck wrap, menu and ads.' },
+  { tab: 'ai-data', palette: ['#1e1f24', '#5a575c', '#9f9193', '#c1c2c5', '#b63f2f', '#3c83ae'], kicker: 'AI engineering · Full-stack web app', title: 'City moodboards', hook: 'Turned 733 Instagram images into living moodboards for five cities, using CLIP for scene labels, k-means for colour and TextBlob for caption sentiment.' },
+  { tab: 'ai-data', bars: [{ n: '1 node', h: 100 }, { n: '4 nodes', h: 60 }, { n: '8 nodes', h: 75 }], kicker: 'Data science · Distributed systems', title: 'When more machines stop helping', hook: 'Benchmarked a tweet recommender on 57,763 tweets across 1 to 8 nodes. Cosine similarity ran 5x faster than K-means, and K-means got slower past 4 nodes.' },
+  { tab: 'ai-data', img: 'work/segmentation-chart.jpg', kicker: 'Machine learning · Business analytics', title: 'Customer segmentation', hook: 'Grouped 440 wholesale clients into 3 segments with K-Means, then mined Apriori rules (92% confidence, lift 1.85) to recommend product bundles.' },
 ];
 
 function About({ go }) {
@@ -1052,10 +1052,10 @@ function About({ go }) {
         <div className="hero-copy">
           <motion.p className="scribble" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>hello there,</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-            I’m Carole, a creative, bubbly people person who loves making things.
+            I’m Carole, a computer science grad who builds AI and data projects people can actually use.
           </motion.h1>
           <motion.p className="what-i-do" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
-            I design brands and visuals, and I’m fluent in data. I’m looking for creative, product and data roles.
+            I build and compare machine learning models, dig into messy data, and turn the results into clear decisions. I’m looking for AI engineering and data roles.
           </motion.p>
           <div className="hero-actions">
             <a className="btn primary" href={`mailto:${profile.email}`}><FiMail aria-hidden /> Email me</a>
@@ -1077,7 +1077,7 @@ function About({ go }) {
 
       <section className="home-block start-here">
         <h2 className="hand-head">start here</h2>
-        <p className="doors-intro">Short on time? These three show the best of what I do.</p>
+        <p className="doors-intro">Short on time? These three show my AI and data work best.</p>
         <div className="picks">
           {PICKS.map((k, i) => (
             <motion.button key={k.title} className="pick" onClick={() => { go(k.tab); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -1085,6 +1085,8 @@ function About({ go }) {
               <span className="pick-img">
                 {k.palette ? (
                   <span className="pick-palette">{k.palette.map((c) => <span key={c} style={{ background: c }} />)}</span>
+                ) : k.bars ? (
+                  <span className="pick-bars" aria-hidden>{k.bars.map((b) => <span key={b.n} style={{ height: `${b.h}%` }}><em>{b.n}</em></span>)}</span>
                 ) : <img src={k.img} alt="" loading="lazy" />}
               </span>
               <span className="pick-body">
