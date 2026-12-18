@@ -1055,7 +1055,7 @@ function About({ go }) {
             I’m Carole. I turn messy data into things people can use.
           </motion.h1>
           <motion.p className="what-i-do" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
-            Computer science grad, looking for AI engineering and data roles.
+            I make data and AI make sense, and I’m looking for AI engineering and data roles.
           </motion.p>
           <div className="hero-actions">
             <a className="btn primary" href={`mailto:${profile.email}`}><FiMail aria-hidden /> Email me</a>
