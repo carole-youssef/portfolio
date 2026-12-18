@@ -1052,7 +1052,7 @@ function About({ go }) {
         <div className="hero-copy">
           <motion.p className="scribble" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>hello there,</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-            I’m Carole, and I like turning messy data into things people can use.
+            I’m Carole, and I love turning messy data into something people can actually use.
           </motion.h1>
           <motion.p className="what-i-do" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
             Part data nerd, part people person, always the first to say hi.
