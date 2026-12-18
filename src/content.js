@@ -413,7 +413,7 @@ export const church = {
 
 export const about = {
   intro: [
-    'I build machine learning projects, from a CLIP-powered app that turns Instagram images into moodboards to classifiers that predict heart disease, and I love explaining what the results actually mean in plain English.',
+    'From a CLIP-powered app that turns Instagram images into moodboards to classifiers that predict heart disease, I love explaining what the results actually mean in plain English.',
     'I cover the whole pipeline: cleaning data, comparing models, benchmarking systems and building the app around them. As a startup co-founder, I also used Meta ad data to make real marketing decisions.',
     'Outside of code, I teach Sunday school, help lead a student association and design on the side, which is why my projects end up clear, friendly and easy to use.',
   ],
