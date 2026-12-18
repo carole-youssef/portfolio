@@ -83,6 +83,7 @@ button { font: inherit; color: inherit; }
 .switcher button.on { color: #fff; }
 .switcher .pill { position: absolute; inset: 0; background: var(--navy); border-radius: 999px; }
 .switcher .lbl { position: relative; }
+.switcher-sep { flex: none; align-self: center; margin: 0 0.35rem 0 0.7rem; padding-left: 0.9rem; border-left: 1px solid var(--line); font-family: var(--hand); font-weight: 700; font-size: 1.15rem; color: var(--blue-ink); white-space: nowrap; }
 
 /* panels */
 .panel { padding-top: 40px; padding-bottom: 96px; min-height: 70vh; }

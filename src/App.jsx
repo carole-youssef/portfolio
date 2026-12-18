@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { Fragment, useEffect, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiArrowRight, FiX, FiChevronLeft, FiChevronRight, FiPlay, FiFileText,
@@ -11,8 +11,8 @@ const TABS = [
   { id: 'ai-data', label: 'AI & Data' },
   { id: 'software', label: 'Software' },
   { id: 'product', label: 'Product & Marketing' },
-  { id: 'design', label: 'Design' },
-  { id: 'community', label: 'Community' },
+  { id: 'design', label: 'Design', beyond: true },
+  { id: 'community', label: 'Community', beyond: true },
 ];
 const HIDDEN_TABS = [{ id: 'resumes', label: 'Resumes' }];
 const charts = { scaling: ScalingChart, models: ModelsChart };
@@ -1215,11 +1215,14 @@ export default function App() {
         <nav className="switcher-bar" aria-label="Choose an area">
           <div className="wrap">
             <div className="switcher" role="tablist">
-              {TABS.map((t) => (
-                <button key={t.id} role="tab" aria-selected={tab === t.id} aria-controls="panel" className={tab === t.id ? 'on' : ''} onClick={() => go(t.id)}>
+              {TABS.map((t, i) => (
+                <Fragment key={t.id}>
+                {t.beyond && !TABS[i - 1].beyond && <span className="switcher-sep" aria-hidden>Beyond code</span>}
+                <button role="tab" aria-selected={tab === t.id} aria-controls="panel" className={tab === t.id ? 'on' : ''} onClick={() => go(t.id)}>
                   {tab === t.id && <motion.span layoutId="pill" className="pill" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                   <span className="lbl">{t.label}</span>
                 </button>
+                </Fragment>
               ))}
             </div>
           </div>
