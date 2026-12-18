@@ -548,5 +548,5 @@ button { font: inherit; color: inherit; }
 @media (min-width: 901px) {
   .home-hero { align-items: stretch; }
   .hero-photo { align-content: space-between; }
-  .hero-copy { align-self: start; }
+  .hero-copy { align-self: center; }
 }

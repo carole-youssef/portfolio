@@ -1052,10 +1052,10 @@ function About({ go }) {
         <div className="hero-copy">
           <motion.p className="scribble" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>hello there,</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-            I’m Carole, a computer science grad who loves turning messy data into something people can actually use.
+            I’m Carole. I turn messy data into things people can use.
           </motion.h1>
           <motion.p className="what-i-do" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
-            I build machine learning projects and explain them in plain English. I’m looking for AI engineering and data roles.
+            Computer science grad, looking for AI engineering and data roles.
           </motion.p>
           <div className="hero-actions">
             <a className="btn primary" href={`mailto:${profile.email}`}><FiMail aria-hidden /> Email me</a>

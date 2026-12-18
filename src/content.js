@@ -413,9 +413,9 @@ export const church = {
 
 export const about = {
   intro: [
-    'I’m happiest when I’m making something useful and sharing it with people. That’s taken me from a CLIP-powered image app to heart disease classifiers, and I always want to explain what the numbers actually mean.',
-    'I’ve worked across the whole pipeline: cleaning data, evaluating models, benchmarking systems and building the apps around them. As a startup co-founder, I used Meta ad data to make real decisions.',
-    'I’m usually the one who says hi first. I teach Sunday school, help lead a student association and design on the side, and that mix of tech and people is why my projects end up clear and easy to use.',
+    'I build machine learning projects, from a CLIP-powered image app to heart disease classifiers, and explain them in plain English.',
+    'I cover the whole pipeline, from cleaning data to building the app. As a startup co-founder, I used Meta ad data to make real decisions.',
+    'I’m usually the one who says hi first. Outside of code, I teach Sunday school, help lead a student association and design.',
   ],
   facts: [
     { k: 'Based in', v: 'Toronto, Canada' },
