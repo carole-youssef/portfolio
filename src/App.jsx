@@ -1055,7 +1055,7 @@ function About({ go }) {
             I’m Carole, a computer science grad who builds AI and data projects people can actually use.
           </motion.h1>
           <motion.p className="what-i-do" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
-            Part data detective, part people person: I find what matters in messy data and turn it into clear decisions.
+            Part data detective, part people person: I dig into messy data and turn the results into clear decisions.
           </motion.p>
           <div className="hero-actions">
             <a className="btn primary" href={`mailto:${profile.email}`}><FiMail aria-hidden /> Email me</a>
